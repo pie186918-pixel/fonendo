@@ -1,0 +1,107 @@
+# VetLingo: come metterlo online
+
+Il sito è fatto da questi file:
+
+| File | A cosa serve |
+|---|---|
+| `index.html` | La pagina del sito |
+| `app.js` | Tutta la logica: login, lezioni, editor, ruoli |
+| `content.js` | I corsi iniziali (servono anche per la modalità demo) |
+| `config.js` | Qui inserisci i dati di Supabase |
+| `supabase/schema.sql` | Crea tabelle, ruoli e regole di sicurezza |
+| `supabase/seed.sql` | Carica i 6 corsi iniziali nel database |
+
+Se apri il sito senza aver compilato `config.js`, parte in **modalità demo**: niente login, i dati restano nel browser. È utile per provarlo subito.
+
+---
+
+## 1. Prepara Supabase
+
+1. Vai su supabase.com, apri il tuo account e crea un **nuovo progetto** (per esempio `vetlingo`). Salvati la password del database.
+2. Nel menu a sinistra apri **SQL Editor** → **New query**.
+3. Apri il file `supabase/schema.sql`, copia tutto, incollalo e premi **Run**. Deve dire "Success".
+4. Fai una nuova query con tutto il contenuto di `supabase/seed.sql` e premi **Run**. Così carichi i corsi.
+
+> Attenzione: se in futuro rilanci `seed.sql`, i corsi tornano come all'inizio e le modifiche fatte dai gestori su quei corsi si perdono.
+
+## 2. Prendi l'indirizzo e la chiave
+
+1. Vai in **Project Settings → API** (in alcune versioni si chiama **Data API** o **API Keys**).
+2. Copia il **Project URL** (tipo `https://abcdefgh.supabase.co`).
+3. Copia la chiave **anon public** (nelle versioni nuove si chiama **publishable key**).
+4. Apri `config.js` e incollali tra gli apici:
+
+```js
+window.VETLINGO_CONFIG = {
+  supabaseUrl: 'https://abcdefgh.supabase.co',
+  supabaseAnonKey: 'la-tua-chiave-anon'
+};
+```
+
+Questa chiave può stare in un sito pubblico, è fatta apposta. **Non** mettere mai la chiave `service_role` (o "secret").
+
+## 3. Pubblica su GitHub Pages
+
+1. Su GitHub crea un **nuovo repository pubblico**, per esempio `vetlingo`.
+2. **Add file → Upload files**: trascina tutti i file e la cartella `supabase`, poi **Commit changes**.
+3. Vai in **Settings → Pages**. In "Build and deployment" scegli **Deploy from a branch**, branch **main**, cartella **/ (root)**, e salva.
+4. Dopo uno o due minuti il sito è su `https://TUO-NOME.github.io/vetlingo/`.
+
+## 4. Collega il sito al login
+
+In Supabase vai in **Authentication → URL Configuration**:
+
+- **Site URL**: `https://TUO-NOME.github.io/vetlingo/`
+- **Redirect URLs**: aggiungi lo stesso indirizzo.
+
+Senza questo passaggio i link delle email (conferma account e password dimenticata) porterebbero alla pagina sbagliata.
+
+## 5. Diventa admin
+
+1. Apri il sito e **registrati** con la tua email. Conferma l'account dal link che ti arriva per email.
+2. In Supabase apri **SQL Editor** e lancia questa riga, con la tua email:
+
+```sql
+update public.profiles set role = 'admin' where email = 'la-tua-email@gmail.com';
+```
+
+3. Ricarica il sito: in alto compaiono **Modifica corsi** e **Utenti e ruoli**.
+
+## 6. Ruoli
+
+- **studente**: fa le lezioni, i suoi progressi vengono salvati nel suo account.
+- **gestore**: in più può creare, modificare, riordinare ed eliminare corsi e lezioni.
+- **admin**: in più decide chi è gestore, dalla pagina **Utenti e ruoli**.
+
+Chi si registra parte sempre come studente. Per far diventare qualcuno gestore: si registra, poi tu cambi il suo ruolo dalla pagina Utenti e ruoli.
+
+Le regole di sicurezza sono nel database: anche se qualcuno modifica il sito, uno studente non può cambiare corsi o ruoli.
+
+## 7. Modificare i corsi
+
+In **Modifica corsi** scegli il corso a sinistra. Puoi:
+
+- cambiare nome, colore, descrizione e fonti del corso;
+- aggiungere lezioni e riordinarle;
+- dentro una lezione aggiungere passi di 4 tipi: **scheda** (spiega), **scelta multipla**, **vero o falso**, **abbina le coppie**;
+- aggiungere a un passo un'immagine e un link esterno;
+- premere **Prova la lezione** per vederla prima di salvarla.
+
+Nel testo delle schede `**parola**` diventa **grassetto**, e una riga vuota inizia un nuovo paragrafo.
+
+### Immagini (lastre e foto)
+
+Usa solo foto tue, o con licenza libera, e scrivi sempre i crediti. Archivi utili:
+
+- **Wellcome Collection**: ci sono lastre del Royal Veterinary College con licenza CC BY-NC 4.0 (uso non commerciale, con i crediti). Sono quelle già usate nel corso di radiografia.
+- **Wikimedia Commons**: controlla la licenza nella pagina di ogni immagine.
+
+Le immagini del Manuale MSD sono protette da copyright: nelle lezioni ci sono **link** alle loro pagine, non copie delle immagini.
+
+Se usi lastre della clinica, chiedi prima il permesso e togli nomi e dati del proprietario.
+
+## Cose da sapere
+
+- **Email di conferma**: il piano gratuito di Supabase manda poche email all'ora. Se servono più registrazioni, puoi collegare un servizio email in Authentication → Emails (SMTP), oppure disattivare la conferma email in Authentication → Sign In / Providers → Email.
+- **Pausa automatica**: i progetti gratuiti di Supabase vanno in pausa dopo circa una settimana senza utilizzo. Si riattivano dal pannello di Supabase.
+- **Contenuti**: le lezioni sono state preparate da Claude partendo dalle fonti indicate in ogni corso, e possono contenere errori. Prima di fidarti di dosi, valori o procedure, controllali sulle fonti linkate.

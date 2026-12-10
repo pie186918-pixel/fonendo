@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VetLingo</title>
+<meta name="description" content="Lezioni brevi di veterinaria per cani e gatti, in stile Duolingo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121420);--ink:light-dark(#1b1d33,#eef0fa);--mute:light-dark(#5d6078,#a7aac2);--line:light-dark(#e3e5ef,#2b2e45);--card:light-dark(#f5f6fb,#1b1e2e);--ok:light-dark(#1f9d55,#3fd17f);--okbg:light-dark(#e3f7ea,#12301f);--bad:light-dark(#d93a3a,#ff6b6b);--badbg:light-dark(#fde7e7,#3a1717);--lock:light-dark(#c9ccda,#3a3d55);--brand:#0d64c4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.narrow{max-width:720px}
+header.top{padding-block:max(20px,env(safe-area-inset-top,0px)) 8px}
+.topbar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+h1{font-size:clamp(36px,5vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:6px 0 0;font-size:17px}
+.stats,.nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nav{margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:8px 14px;font:800 16px "Nunito Sans",sans-serif;white-space:nowrap;background:var(--bg);color:var(--ink)}
+.chip svg{width:22px;height:22px}
+button.chip{cursor:pointer}button.chip:hover{background:var(--card)}
+button.chip:disabled{opacity:.5;cursor:default}
+.chip.on{border-color:var(--ink)}
+.demo{background:#fff4cc;color:#5b4300;border-radius:12px;padding:10px 14px;margin-top:14px;font-weight:700}
+.course{margin-top:22px;border-radius:24px;overflow:hidden;color:#fff;background:var(--c)}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:22px 24px 6px}
+.chead h2{font-size:30px;font-weight:600}
+.chead p{margin:4px 0 0;opacity:.92;max-width:56ch}
+.prog{font-weight:800;white-space:nowrap;align-self:start;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
+.path{position:relative;height:210px}
+.path svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;background:#fff;color:var(--c);font:700 26px Fredoka,sans-serif;box-shadow:0 7px 0 rgba(0,0,0,.22)}
+.node:active{transform:translate(-50%,-46%);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.node:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.node.done{background:#ffd84d;color:#5b4300}
+.node.locked{background:rgba(255,255,255,.35);color:rgba(255,255,255,.85);cursor:not-allowed;box-shadow:0 7px 0 rgba(0,0,0,.12)}
+.nlabel{position:absolute;transform:translateX(-50%);font-weight:800;font-size:14px;text-align:center;width:150px;line-height:1.25}
+.src{padding:4px 24px 20px;font-size:13px;opacity:.92}
+.src a{color:#fff}
+footer{padding-block:28px 40px;color:var(--mute);font-size:14px}
+/* auth */
+.auth{max-width:440px;margin:6vh auto 0;padding-inline:16px}
+.auth h1{margin-bottom:6px}
+.panel{background:var(--card);border-radius:20px;padding:22px;margin-top:20px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input,select,textarea{font:16px "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input[type=color]{padding:2px;height:44px;width:80px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{margin-top:12px;font-weight:700}
+.msg.err{color:var(--bad)}.msg.okm{color:var(--ok)}
+.link{background:none;border:0;color:var(--brand);font:700 15px "Nunito Sans",sans-serif;cursor:pointer;padding:8px 0;text-decoration:underline}
+/* buttons */
+.go{font:800 17px "Nunito Sans",sans-serif;border:0;border-radius:16px;padding:12px 28px;min-height:50px;background:var(--c,var(--brand));color:#fff;cursor:pointer;box-shadow:0 5px 0 color-mix(in srgb,var(--c,var(--brand)) 60%,#000)}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--c,var(--brand)) 60%,#000)}
+.go:disabled{background:var(--lock);box-shadow:none;cursor:default}
+.go.small{padding:8px 16px;min-height:40px;font-size:15px}
+.go.ghost{background:var(--bg);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.go.danger{background:var(--bad);box-shadow:0 5px 0 color-mix(in srgb,var(--bad) 60%,#000)}
+/* lesson */
+#lesson{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+.lbar{display:flex;align-items:center;gap:14px;padding-block:16px}
+.x{border:0;background:none;color:var(--mute);font-size:30px;line-height:1;cursor:pointer;width:44px;height:44px}
+.pbar{flex:1;height:16px;background:var(--line);border-radius:999px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--c);border-radius:999px;transition:width .3s}
+.hearts{display:flex;align-items:center;gap:6px;font-weight:800;color:var(--bad);white-space:nowrap}
+.hearts svg{width:24px;height:24px}
+.stage{flex:1;overflow-y:auto;padding-block:8px 24px}
+.stage .wrap{max-width:720px}
+.kind{font-weight:800;color:var(--c);margin:0 0 10px;font-size:15px}
+.q{font-size:clamp(22px,3.4vw,30px);font-weight:600;margin:0 0 20px}
+.learn{background:var(--card);border-left:8px solid var(--c);border-radius:18px;padding:22px 24px;font-size:17px}
+.learn h3{font-size:26px;font-weight:600;margin-bottom:10px}
+.learn p{margin:8px 0}
+.learn b{color:var(--c)}
+figure{margin:0 0 18px;background:#000;border-radius:16px;overflow:hidden}
+figure img{display:block;width:100%;max-height:46vh;object-fit:contain;background:#000}
+figcaption{font-size:13px;color:#ddd;padding:6px 12px;background:#111}
+figcaption a{color:#ddd}
+.ext{display:inline-block;margin-top:12px;font-weight:800;color:var(--c)}
+.opts{display:grid;gap:12px}
+.opt{text-align:left;font:600 17px "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:14px 18px;cursor:pointer;min-height:56px}
+.opt:hover{background:var(--card)}
+.opt.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.gone{opacity:.35;cursor:default}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.match .col{display:grid;gap:12px;align-content:start}
+.tf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tf .opt{text-align:center;font-size:20px}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.foot{border-top:2px solid var(--line);padding-block:18px calc(18px + env(safe-area-inset-bottom,0px))}
+.foot.ok{background:var(--okbg);border-color:transparent}
+.foot.ko{background:var(--badbg);border-color:transparent}
+.foot .wrap{max-width:720px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.fb{flex:1 1 320px}
+.fb strong{font:600 22px Fredoka,sans-serif;display:block}
+.ok .fb strong{color:var(--ok)}.ko .fb strong{color:var(--bad)}
+.fb p{margin:4px 0 0}
+.ok .go{background:var(--ok);box-shadow:0 5px 0 color-mix(in srgb,var(--ok) 60%,#000)}
+.ko .go{background:var(--bad);box-shadow:0 5px 0 color-mix(in srgb,var(--bad) 60%,#000)}
+.end{text-align:center;padding-top:6vh}
+.end h2{font-size:clamp(34px,5vw,46px);color:var(--c)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:26px 0}
+.tile{border:2px solid var(--c);border-radius:16px;padding:14px}
+.tile b{display:block;font:600 34px Fredoka,sans-serif;color:var(--c)}
+.srcl{font-size:14px;color:var(--mute);margin-top:18px}
+/* editor */
+.ed{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;margin-top:20px;padding-bottom:60px}
+.clist{display:grid;gap:8px;align-content:start}
+.citem{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg);color:var(--ink);font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.citem.on{border-color:var(--ink)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.box{border:2px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.box h3{font-size:22px;margin-bottom:6px}
+.lrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:10px}
+.lrow span{flex:1 1 160px;font-weight:700}
+.step{border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:14px;margin-bottom:12px}
+.step .row{justify-content:space-between}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+@media(max-width:800px){.ed{grid-template-columns:minmax(0,1fr)}.clist{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
+@media(max-width:600px){.node{width:62px;height:62px;font-size:22px}.nlabel{width:110px;font-size:13px}.chead h2{font-size:26px}.path{height:240px}.match{gap:8px}.match .opt{font-size:15px;padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.pbar i{transition:none}.shake{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"><p class="wrap" style="padding-top:40px">Caricamento…</p></div>
+<div id="lesson" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

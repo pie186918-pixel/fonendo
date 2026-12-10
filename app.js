@@ -154,7 +154,7 @@ async function afterLogin() {
     if (p) P = { xp: p.xp || 0, done: p.done || {}, review: p.review || [], days: p.days || [] };
   } catch (err) { $('app').innerHTML = `<p class="wrap" style="padding-top:40px">Non riesco a caricare i dati: ${esc(err.message || err)}</p>`; return; }
   route();
-  maybeShowAppSheet();
+  if (needsWelcome()) openWelcome(maybeShowAppSheet); else maybeShowAppSheet();
 }
 
 // ---------- navigazione ----------
@@ -439,10 +439,32 @@ async function renderUsers(note) {
   bindHeader();
   try {
     const list = await api.listProfiles();
-    $('uTable').innerHTML = `<table><thead><tr><th>Nome</th><th>Email</th><th>Ruolo</th></tr></thead><tbody>${list.map(p => `<tr><td>${esc(p.display_name || '')}</td><td style="overflow-wrap:anywhere">${esc(p.email || '')}</td><td>
+    $('uTable').innerHTML = `<table><thead><tr><th>Nome</th><th>Email</th><th>Chi è</th><th>Ruolo</th></tr></thead><tbody>${list.map(p => `<tr><td>${esc(p.display_name || '')}</td><td style="overflow-wrap:anywhere">${esc(p.email || '')}</td><td>${esc((LIVELLI.find(x => x[0] === p.livello) || ['', '—'])[1])}</td><td>
       <select data-u="${esc(p.id)}" ${p.id === user.id ? 'disabled title="Non puoi cambiare il tuo ruolo"' : ''}>${['studente', 'gestore', 'admin'].map(r => `<option ${p.role === r ? 'selected' : ''}>${r}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`;
     document.querySelectorAll('[data-u]').forEach(s => s.onchange = async () => { try { await api.setRole(s.dataset.u, s.value); renderUsers({ t: 'Ruolo aggiornato.' }); } catch (e) { renderUsers({ t: traduci(e), err: true }); } });
   } catch (e) { $('uTable').innerHTML = `<p class="msg err">${esc(traduci(e))}</p>`; }
+}
+
+// ---------- domanda di benvenuto ----------
+const LIVELLI = [['curioso','Sono curioso, mi piacciono gli animali'],['superiori','Studio alle superiori'],['universita','Studio veterinaria all\'università'],['asv','Sono ASV o tecnico veterinario'],['veterinario','Sono veterinario'],['altro','Altro']];
+function needsWelcome() { return DEMO ? !LS.get('fonendo-demo-livello', null) : !(profile && profile.livello); }
+function openWelcome(then) {
+  const d = document.createElement('div'); d.id = 'welcomeSheet'; d.className = 'sheet';
+  d.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+    <img class="appicon" src="icons/icon-192.png" alt="">
+    <h2 id="wTitle">Benvenuto su Fonendo!</h2>
+    <p>Per iniziare, dicci chi sei. Ci aiuta a capire per chi preparare le prossime lezioni.</p>
+    <div class="opts" style="margin-top:16px">${LIVELLI.map(([k, t]) => `<button class="opt" data-l="${k}">${esc(t)}</button>`).join('')}</div>
+    <div class="msg" id="wMsg"></div></div>`;
+  document.body.appendChild(d);
+  d.querySelectorAll('[data-l]').forEach(b => b.onclick = async () => {
+    d.querySelectorAll('[data-l]').forEach(x => x.disabled = true);
+    try {
+      if (DEMO) LS.set('fonendo-demo-livello', b.dataset.l);
+      else { const r = await sb.rpc('set_my_level', { l: b.dataset.l }); if (r.error) throw r.error; profile.livello = b.dataset.l; }
+      d.remove(); if (then) then();
+    } catch (e) { $('wMsg').className = 'msg err'; $('wMsg').textContent = traduci(e); d.querySelectorAll('[data-l]').forEach(x => x.disabled = false); }
+  });
 }
 
 // ---------- installa app e notifiche ----------

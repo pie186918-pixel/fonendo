@@ -1,4 +1,4 @@
--- VetLingo: tabelle, ruoli e regole di sicurezza.
+-- Fonendo: tabelle, ruoli e regole di sicurezza.
 -- Incolla tutto in Supabase > SQL Editor > New query > Run.
 
 -- 1) Profili utente con ruolo

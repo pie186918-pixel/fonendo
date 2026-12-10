@@ -1,4 +1,4 @@
--- Contenuti iniziali di VetLingo (generato da content.js).
+-- Contenuti iniziali di Fonendo (generato da content.js).
 -- Incolla in SQL Editor e premi Run DOPO schema.sql. Rieseguirlo riporta i corsi allo stato iniziale.
 
 begin;

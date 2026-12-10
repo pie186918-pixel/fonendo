@@ -1,4 +1,4 @@
-// Contenuti iniziali di VetLingo.
+// Contenuti iniziali di Fonendo.
 // Servono per la modalità demo (senza Supabase) e per generare supabase/seed.sql.
 // Formato dei passi:
 //   learn: { t:'learn', h:'Titolo', b:'Testo. **grassetto**, paragrafi separati da riga vuota', img?, link? }

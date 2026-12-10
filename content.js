@@ -1655,6 +1655,30 @@ window.SEED_COURSES = [
    {
     "label": "EMA – Categorizzazione degli antibiotici (AMEG)",
     "url": "https://www.ema.europa.eu/en/news/categorisation-antibiotics-used-animals-promotes-responsible-use-protect-public-animal-health"
+   },
+   {
+    "label": "WSAVA 2024 – Guidelines for the vaccination of dogs and cats",
+    "url": "https://wsava.org/global-guidelines/vaccination-guidelines/"
+   },
+   {
+    "label": "ESCCAP Italia – Linee guida sui parassiti",
+    "url": "https://www.esccap.it/"
+   },
+   {
+    "label": "ACVIM 2019 – Consensus sulla malattia mixomatosa della mitrale",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1111/jvim.15488"
+   },
+   {
+    "label": "IVETF – Consensus sul trattamento dell'epilessia",
+    "url": "https://www.ivetf.org/"
+   },
+   {
+    "label": "AAHA 2024 – Fluid Therapy Guidelines for Dogs and Cats",
+    "url": "https://www.aaha.org/resources/2024-aaha-fluid-therapy-guidelines-for-dogs-and-cats/"
+   },
+   {
+    "label": "Ministero della Salute – Ricetta elettronica veterinaria",
+    "url": "https://www.salute.gov.it/"
    }
   ],
   "lessons": [
@@ -1996,6 +2020,1195 @@ window.SEED_COURSES = [
       "q": "Quando si mette un collirio, la punta del flacone deve toccare l'occhio.",
       "a": false,
       "why": "Toccare l'occhio può ferirlo e contamina il flacone."
+     }
+    ]
+   },
+   {
+    "name": "Vaccini: essenziali e facoltativi",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Core e non core",
+      "b": "Le linee guida WSAVA dividono i vaccini in:\n\n**Essenziali (core)**: proteggono da malattie gravi e diffuse, per **tutti** gli animali.\n\n**Facoltativi (non core)**: solo per chi è davvero a rischio, in base a dove vive e cosa fa."
+     },
+     {
+      "t": "learn",
+      "h": "Nel cane",
+      "b": "**Core**: **cimurro**, **adenovirus** (protegge dall'epatite infettiva) e **parvovirus**.\n\nLa **rabbia** è obbligatoria per legge in molti paesi e per **viaggiare all'estero**.\n\n**Non core** in base al rischio: **leptospirosi** (spesso consigliata in Italia), **tosse dei canili** (Bordetella, parainfluenza), **leishmaniosi**."
+     },
+     {
+      "t": "learn",
+      "h": "Nel gatto",
+      "b": "**Core**: **panleucopenia**, **herpesvirus** e **calicivirus** (gli ultimi due causano il \"raffreddore del gatto\").\n\n**FeLV** (leucemia felina): consigliato nei **gattini** e nei gatti che **escono** o vivono con gatti positivi."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il vaccino",
+      "p": [
+       [
+        "Cimurro",
+        "Core nel cane"
+       ],
+       [
+        "Panleucopenia",
+        "Core nel gatto"
+       ],
+       [
+        "Leptospirosi",
+        "Non core nel cane, richiamo annuale"
+       ],
+       [
+        "FeLV",
+        "Gattini e gatti che escono"
+       ]
+      ]
+     },
+     {
+      "t": "learn",
+      "h": "Perché più dosi nel cucciolo",
+      "b": "Gli **anticorpi della mamma** proteggono il cucciolo ma bloccano anche il vaccino. Non si sa quando spariscono, quindi si vaccina **più volte**:\n\nsi inizia a **6–8 settimane**, si ripete ogni **2–4 settimane** e l'ultima dose si fa a **16 settimane o più**.\n\nWSAVA consiglia poi un richiamo a **circa 6 mesi** di età."
+     },
+     {
+      "t": "mc",
+      "q": "Perché l'ultima dose della serie del cucciolo si fa a 16 settimane o dopo?",
+      "o": [
+       "Perché prima il cucciolo è troppo piccolo",
+       "Perché gli anticorpi materni possono bloccare le dosi precedenti",
+       "Per legge"
+      ],
+      "a": 1,
+      "why": "A 16 settimane gli anticorpi della mamma sono quasi sempre spariti."
+     },
+     {
+      "t": "learn",
+      "h": "Ogni quanto",
+      "b": "Dopo la serie iniziale e il primo richiamo, i vaccini core vivi attenuati proteggono a lungo: WSAVA consiglia di ripeterli **non più spesso di ogni 3 anni**.\n\nAlcuni vaccini, come la **leptospirosi**, vanno invece fatti **ogni anno**."
+     },
+     {
+      "t": "tf",
+      "q": "Il vaccino per la leptospirosi protegge per 3 anni come quelli core.",
+      "a": false,
+      "why": "La protezione dura meno: si ripete ogni anno."
+     },
+     {
+      "t": "learn",
+      "h": "Il sarcoma da inoculazione",
+      "b": "Raramente nel **gatto** si sviluppa un tumore maligno nel punto di un'iniezione.\n\nPer questo i vaccini del gatto non si fanno tra le scapole ma in **parti basse delle zampe o della coda**, dove un eventuale tumore si può asportare più facilmente."
+     },
+     {
+      "t": "mc",
+      "q": "Dove si consiglia di vaccinare un gatto?",
+      "o": [
+       "Tra le scapole",
+       "In basso su zampe o coda",
+       "Nel collo"
+      ],
+      "a": 1,
+      "why": "In caso di sarcoma da inoculazione, la chirurgia su un arto o la coda è più efficace."
+     }
+    ]
+   },
+   {
+    "name": "Antiparassitari",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Le pulci vivono in casa",
+      "b": "Le pulci adulte che vedi sull'animale sono solo una piccola parte: la maggior parte della popolazione è fatta di **uova, larve e pupe** nell'ambiente (tappeti, cucce, divani).\n\nPer questo si trattano **tutti gli animali di casa**, con regolarità, e si pulisce l'ambiente."
+     },
+     {
+      "t": "learn",
+      "h": "Isoxazoline",
+      "b": "Fluralaner, afoxolaner, sarolaner e lotilaner sono **compresse** (o spot-on) che uccidono **pulci e zecche** per 1–3 mesi.\n\nSono molto usate; in rari casi sono state segnalate **convulsioni**, quindi si usano con cautela nei cani epilettici."
+     },
+     {
+      "t": "learn",
+      "h": "Zecche",
+      "b": "Possono trasmettere **babesiosi**, **ehrlichiosi**, **anaplasmosi** e **borreliosi** (malattia di Lyme).\n\nSi tolgono con una **pinzetta** o un levazecche, prendendo la zecca vicino alla pelle e tirando con costanza, **senza schiacciarla**. Non si usano olio, alcol o fuoco."
+     },
+     {
+      "t": "mc",
+      "q": "Come si toglie una zecca?",
+      "o": [
+       "Con l'olio per farla soffocare",
+       "Con una pinzetta vicino alla pelle, senza schiacciarla",
+       "Bruciandola"
+      ],
+      "a": 1,
+      "why": "Olio, alcol e fuoco possono far rigurgitare la zecca e aumentare il rischio di infezioni."
+     },
+     {
+      "t": "learn",
+      "h": "Filaria",
+      "b": "**Dirofilaria immitis** è un verme trasmesso dalle **zanzare** che vive nel cuore e nelle arterie dei polmoni. La **Pianura Padana** è una zona dove è molto diffusa.\n\nSi previene con un farmaco **una volta al mese** nella stagione delle zanzare, più un mese dopo. Prima di iniziare si fa un **test**, per essere sicuri che il cane non sia già infetto."
+     },
+     {
+      "t": "learn",
+      "h": "Leishmaniosi",
+      "b": "È trasmessa dai **pappataci** (flebotomi), attivi soprattutto al tramonto e di notte, nella stagione calda. È diffusa nel **centro-sud** e sempre più anche al **nord**.\n\nPrevenzione: **collari o spot-on repellenti**, che allontanano i pappataci, e il vaccino. Molti repellenti contengono **permetrina**: tossica per il gatto, quindi attenzione se in casa ci sono anche gatti."
+     },
+     {
+      "t": "tf",
+      "q": "Un collare antiparassitario per cani a base di permetrina si può usare anche su un gatto.",
+      "a": false,
+      "why": "La permetrina è tossica per il gatto."
+     },
+     {
+      "t": "learn",
+      "h": "Vermi intestinali",
+      "b": "I cuccioli spesso nascono già con **Toxocara**, che passa anche dalla mamma col latte.\n\nSecondo ESCCAP si sverminano a partire dalle **2 settimane**, ogni **2 settimane** fino a 2 settimane dopo lo svezzamento.\n\nToxocara è una **zoonosi**: le uova nell'ambiente possono infettare le persone, soprattutto i bambini."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il parassita a chi lo trasmette",
+      "p": [
+       [
+        "Filaria",
+        "Zanzare"
+       ],
+       [
+        "Leishmaniosi",
+        "Pappataci"
+       ],
+       [
+        "Babesiosi",
+        "Zecche"
+       ],
+       [
+        "Toxocara nel cucciolo",
+        "Mamma, anche col latte"
+       ]
+      ]
+     },
+     {
+      "t": "mc",
+      "q": "Prima di iniziare la prevenzione della filaria in un cane adulto mai trattato, cosa si fa?",
+      "o": [
+       "Niente",
+       "Un test per la filaria",
+       "Una radiografia"
+      ],
+      "a": 1,
+      "why": "Se il cane è già infetto, alcuni preventivi possono dare reazioni gravi: prima si testa."
+     }
+    ]
+   },
+   {
+    "name": "FANS e altri antidolorifici",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "I FANS veterinari",
+      "b": "Sono **antinfiammatori non steroidei** registrati per cani e gatti: per esempio **meloxicam**, **carprofen**, **robenacoxib**, **firocoxib**.\n\nRiducono **infiammazione e dolore**: si usano dopo le operazioni e nell'**artrosi**.\n\nIl **grapiprant** funziona in modo diverso (blocca un recettore delle prostaglandine), ma si usa anch'esso per l'artrosi del cane."
+     },
+     {
+      "t": "learn",
+      "h": "I rischi",
+      "b": "**Stomaco e intestino**: vomito, ulcere, sangue nelle feci (feci nere).\n\n**Reni**: soprattutto se l'animale è **disidratato** o ha la **pressione bassa**, come durante un'anestesia.\n\n**Fegato**: raramente.\n\nSi usa sempre la **dose minima efficace** e si controllano gli esami nelle terapie lunghe."
+     },
+     {
+      "t": "mc",
+      "q": "Un cane in terapia con un FANS ha feci nere e vomito. Cosa sospetti?",
+      "o": [
+       "Ulcera gastrointestinale",
+       "Effetto normale",
+       "Pancreatite sicura"
+      ],
+      "a": 0,
+      "why": "Feci nere indicano sangue digerito, spesso da un'ulcera."
+     },
+     {
+      "t": "learn",
+      "h": "Mai insieme",
+      "b": "**Non** si danno **due FANS insieme** e **non** si associano a **cortisonici**: il rischio di ulcere sale moltissimo.\n\nQuando si passa da un FANS a un altro, o da cortisonico a FANS, si lascia un periodo **senza farmaci** (washout) di qualche giorno, secondo l'indicazione del veterinario."
+     },
+     {
+      "t": "tf",
+      "q": "Un FANS e un cortisonico insieme danno un effetto antidolorifico migliore e sono sicuri.",
+      "a": false,
+      "why": "Insieme aumentano molto il rischio di ulcere: non si associano."
+     },
+     {
+      "t": "learn",
+      "h": "Il gatto",
+      "b": "Il gatto è più sensibile ai FANS. Ci sono FANS registrati per il gatto, come **meloxicam** e **robenacoxib**, da usare **solo** alle dosi per il gatto.\n\nI FANS per uso umano non si danno mai senza il veterinario, e il **paracetamolo** al gatto mai."
+     },
+     {
+      "t": "learn",
+      "h": "Altri antidolorifici",
+      "b": "**Gabapentin**: utile nel **dolore neuropatico** e nell'artrosi; nel gatto si usa anche per ridurre l'**ansia prima della visita**.\n\n**Amantadina**: aiuta nel dolore cronico, insieme ad altri farmaci.\n\n**Anticorpi monoclonali anti-NGF** per l'artrosi: **bedinvetmab** nel cane e **frunevetmab** nel gatto, con un'**iniezione al mese**."
+     },
+     {
+      "t": "mc",
+      "q": "Un gatto molto ansioso deve venire in visita. Quale farmaco viene spesso usato a casa prima della visita?",
+      "o": [
+       "Gabapentin",
+       "Carprofen",
+       "Furosemide"
+      ],
+      "a": 0,
+      "why": "Il gabapentin a casa, prima della visita, riduce la paura nel gatto."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il farmaco al suo uso",
+      "p": [
+       [
+        "Meloxicam",
+        "FANS"
+       ],
+       [
+        "Bedinvetmab",
+        "Anti-NGF per l'artrosi del cane"
+       ],
+       [
+        "Frunevetmab",
+        "Anti-NGF per l'artrosi del gatto"
+       ],
+       [
+        "Gabapentin",
+        "Dolore neuropatico e ansia nel gatto"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Cortisonici",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cosa sono",
+      "b": "Sono farmaci simili al **cortisolo**, l'ormone prodotto dalle surrenali. A dosi basse sono **antinfiammatori**; a dosi più alte **sopprimono il sistema immunitario** (si usano nelle malattie autoimmuni).\n\nEsempi: **prednisolone**, **metilprednisolone**, **desametasone** (molto più potente e di lunga durata)."
+     },
+     {
+      "t": "learn",
+      "h": "Nel gatto: prednisolone",
+      "b": "Il gatto trasforma poco il **prednisone** nella forma attiva. Per questo nel gatto si usa direttamente il **prednisolone**."
+     },
+     {
+      "t": "mc",
+      "q": "Perché nel gatto si preferisce il prednisolone al prednisone?",
+      "o": [
+       "Costa meno",
+       "Il gatto attiva poco il prednisone",
+       "Ha un sapore migliore"
+      ],
+      "a": 1,
+      "why": "Il prednisone deve essere trasformato dal fegato e il gatto lo fa poco."
+     },
+     {
+      "t": "learn",
+      "h": "Effetti collaterali nel cane",
+      "b": "Bere e urinare molto (**PU/PD**), **fame**, **ansimare**, aumento dell'**ALP**.\n\nNelle terapie lunghe: pelle sottile, infezioni, muscoli più deboli, un quadro simile alla **sindrome di Cushing** (Cushing iatrogeno)."
+     },
+     {
+      "t": "learn",
+      "h": "Nel gatto",
+      "b": "Il gatto tollera meglio i cortisonici del cane, ma ci sono due rischi in più: il **diabete** e, con le iniezioni a lunga durata, lo **scompenso cardiaco** in gatti con il cuore già malato."
+     },
+     {
+      "t": "learn",
+      "h": "Non si smette di colpo",
+      "b": "Con una terapia lunga le **surrenali si \"addormentano\"**: l'organismo smette di produrre il suo cortisolo.\n\nSe il farmaco si sospende di colpo può comparire una **crisi** simile all'Addison. La dose si **scala gradualmente**."
+     },
+     {
+      "t": "tf",
+      "q": "Dopo un mese di prednisolone ad alte dosi si può interrompere da un giorno all'altro.",
+      "a": false,
+      "why": "Le surrenali hanno bisogno di tempo per riprendere: si scala la dose."
+     },
+     {
+      "t": "mc",
+      "q": "Quale di questi è un effetto tipico dei cortisonici nel cane?",
+      "o": [
+       "Beve e urina di più",
+       "Non ha mai fame",
+       "Frequenza cardiaca bassissima"
+      ],
+      "a": 0,
+      "why": "PU/PD e fame sono gli effetti più comuni."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Dose bassa",
+        "Antinfiammatoria"
+       ],
+       [
+        "Dose alta",
+        "Immunosoppressiva"
+       ],
+       [
+        "Desametasone",
+        "Molto potente e lunga durata"
+       ],
+       [
+        "Sospensione brusca",
+        "Rischio di crisi surrenalica"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Antiemetici e protettori dello stomaco",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Prima: vomito o rigurgito?",
+      "b": "**Vomito**: atto attivo, con contrazioni dell'addome e nausea (salivazione, leccarsi le labbra). Il cibo è digerito o con bile.\n\n**Rigurgito**: passivo, senza sforzo, il cibo esce **non digerito** spesso a forma di \"salsicciotto\". Fa pensare a un problema dell'**esofago**."
+     },
+     {
+      "t": "mc",
+      "q": "Il cane butta fuori cibo non digerito, senza sforzo, poco dopo aver mangiato. È…",
+      "o": [
+       "Vomito",
+       "Rigurgito",
+       "Tosse"
+      ],
+      "a": 1,
+      "why": "Passivo e senza contrazioni addominali: rigurgito."
+     },
+     {
+      "t": "learn",
+      "h": "Antiemetici",
+      "b": "**Maropitant**: blocca i recettori NK1, funziona sia sul vomito sia sul **mal d'auto**.\n\n**Ondansetron**: blocca i recettori della serotonina 5-HT3, utile per esempio nel vomito da chemioterapia.\n\n**Metoclopramide**: antiemetico e aiuta lo svuotamento dello stomaco; **non** si usa se c'è un'**ostruzione**."
+     },
+     {
+      "t": "learn",
+      "h": "Attenzione",
+      "b": "Un antiemetico **toglie il sintomo, non la causa**. Prima di darlo si escludono problemi come **corpo estraneo**, ostruzione o pancreatite grave, che vanno trattati."
+     },
+     {
+      "t": "tf",
+      "q": "Se un cane vomita, si può dare subito un antiemetico senza indagare la causa.",
+      "a": false,
+      "why": "Si rischia di nascondere un corpo estraneo o un'ostruzione."
+     },
+     {
+      "t": "learn",
+      "h": "Protettori dello stomaco",
+      "b": "**Inibitori di pompa protonica** (omeprazolo, pantoprazolo): riducono molto l'**acidità**. Sono più efficaci della famotidina.\n\n**Sucralfato**: forma uno strato protettivo sopra le ulcere. Può ridurre l'assorbimento di altri farmaci, quindi si dà **a distanza** di circa 2 ore."
+     },
+     {
+      "t": "mc",
+      "q": "Perché il sucralfato si dà distanziato dagli altri farmaci?",
+      "o": [
+       "Perché ne riduce l'assorbimento",
+       "Perché fa vomitare",
+       "Non serve distanziarlo"
+      ],
+      "a": 0,
+      "why": "Lega altri farmaci nello stomaco e ne riduce l'assorbimento."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il farmaco",
+      "p": [
+       [
+        "Maropitant",
+        "Vomito e mal d'auto"
+       ],
+       [
+        "Omeprazolo",
+        "Riduce l'acidità"
+       ],
+       [
+        "Sucralfato",
+        "Strato protettivo sulle ulcere"
+       ],
+       [
+        "Metoclopramide",
+        "Svuotamento dello stomaco, non in caso di ostruzione"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Farmaci per il prurito e le allergie",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Prima la causa",
+      "b": "Prima di parlare di allergia si escludono le cause più comuni di prurito: **pulci**, **acari** (rogna), **infezioni** della pelle da batteri o lieviti.\n\nSolo dopo si pensa alla **dermatite atopica** (allergia ambientale) o all'**allergia alimentare**."
+     },
+     {
+      "t": "learn",
+      "h": "Allergia alimentare",
+      "b": "Si diagnostica con una **dieta di eliminazione**: per circa **8 settimane** il cane mangia **solo** un cibo con proteine **idrolizzate** o mai mangiate prima, senza snack né altro.\n\nSe il prurito migliora, si reintroduce il vecchio cibo: se il prurito torna, è confermata."
+     },
+     {
+      "t": "mc",
+      "q": "Quanto dura in genere una dieta di eliminazione?",
+      "o": [
+       "3 giorni",
+       "Circa 8 settimane",
+       "1 anno"
+      ],
+      "a": 1,
+      "why": "La pelle impiega settimane a migliorare: di solito si prova per circa 8 settimane."
+     },
+     {
+      "t": "learn",
+      "h": "Oclacitinib",
+      "b": "È un **inibitore delle JAK**: blocca i segnali che causano il prurito. Agisce **in poche ore**.\n\nSi dà per bocca ed è registrato per cani di **almeno 12 mesi**."
+     },
+     {
+      "t": "learn",
+      "h": "Lokivetmab",
+      "b": "È un **anticorpo monoclonale** che blocca l'**interleuchina 31**, una molecola chiave del prurito.\n\nSi fa con un'**iniezione**, che dura circa **un mese**."
+     },
+     {
+      "t": "learn",
+      "h": "Altre opzioni",
+      "b": "**Ciclosporina**: efficace nella dermatite atopica ma agisce **lentamente**, in alcune settimane.\n\n**Cortisonici**: efficaci e veloci, ma con molti effetti collaterali se usati a lungo.\n\n**Immunoterapia** (vaccino per l'allergia): l'unico trattamento che agisce sulla causa, ma ci vogliono mesi.\n\nGli **antistaminici** nel cane funzionano poco."
+     },
+     {
+      "t": "tf",
+      "q": "Gli antistaminici sono il trattamento più efficace per la dermatite atopica del cane.",
+      "a": false,
+      "why": "Nel cane hanno un effetto debole: si preferiscono altri farmaci."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il farmaco a come agisce",
+      "p": [
+       [
+        "Oclacitinib",
+        "Inibitore delle JAK, per bocca"
+       ],
+       [
+        "Lokivetmab",
+        "Anticorpo anti-IL-31, iniezione mensile"
+       ],
+       [
+        "Ciclosporina",
+        "Efficace ma lenta"
+       ],
+       [
+        "Immunoterapia",
+        "Agisce sulla causa, in mesi"
+       ]
+      ]
+     },
+     {
+      "t": "mc",
+      "q": "Un cane con prurito ha le pulci. Cosa si fa per prima cosa?",
+      "o": [
+       "Oclacitinib a vita",
+       "Trattare le pulci su tutti gli animali di casa",
+       "Dieta di eliminazione"
+      ],
+      "a": 1,
+      "why": "Prima si toglie la causa più semplice e comune."
+     }
+    ]
+   },
+   {
+    "name": "Farmaci per il cuore",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Gli stadi della mitrale",
+      "b": "Per la malattia della valvola mitrale del cane (consensus ACVIM 2019):\n\n**B1**: soffio, cuore non ingrandito.\n\n**B2**: soffio e **cuore ingrandito**, ma senza sintomi.\n\n**C**: ha avuto o ha **insufficienza cardiaca** (edema polmonare).\n\n**D**: insufficienza che non risponde più alle terapie standard."
+     },
+     {
+      "t": "learn",
+      "h": "Pimobendan",
+      "b": "Aumenta la forza del cuore e dilata i vasi (**inodilatatore**).\n\nNello stadio **B2** ritarda la comparsa dell'insufficienza cardiaca; negli stadi **C** e **D** fa parte della terapia standard."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con soffio mitralico e cuore ingrandito alla lastra, nessun sintomo. Stadio e farmaco tipico?",
+      "o": [
+       "B1, nessun farmaco",
+       "B2, pimobendan",
+       "C, solo furosemide"
+      ],
+      "a": 1,
+      "why": "Cuore ingrandito senza sintomi è B2, dove il pimobendan ritarda lo scompenso."
+     },
+     {
+      "t": "learn",
+      "h": "Diuretici",
+      "b": "**Furosemide** (o **torasemide**): fanno urinare e tolgono il liquido dai polmoni. Sono essenziali quando c'è **edema polmonare** (stadio C).\n\nVanno controllati **reni** ed **elettroliti** (potassio), perché i diuretici possono disidratare."
+     },
+     {
+      "t": "learn",
+      "h": "Altri",
+      "b": "**ACE-inibitori** (benazepril, enalapril) e **spironolattone**: riducono gli effetti dannosi degli ormoni che si attivano nello scompenso.\n\nNel **gatto con cardiomiopatia** si usa spesso il **clopidogrel** per ridurre il rischio di **trombi** (tromboembolismo aortico)."
+     },
+     {
+      "t": "learn",
+      "h": "Il controllo a casa",
+      "b": "Il proprietario conta gli **atti respiratori mentre il cane dorme**. Nella maggior parte dei cani con cardiopatia sono **meno di 30 al minuto**.\n\nSe superano i 30 in modo stabile, può iniziare un edema: si chiama il veterinario."
+     },
+     {
+      "t": "mc",
+      "q": "Un cane cardiopatico dorme con 42 atti respiratori al minuto, più del solito. Cosa fa il proprietario?",
+      "o": [
+       "Niente, è normale",
+       "Contatta il veterinario: può essere un edema in arrivo",
+       "Gli dà da mangiare"
+      ],
+      "a": 1,
+      "why": "Più di 30 atti al minuto nel sonno è un campanello d'allarme di edema polmonare."
+     },
+     {
+      "t": "tf",
+      "q": "Il clopidogrel si usa nel gatto con cardiomiopatia per prevenire i trombi.",
+      "a": true,
+      "why": "Riduce l'aggregazione delle piastrine e il rischio di tromboembolismo."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il farmaco",
+      "p": [
+       [
+        "Pimobendan",
+        "Inodilatatore"
+       ],
+       [
+        "Furosemide",
+        "Diuretico contro l'edema"
+       ],
+       [
+        "Benazepril",
+        "ACE-inibitore"
+       ],
+       [
+        "Clopidogrel",
+        "Prevenzione dei trombi nel gatto"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Antiepilettici",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Quando iniziare la terapia",
+      "b": "Secondo IVETF si consiglia di iniziare quando c'è almeno una di queste situazioni:\n\n**2 o più crisi in 6 mesi**,\n\nuno **stato epilettico** o **crisi a grappolo**,\n\nperiodi dopo la crisi molto lunghi o gravi (aggressività, cecità)."
+     },
+     {
+      "t": "learn",
+      "h": "Fenobarbitale",
+      "b": "Uno dei farmaci di prima scelta nel cane. Effetti collaterali: **sonnolenza** all'inizio, fame, PU/PD.\n\nPuò danneggiare il **fegato**: si controllano **esami epatici** e **livelli del farmaco nel sangue**. Accelera anche il metabolismo di altri farmaci."
+     },
+     {
+      "t": "learn",
+      "h": "Altri antiepilettici",
+      "b": "**Imepitoina**: per l'epilessia idiopatica del cane, ben tollerata.\n\n**Bromuro di potassio**: nel cane, spesso in aggiunta. **Non si usa nel gatto**, dove può causare problemi respiratori gravi.\n\n**Levetiracetam**: molto sicuro, usato come aggiunta e nelle emergenze."
+     },
+     {
+      "t": "tf",
+      "q": "Il bromuro di potassio è un buon antiepilettico per il gatto.",
+      "a": false,
+      "why": "Nel gatto può causare una grave malattia polmonare: non si usa."
+     },
+     {
+      "t": "mc",
+      "q": "Quali controlli servono con il fenobarbitale?",
+      "o": [
+       "Esami del fegato e livelli nel sangue",
+       "Solo il peso",
+       "Nessuno"
+      ],
+      "a": 0,
+      "why": "Il fenobarbitale può danneggiare il fegato e la dose si regola sui livelli ematici."
+     },
+     {
+      "t": "learn",
+      "h": "Durante una crisi",
+      "b": "Per fermare una crisi in corso si usano **benzodiazepine** (diazepam, midazolam), per via **rettale**, **nasale** o **endovena**.\n\nIl proprietario, durante una crisi, non deve mettere le mani in bocca al cane: non soffoca con la lingua e potrebbe mordere senza volerlo."
+     },
+     {
+      "t": "learn",
+      "h": "Regole per il proprietario",
+      "b": "Tenere un **diario delle crisi** (data, durata, com'era).\n\nDare i farmaci **sempre agli stessi orari**.\n\n**Mai sospendere** la terapia di colpo: può scatenare crisi gravi."
+     },
+     {
+      "t": "mc",
+      "q": "Un proprietario vuole smettere il fenobarbitale perché il cane non ha crisi da 3 mesi. Cosa gli dici?",
+      "o": [
+       "Va bene, smetta pure oggi",
+       "Non va sospeso di colpo: si decide col veterinario ed eventualmente si scala",
+       "Raddoppi la dose"
+      ],
+      "a": 1,
+      "why": "La sospensione brusca può scatenare crisi, anche uno stato epilettico."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il farmaco",
+      "p": [
+       [
+        "Fenobarbitale",
+        "Prima scelta, controllare fegato e livelli"
+       ],
+       [
+        "Bromuro di potassio",
+        "Solo cane, mai gatto"
+       ],
+       [
+        "Levetiracetam",
+        "Molto sicuro, anche in emergenza"
+       ],
+       [
+        "Midazolam",
+        "Fermare una crisi in corso"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Farmaci per gli ormoni",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Insulina",
+      "b": "Nei diabetici si fa per **iniezione sottocute**, di solito **due volte al giorno** dopo il pasto.\n\nSi conserva in **frigorifero** e si mescola prima dell'uso **come dice il foglietto**: alcune insuline vanno agitate, altre solo rotolate delicatamente tra le mani."
+     },
+     {
+      "t": "learn",
+      "h": "L'errore delle siringhe",
+      "b": "Le insuline esistono in concentrazioni diverse, per esempio **U-40** e **U-100**, e ognuna ha le **sue siringhe**.\n\nUsare la siringa sbagliata fa dare una dose **molto diversa**: è un errore pericoloso, che può causare ipoglicemia grave."
+     },
+     {
+      "t": "mc",
+      "q": "Un proprietario ha finito le siringhe U-40 e vuole usare quelle U-100 che ha in casa. Cosa gli dici?",
+      "o": [
+       "Va bene, sono uguali",
+       "No: deve usare siringhe adatte alla sua insulina",
+       "Basta riempirle a metà"
+      ],
+      "a": 1,
+      "why": "Siringa e insulina devono avere la stessa concentrazione, altrimenti la dose è sbagliata."
+     },
+     {
+      "t": "learn",
+      "h": "Il controllo",
+      "b": "Si controlla la glicemia con **curve glicemiche** (più misurazioni in una giornata) o con **sensori** applicati sulla pelle che misurano il glucosio per circa due settimane.\n\nNel **gatto** il diabete può andare in **remissione** se si tratta presto, con insulina e una dieta povera di carboidrati."
+     },
+     {
+      "t": "tf",
+      "q": "Nel gatto diabetico la remissione è possibile, soprattutto se il trattamento inizia presto.",
+      "a": true,
+      "why": "Una buona parte dei gatti trattati bene e presto smette di avere bisogno dell'insulina."
+     },
+     {
+      "t": "learn",
+      "h": "Ipertiroidismo del gatto",
+      "b": "Si tratta con **tiamazolo** (metimazolo) per bocca o in gel sull'orecchio, una **dieta povera di iodio**, l'**iodio radioattivo** o la chirurgia.\n\nAttenzione: l'ipertiroidismo aumenta il flusso ai reni. Trattandolo, può venire fuori una **malattia renale** che prima era nascosta."
+     },
+     {
+      "t": "learn",
+      "h": "Cushing e ipotiroidismo nel cane",
+      "b": "**Cushing** (troppo cortisolo): si tratta con **trilostano**, che riduce la produzione di cortisolo. Servono controlli regolari perché una dose eccessiva può portare a un quadro simile all'**Addison**.\n\n**Ipotiroidismo**: si integra l'ormone con la **levotiroxina**."
+     },
+     {
+      "t": "mc",
+      "q": "Perché dopo aver curato l'ipertiroidismo di un gatto si ricontrollano i reni?",
+      "o": [
+       "Perché il farmaco li colora",
+       "Perché può emergere una malattia renale prima nascosta",
+       "Non serve"
+      ],
+      "a": 1,
+      "why": "L'ipertiroidismo aumenta la filtrazione e può mascherare la malattia renale."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il farmaco alla malattia",
+      "p": [
+       [
+        "Insulina",
+        "Diabete"
+       ],
+       [
+        "Tiamazolo",
+        "Ipertiroidismo del gatto"
+       ],
+       [
+        "Trilostano",
+        "Cushing del cane"
+       ],
+       [
+        "Levotiroxina",
+        "Ipotiroidismo del cane"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Fluidoterapia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Perché si danno fluidi",
+      "b": "Per tre motivi:\n\n**Shock**: riportare in fretta volume nei vasi.\n\n**Disidratazione**: rimettere l'acqua persa nei tessuti, più lentamente.\n\n**Mantenimento**: coprire il fabbisogno di un animale che non beve o non mangia."
+     },
+     {
+      "t": "learn",
+      "h": "Quali fluidi",
+      "b": "**Cristalloidi isotonici** (Ringer lattato, soluzione fisiologica 0,9%): i più usati per shock e disidratazione.\n\n**Soluzioni ipotoniche** (come il glucosio 5%): **non** si usano per lo shock, perché escono subito dai vasi.\n\nI **colloidi** sintetici oggi si usano molto meno, per i rischi su reni e coagulazione."
+     },
+     {
+      "t": "mc",
+      "q": "Quale fluido NON si usa per trattare lo shock?",
+      "o": [
+       "Ringer lattato",
+       "Fisiologica 0,9%",
+       "Glucosio 5%"
+      ],
+      "a": 2,
+      "why": "Il glucosio 5% si comporta come acqua libera e non resta nei vasi."
+     },
+     {
+      "t": "learn",
+      "h": "Calcolare il deficit",
+      "b": "**Deficit (litri) = peso (kg) × percentuale di disidratazione**.\n\nEsempio di calcolo: cane di 10 kg disidratato all'8% → 10 × 0,08 = **0,8 litri**, cioè 800 mL, che si reintegrano in genere in **più ore**.\n\nA questo si aggiungono il **mantenimento** e le **perdite in corso** (vomito, diarrea)."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto di 4 kg disidratato al 5%. Qual è il deficit?",
+      "o": [
+       "50 mL",
+       "200 mL",
+       "400 mL"
+      ],
+      "a": 1,
+      "why": "4 × 0,05 = 0,2 litri, cioè 200 mL."
+     },
+     {
+      "t": "learn",
+      "h": "Il mantenimento",
+      "b": "Indicativamente un cane o un gatto ha bisogno di circa **40–60 mL per kg al giorno**. Le formule precise (linee guida AAHA) tengono conto che gli animali piccoli hanno bisogno di più acqua per kg di quelli grandi.\n\nEsempio: 10 kg × 50 mL = **500 mL al giorno**, circa 21 mL all'ora."
+     },
+     {
+      "t": "learn",
+      "h": "Troppo liquido",
+      "b": "Il **sovraccarico** è pericoloso, soprattutto nel **gatto** e nei cardiopatici.\n\nSegni: **aumento di peso** rapido, **respiro più veloce**, **crepitii** ai polmoni, secrezione nasale chiara, gonfiore sotto la pelle.\n\nPer questo si **pesa** il paziente più volte al giorno e si controllano respiro e polmoni."
+     },
+     {
+      "t": "tf",
+      "q": "Un gatto in fluidoterapia che aumenta di peso e respira più veloce potrebbe ricevere troppi liquidi.",
+      "a": true,
+      "why": "Sono segni precoci di sovraccarico."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Shock",
+        "Volume veloce nei vasi"
+       ],
+       [
+        "Disidratazione",
+        "Reintegro in più ore"
+       ],
+       [
+        "Mantenimento",
+        "Circa 40–60 mL/kg al giorno"
+       ],
+       [
+        "Sovraccarico",
+        "Peso in aumento e crepitii"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Infusioni continue: calcolare la velocità",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è una CRI",
+      "b": "Una **infusione a velocità costante** (CRI) dà un farmaco in modo continuo, con una **pompa** a siringa o volumetrica. Si usa per analgesici, sedativi, farmaci per il cuore.\n\nIn questa lezione i numeri sono **esempi di calcolo**: le dosi vere le decide il veterinario."
+     },
+     {
+      "t": "learn",
+      "h": "Prima: le unità",
+      "b": "**1 mg = 1000 mcg** (microgrammi).\n\nLe dosi possono essere in **mcg/kg/min** oppure **mg/kg/h**. Prima di fare il calcolo si porta tutto nelle **stesse unità**."
+     },
+     {
+      "t": "mc",
+      "q": "Quanti microgrammi ci sono in 2,5 mg?",
+      "o": [
+       "25",
+       "250",
+       "2500"
+      ],
+      "a": 2,
+      "why": "2,5 × 1000 = 2500 mcg."
+     },
+     {
+      "t": "learn",
+      "h": "Formula con mg/kg/h",
+      "b": "**mL/h = dose (mg/kg/h) × peso (kg) ÷ concentrazione (mg/mL)**\n\nEsempio: dose 0,1 mg/kg/h, cane di 20 kg, farmaco a 2 mg/mL → 0,1 × 20 ÷ 2 = **1 mL/h**."
+     },
+     {
+      "t": "mc",
+      "q": "Dose 0,2 mg/kg/h, gatto di 5 kg, farmaco a 1 mg/mL. Quanti mL/h?",
+      "o": [
+       "0,5 mL/h",
+       "1 mL/h",
+       "2 mL/h"
+      ],
+      "a": 1,
+      "why": "0,2 × 5 = 1 mg/h; 1 mg/h ÷ 1 mg/mL = 1 mL/h."
+     },
+     {
+      "t": "learn",
+      "h": "Formula con mcg/kg/min",
+      "b": "Si moltiplica per **60** per passare dai minuti alle ore:\n\n**mL/h = dose (mcg/kg/min) × peso (kg) × 60 ÷ concentrazione (mcg/mL)**\n\nEsempio: 5 mcg/kg/min, cane di 10 kg, farmaco a 1000 mcg/mL (cioè 1 mg/mL) → 5 × 10 × 60 ÷ 1000 = **3 mL/h**."
+     },
+     {
+      "t": "mc",
+      "q": "Dose 2 mcg/kg/min, cane di 15 kg, farmaco a 500 mcg/mL. Quanti mL/h?",
+      "o": [
+       "1,8 mL/h",
+       "3,6 mL/h",
+       "6 mL/h"
+      ],
+      "a": 1,
+      "why": "2 × 15 × 60 = 1800 mcg/h; 1800 ÷ 500 = 3,6 mL/h."
+     },
+     {
+      "t": "learn",
+      "h": "Controlli di sicurezza",
+      "b": "Si scrive sulla siringa **farmaco, concentrazione e velocità**.\n\nSi fa **ricontrollare il calcolo** da un collega.\n\nSi controlla che la pompa sia impostata nelle **unità giuste** (mL/h)."
+     },
+     {
+      "t": "tf",
+      "q": "Nella formula con mcg/kg/min si moltiplica per 60 per ottenere i mL all'ora.",
+      "a": true,
+      "why": "Un'ora ha 60 minuti: si passa da \"al minuto\" ad \"all'ora\"."
+     }
+    ]
+   },
+   {
+    "name": "Pazienti speciali: reni, fegato, gravidanza",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Reni malati",
+      "b": "Molti farmaci escono dal corpo con l'urina. Se i reni funzionano poco, il farmaco si **accumula**: spesso si **riduce la dose** o si **allunga l'intervallo**.\n\nAlcuni farmaci **danneggiano i reni** e si evitano: per esempio gli **aminoglicosidi** (come la gentamicina) e i **FANS** se il paziente è disidratato o instabile."
+     },
+     {
+      "t": "learn",
+      "h": "Fegato malato",
+      "b": "Il fegato trasforma molti farmaci. Se non funziona bene, alcuni farmaci durano **molto più a lungo**, come certi sedativi e anestetici.\n\nNei pazienti con **encefalopatia epatica** (sintomi neurologici da fegato) si evitano le **benzodiazepine**."
+     },
+     {
+      "t": "mc",
+      "q": "Perché la gentamicina si evita in un cane con malattia renale?",
+      "o": [
+       "Perché è un antibiotico debole",
+       "Perché è tossica per i reni",
+       "Perché non si assorbe"
+      ],
+      "a": 1,
+      "why": "Gli aminoglicosidi sono nefrotossici."
+     },
+     {
+      "t": "learn",
+      "h": "Gravidanza",
+      "b": "Molti farmaci passano la placenta. Alcuni esempi da evitare:\n\n**Tetracicline**: macchiano i denti e disturbano le ossa dei cuccioli.\n\n**Fluorochinoloni**: possono danneggiare le cartilagini in crescita.\n\n**Griseofulvina** (antifungino): causa malformazioni.\n\n**Cortisonici ad alte dosi**: in fine gravidanza possono provocare il parto prematuro."
+     },
+     {
+      "t": "tf",
+      "q": "I fluorochinoloni sono una buona scelta nei cuccioli di cane in crescita.",
+      "a": false,
+      "why": "Possono danneggiare le cartilagini articolari in crescita."
+     },
+     {
+      "t": "learn",
+      "h": "Cuccioli e anziani",
+      "b": "**Cuccioli**: fegato e reni ancora immaturi, più acqua corporea; molti farmaci si comportano diversamente.\n\n**Anziani**: spesso prendono **tanti farmaci insieme** (politerapia): aumentano le **interazioni** e gli errori. Si rivede periodicamente l'elenco dei farmaci."
+     },
+     {
+      "t": "mc",
+      "q": "Un antifungino noto per causare malformazioni nei feti è…",
+      "o": [
+       "Griseofulvina",
+       "Omeprazolo",
+       "Maropitant"
+      ],
+      "a": 0,
+      "why": "La griseofulvina è teratogena: vietata in gravidanza."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il paziente all'attenzione",
+      "p": [
+       [
+        "Malattia renale",
+        "Ridurre dose o allungare intervallo"
+       ],
+       [
+        "Encefalopatia epatica",
+        "Evitare le benzodiazepine"
+       ],
+       [
+        "Gravidanza",
+        "Evitare tetracicline e griseofulvina"
+       ],
+       [
+        "Anziano con tanti farmaci",
+        "Controllare le interazioni"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Interazioni e controindicazioni",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "FANS e cortisonici",
+      "b": "Insieme aumentano moltissimo il rischio di **ulcere** e perforazioni. È l'interazione più importante da ricordare."
+     },
+     {
+      "t": "learn",
+      "h": "I tre nemici del rene",
+      "b": "**FANS + ACE-inibitore + diuretico** insieme riducono molto il flusso di sangue ai reni e possono causare un **danno renale acuto**, soprattutto in un animale disidratato.\n\nQuando servono insieme, si controllano spesso reni e idratazione."
+     },
+     {
+      "t": "mc",
+      "q": "Quale combinazione è particolarmente pericolosa per i reni?",
+      "o": [
+       "FANS + ACE-inibitore + diuretico",
+       "Vitamina + probiotico",
+       "Antiparassitario + vaccino"
+      ],
+      "a": 0,
+      "why": "Insieme riducono il flusso di sangue al rene."
+     },
+     {
+      "t": "learn",
+      "h": "Farmaci che accelerano o rallentano altri",
+      "b": "Il **fenobarbitale** \"accende\" gli enzimi del fegato: altri farmaci vengono eliminati **più in fretta** e funzionano meno.\n\nAl contrario, il **ketoconazolo** rallenta quegli enzimi: altri farmaci restano più a lungo e possono diventare tossici."
+     },
+     {
+      "t": "learn",
+      "h": "Sindrome serotoninergica",
+      "b": "Più farmaci che aumentano la **serotonina** insieme, per esempio **tramadolo** con **fluoxetina** o altri antidepressivi, possono causare: agitazione, tremori, temperatura alta, frequenza cardiaca alta."
+     },
+     {
+      "t": "tf",
+      "q": "Tramadolo e fluoxetina insieme possono causare una sindrome serotoninergica.",
+      "a": true,
+      "why": "Entrambi aumentano la serotonina."
+     },
+     {
+      "t": "learn",
+      "h": "Controindicazioni da ricordare",
+      "b": "**Metoclopramide** se c'è un'ostruzione intestinale.\n\n**Bario** se si sospetta una perforazione.\n\n**Permetrina** nel gatto.\n\n**Isoxazoline** con cautela nei cani con convulsioni.\n\n**Ivermectina** ad alte dosi nei cani con mutazione MDR1."
+     },
+     {
+      "t": "mc",
+      "q": "Un cane in terapia con fenobarbitale prende un altro farmaco che funziona meno del previsto. Perché?",
+      "o": [
+       "Il fenobarbitale accelera il suo smaltimento dal fegato",
+       "È una coincidenza",
+       "Il cane è allergico"
+      ],
+      "a": 0,
+      "why": "Il fenobarbitale induce gli enzimi epatici."
+     },
+     {
+      "t": "match",
+      "q": "Abbina la combinazione al rischio",
+      "p": [
+       [
+        "FANS + cortisonico",
+        "Ulcere"
+       ],
+       [
+        "Tramadolo + fluoxetina",
+        "Sindrome serotoninergica"
+       ],
+       [
+        "Fenobarbitale + altro farmaco",
+        "Altro farmaco meno efficace"
+       ],
+       [
+        "FANS + ACE-inibitore + diuretico",
+        "Danno renale"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Antidoti principali",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Antagonisti",
+      "b": "Alcuni farmaci hanno un \"antidoto\" specifico:\n\n**Oppioidi** → **naloxone**.\n\n**Benzodiazepine** → **flumazenil**.\n\n**Alfa-2 agonisti** → **atipamezolo**.\n\n**Rodenticidi anticoagulanti** → **vitamina K1**."
+     },
+     {
+      "t": "learn",
+      "h": "Paracetamolo e antigelo",
+      "b": "**Paracetamolo** (soprattutto nel gatto): **N-acetilcisteina**, che aiuta il fegato a smaltire i metaboliti tossici.\n\n**Glicole etilenico**: **fomepizolo** oppure **etanolo**, che bloccano la sua trasformazione in sostanze tossiche. Funzionano solo nelle **prime ore**."
+     },
+     {
+      "t": "mc",
+      "q": "Antidoto per l'intossicazione da paracetamolo nel gatto?",
+      "o": [
+       "Vitamina K1",
+       "N-acetilcisteina",
+       "Naloxone"
+      ],
+      "a": 1,
+      "why": "La N-acetilcisteina sostiene la detossificazione."
+     },
+     {
+      "t": "learn",
+      "h": "Pesticidi",
+      "b": "**Organofosfati e carbammati**: salivazione, lacrimazione, diarrea, tremori, pupille piccole. Si usa **atropina**.\n\n**Metaldeide** (lumachicidi): tremori e convulsioni gravi, temperatura altissima. **Non c'è un antidoto**: si controllano le convulsioni e si raffredda.\n\n**Permetrina** nel gatto: si lava il gatto con acqua tiepida e sapone delicato, si controllano i tremori e spesso si usa l'**emulsione lipidica**."
+     },
+     {
+      "t": "tf",
+      "q": "La metaldeide dei lumachicidi ha un antidoto specifico.",
+      "a": false,
+      "why": "Non esiste antidoto: si fa terapia di supporto contro convulsioni e ipertermia."
+     },
+     {
+      "t": "learn",
+      "h": "Far vomitare: quando sì e quando no",
+      "b": "Il veterinario può indurre il vomito con farmaci (per esempio **apomorfina** nel cane) se l'ingestione è **recente**.\n\n**Non** si fa vomitare se ha ingerito **sostanze caustiche** o **derivati del petrolio**, o se l'animale **non è ben sveglio** o ha convulsioni.\n\nA casa **non** si usano sale o altri rimedi: sono pericolosi."
+     },
+     {
+      "t": "mc",
+      "q": "Un cane ha appena bevuto un detergente caustico. Si induce il vomito?",
+      "o": [
+       "Sì, subito",
+       "No: i caustici ripassando bruciano di nuovo l'esofago",
+       "Sì, con il sale"
+      ],
+      "a": 1,
+      "why": "Con i caustici il vomito aumenta il danno."
+     },
+     {
+      "t": "learn",
+      "h": "Carbone attivo",
+      "b": "Lega molti tossici nell'intestino e ne riduce l'assorbimento. Non funziona bene con alcune sostanze, come **metalli** e **xilitolo**, e non si usa se l'animale rischia di inalarlo."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il tossico al trattamento",
+      "p": [
+       [
+        "Oppioidi",
+        "Naloxone"
+       ],
+       [
+        "Organofosfati",
+        "Atropina"
+       ],
+       [
+        "Glicole etilenico",
+        "Fomepizolo o etanolo"
+       ],
+       [
+        "Rodenticidi anticoagulanti",
+        "Vitamina K1"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ricetta e farmaci controllati in Italia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "La ricetta elettronica",
+      "b": "In Italia dal **16 aprile 2019** la **Ricetta Elettronica Veterinaria (REV)** è obbligatoria per prescrivere i farmaci veterinari che richiedono ricetta.\n\nPermette di **tracciare** ogni farmaco, soprattutto gli antibiotici negli animali da reddito."
+     },
+     {
+      "t": "learn",
+      "h": "L'uso in deroga (la \"cascata\")",
+      "b": "Il veterinario deve usare prima un farmaco **registrato per quella specie e quella malattia**.\n\nSe non esiste, può usare, in ordine: un farmaco veterinario registrato per **un'altra specie o un'altra malattia**, poi un farmaco **per uso umano**, e così via. Questo percorso è previsto dal **Regolamento europeo 2019/6**."
+     },
+     {
+      "t": "mc",
+      "q": "Un farmaco per uso umano si può prescrivere a un cane…",
+      "o": [
+       "Sempre, è uguale",
+       "Solo se non c'è un farmaco veterinario adatto, seguendo la cascata",
+       "Mai"
+      ],
+      "a": 1,
+      "why": "L'uso in deroga è possibile, ma solo seguendo l'ordine previsto."
+     },
+     {
+      "t": "learn",
+      "h": "Gli stupefacenti",
+      "b": "Farmaci come **oppioidi**, **ketamina** e **benzodiazepine** sono **sostanze controllate** (DPR 309/1990).\n\nVanno conservati in un **armadio chiuso a chiave** e ogni movimento si scrive in un **registro di carico e scarico**."
+     },
+     {
+      "t": "tf",
+      "q": "La ketamina si può tenere su uno scaffale aperto in sala visita.",
+      "a": false,
+      "why": "È una sostanza controllata: va custodita sotto chiave e registrata."
+     },
+     {
+      "t": "learn",
+      "h": "Conservazione",
+      "b": "**Vaccini** e **insuline**: in frigorifero tra **2 e 8 °C**.\n\nI **flaconi multidose**, una volta aperti, hanno una **scadenza più breve** di quella stampata: si scrive sul flacone la data di apertura.\n\nI farmaci scaduti non si usano e si smaltiscono negli appositi contenitori."
+     },
+     {
+      "t": "learn",
+      "h": "Farmacovigilanza",
+      "b": "Se un animale ha una **reazione avversa** a un farmaco, il veterinario la **segnala** alle autorità. Così si scoprono effetti collaterali rari che non erano emersi negli studi."
+     },
+     {
+      "t": "mc",
+      "q": "A che temperatura si conservano i vaccini?",
+      "o": [
+       "A temperatura ambiente",
+       "In frigorifero tra 2 e 8 °C",
+       "Nel congelatore"
+      ],
+      "a": 1,
+      "why": "Il caldo e il congelamento li rovinano."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "REV",
+        "Ricetta elettronica veterinaria"
+       ],
+       [
+        "Cascata",
+        "Ordine per l'uso in deroga"
+       ],
+       [
+        "Registro di carico e scarico",
+        "Sostanze stupefacenti"
+       ],
+       [
+        "Farmacovigilanza",
+        "Segnalare reazioni avverse"
+       ]
+      ]
      }
     ]
    }

@@ -2,7 +2,11 @@
 'use strict';
 const CFG = window.VETLINGO_CONFIG || {};
 const DEMO = !(CFG.supabaseUrl && CFG.supabaseAnonKey);
-const sb = !DEMO && window.supabase ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
+// Leggo l'indirizzo PRIMA che Supabase lo ripulisca: serve per capire se arriviamo da un link "password dimenticata" o da un link scaduto
+const INIT_URL = location.hash + '&' + location.search;
+let RECOVERY = /type=recovery/.test(INIT_URL);
+const AUTH_ERR = (() => { const m = INIT_URL.match(/error_code=([^&]+)/) || INIT_URL.match(/error=([^&]+)/); return m ? decodeURIComponent(m[1]) : ''; })();
+const sb = !DEMO && window.supabase ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: true } }) : null;
 
 // ---------- utilità ----------
 const $ = id => document.getElementById(id);
@@ -86,16 +90,19 @@ async function boot() {
   if (!DEMO && !sb) { $('app').innerHTML = '<p class="wrap" style="padding-top:40px">Non riesco a caricare Supabase. Controlla la connessione e ricarica la pagina.</p>'; return; }
   if (DEMO) { await afterLogin(); return; }
   sb.auth.onAuthStateChange((ev, session) => {
-    if (ev === 'PASSWORD_RECOVERY') { renderAuth('newpass'); return; }
+    if (ev === 'PASSWORD_RECOVERY') { RECOVERY = true; renderAuth('newpass'); return; }
     if (ev === 'SIGNED_OUT') { user = null; profile = null; renderAuth('login'); }
   });
   const { data } = await sb.auth.getSession();
-  if (data.session) { user = data.session.user; await afterLogin(); }
-  else if (!location.hash.includes('type=recovery')) renderAuth('login');
+  if (location.hash && /access_token|error/.test(location.hash)) history.replaceState(null, '', location.pathname);
+  if (RECOVERY && data.session) { renderAuth('newpass'); return; }
+  if (data.session) { user = data.session.user; await afterLogin(); return; }
+  if (AUTH_ERR) { renderAuth('reset', AUTH_ERR === 'otp_expired' || /expired|invalid/i.test(AUTH_ERR) ? 'Il link è scaduto o è già stato usato. Chiedine uno nuovo qui sotto.' : 'Il link non ha funzionato (' + AUTH_ERR + '). Riprova.'); $('aMsg').className = 'msg err'; return; }
+  renderAuth('login');
 }
 
 function renderAuth(mode, note) {
-  const titles = { login: 'Accedi', signup: 'Crea un account', reset: 'Recupera la password', newpass: 'Nuova password' };
+  const titles = { login: 'Accedi', signup: 'Crea un account', reset: 'Recupera la password', newpass: 'Scegli la nuova password' };
   $('app').innerHTML = `<div class="auth"><h1>Fonendo</h1><p class="sub">Veterinaria per cani e gatti, una lezione alla volta.</p>
   <form class="panel" id="authForm"><h2 style="font-size:26px">${titles[mode]}</h2>
    ${mode === 'signup' ? '<label for="aName">Nome</label><input id="aName" autocomplete="name" required>' : ''}
@@ -121,7 +128,7 @@ function renderAuth(mode, note) {
         else { m.className = 'msg okm'; m.textContent = 'Fatto! Controlla la tua email e clicca il link di conferma, poi accedi.'; }
       }
       if (mode === 'reset') { const r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }); if (r.error) throw r.error; m.className = 'msg okm'; m.textContent = 'Ti ho mandato un link per cambiare la password.'; }
-      if (mode === 'newpass') { const r = await sb.auth.updateUser({ password: pass }); if (r.error) throw r.error; history.replaceState(null, '', location.pathname); const s = await sb.auth.getSession(); user = s.data.session.user; await afterLogin(); }
+      if (mode === 'newpass') { const r = await sb.auth.updateUser({ password: pass }); if (r.error) throw r.error; RECOVERY = false; history.replaceState(null, '', location.pathname); user = r.data.user; await afterLogin(); }
     } catch (err) { m.className = 'msg err'; m.textContent = traduci(err); }
   };
 }

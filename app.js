@@ -154,6 +154,7 @@ async function afterLogin() {
     if (p) P = { xp: p.xp || 0, done: p.done || {}, review: p.review || [], days: p.days || [] };
   } catch (err) { $('app').innerHTML = `<p class="wrap" style="padding-top:40px">Non riesco a caricare i dati: ${esc(err.message || err)}</p>`; return; }
   route();
+  maybeShowAppSheet();
 }
 
 // ---------- navigazione ----------
@@ -179,6 +180,7 @@ function header() {
    <a class="chip ${view === 'home' ? 'on' : ''}" href="#">Corsi</a>
    ${isEditor() ? `<a class="chip ${view === 'editor' ? 'on' : ''}" href="#editor">Modifica corsi</a>` : ''}
    ${isAdmin() ? `<a class="chip ${view === 'utenti' ? 'on' : ''}" href="#utenti">Utenti e ruoli</a>` : ''}
+   <button class="chip" id="appBtn">${isStandalone() ? 'App e notifiche' : 'Installa app'}</button>
    ${DEMO ? '' : '<button class="chip" id="outBtn">Esci</button>'}
   </nav>
   ${DEMO ? '<div class="demo">Modalità demo: Supabase non è ancora collegato, quindi niente login e i dati restano in questo browser. Inserisci URL e chiave in config.js per attivare gli account.</div>' : ''}
@@ -186,6 +188,7 @@ function header() {
 }
 function bindHeader() {
   $('revBtn').onclick = startReview;
+  $('appBtn').onclick = openAppSheet;
   if ($('outBtn')) $('outBtn').onclick = () => sb.auth.signOut();
 }
 function streak() {
@@ -441,6 +444,82 @@ async function renderUsers(note) {
     document.querySelectorAll('[data-u]').forEach(s => s.onchange = async () => { try { await api.setRole(s.dataset.u, s.value); renderUsers({ t: 'Ruolo aggiornato.' }); } catch (e) { renderUsers({ t: traduci(e), err: true }); } });
   } catch (e) { $('uTable').innerHTML = `<p class="msg err">${esc(traduci(e))}</p>`; }
 }
+
+// ---------- installa app e notifiche ----------
+let deferredPrompt = null;
+const UA = navigator.userAgent;
+const IS_IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_ANDROID = /Android/.test(UA);
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; if ($('appSheet')) renderAppSheet(); });
+window.addEventListener('appinstalled', () => { deferredPrompt = null; if ($('appSheet')) renderAppSheet(); });
+const SHARE_ICON = '<svg class="ios-share" viewBox="0 0 24 24" aria-label="Condividi"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function notifState() {
+  if (!('Notification' in window) || !('serviceWorker' in navigator)) return 'unsupported';
+  return Notification.permission; // default | granted | denied
+}
+function installPart() {
+  if (isStandalone()) return '<p><b>Fonendo è già installato su questo dispositivo.</b></p>';
+  if (deferredPrompt) return `<p>Mettila nella schermata Home e aprila come un'app, a schermo intero.</p><button class="go" id="installBtn">Installa Fonendo</button>`;
+  if (IS_IOS) return `<p>Su iPhone e iPad si installa da <b>Safari</b>:</p><ol>
+    <li>Apri questo sito con <b>Safari</b>.</li>
+    <li>Tocca <b>Condividi</b> ${SHARE_ICON} nella barra in basso (su iPad è in alto).</li>
+    <li>Scorri e tocca <b>Aggiungi alla schermata Home</b>.</li>
+    <li>Tocca <b>Aggiungi</b> in alto a destra.</li></ol>`;
+  if (IS_ANDROID) return `<p>Su Android, con Chrome:</p><ol>
+    <li>Tocca il menu <b>⋮</b> in alto a destra.</li>
+    <li>Tocca <b>Installa app</b> oppure <b>Aggiungi a schermata Home</b>.</li>
+    <li>Conferma con <b>Installa</b>.</li></ol><p class="note">Se il tasto Installa non compare, aspetta qualche secondo sulla pagina oppure usa il menu ⋮.</p>`;
+  return `<p>Su computer, in Chrome o Edge clicca l'icona di installazione nella barra degli indirizzi, a destra.</p><p>Sul telefono apri <b>${esc(location.origin + location.pathname)}</b> e segui le istruzioni che compaiono.</p>`;
+}
+function notifPart() {
+  const st = notifState();
+  if (st === 'granted') return '<p><b>Le notifiche sono attive.</b></p>';
+  if (st === 'denied') return '<p>Le notifiche sono bloccate. Per riattivarle apri le impostazioni del browser (o del telefono) per questo sito e consenti le notifiche.</p>';
+  if (st === 'unsupported') return IS_IOS && !isStandalone()
+    ? '<p>Su iPhone le notifiche funzionano solo dall\'app installata (iOS 16.4 o più recente). Installala, aprila dall\'icona nella Home e attivale da lì, con il pulsante <b>App e notifiche</b>.</p>'
+    : '<p>Questo browser non supporta le notifiche.</p>';
+  return '<p>Ricevi un avviso da Fonendo sul telefono.</p><button class="go ghost" id="notifBtn">Attiva le notifiche</button>';
+}
+function renderAppSheet() {
+  const box = $('appSheet'); if (!box) return;
+  box.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-labelledby="appTitle">
+    <img class="appicon" src="icons/icon-192.png" alt="">
+    <h2 id="appTitle">${isStandalone() ? 'App e notifiche' : 'Installa Fonendo'}</h2>
+    ${installPart()}
+    <h3>Notifiche</h3>${notifPart()}
+    <div class="msg" id="appMsg"></div>
+    <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="go" id="appDone">Fatto</button></div></div>`;
+  $('appDone').onclick = closeAppSheet;
+  if ($('installBtn')) $('installBtn').onclick = async () => {
+    const p = deferredPrompt; if (!p) return; deferredPrompt = null;
+    p.prompt(); const r = await p.userChoice.catch(() => null);
+    if (r && r.outcome === 'accepted') { $('appMsg').className = 'msg okm'; $('appMsg').textContent = 'Fonendo è stato installato: lo trovi nella schermata Home.'; }
+    renderAppSheetKeepMsg();
+  };
+  if ($('notifBtn')) $('notifBtn').onclick = async () => {
+    const res = await Notification.requestPermission().catch(() => 'default');
+    if (res === 'granted') {
+      try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('Fonendo', { body: 'Notifiche attivate!', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png' }); } catch (e) {}
+    }
+    renderAppSheet();
+  };
+}
+function renderAppSheetKeepMsg() { const m = $('appMsg') ? $('appMsg').outerHTML : ''; renderAppSheet(); if (m && $('appMsg')) $('appMsg').outerHTML = m; }
+function openAppSheet() {
+  if ($('appSheet')) return;
+  const d = document.createElement('div'); d.id = 'appSheet'; d.className = 'sheet';
+  d.addEventListener('click', e => { if (e.target === d) closeAppSheet(); });
+  document.body.appendChild(d); renderAppSheet(); $('appDone').focus();
+}
+function closeAppSheet() { LS.set('fonendo-app-sheet-seen', true); const d = $('appSheet'); if (d) d.remove(); }
+function maybeShowAppSheet() {
+  if (LS.get('fonendo-app-sheet-seen', false)) return;
+  if (isStandalone() && notifState() !== 'default') return;
+  setTimeout(openAppSheet, 600);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('appSheet')) closeAppSheet(); });
 
 boot();
 })();

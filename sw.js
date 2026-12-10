@@ -1,6 +1,6 @@
 // Service worker di Fonendo: rende il sito installabile, lo fa aprire anche con poca rete e gestisce le notifiche.
-const CACHE = 'fonendo-v2';
-const SHELL = ['./', 'index.html', 'app.js?v=5', 'content.js?v=5', 'config.js?v=5', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'fonendo-v3';
+const SHELL = ['./', 'index.html', 'app.js?v=6', 'content.js?v=6', 'config.js?v=6', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}));

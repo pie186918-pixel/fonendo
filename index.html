@@ -41,14 +41,14 @@ button.chip:disabled{opacity:.5;cursor:default}
 .chead h2{font-size:30px;font-weight:600}
 .chead p{margin:4px 0 0;opacity:.92;max-width:56ch}
 .prog{font-weight:800;white-space:nowrap;align-self:start;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
-.path{position:relative;height:210px}
+.path{position:relative;min-height:180px}
 .path svg{position:absolute;inset:0;width:100%;height:100%}
 .node{position:absolute;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;background:#fff;color:var(--c);font:700 26px Fredoka,sans-serif;box-shadow:0 7px 0 rgba(0,0,0,.22)}
 .node:active{transform:translate(-50%,-46%);box-shadow:0 2px 0 rgba(0,0,0,.22)}
 .node:focus-visible{outline:4px solid #fff;outline-offset:4px}
 .node.done{background:#ffd84d;color:#5b4300}
 .node.locked{background:rgba(255,255,255,.35);color:rgba(255,255,255,.85);cursor:not-allowed;box-shadow:0 7px 0 rgba(0,0,0,.12)}
-.nlabel{position:absolute;transform:translateX(-50%);font-weight:800;font-size:14px;text-align:center;width:150px;line-height:1.25}
+.nlabel{position:absolute;transform:translateX(-50%);background:var(--c);border-radius:8px;padding:2px 6px;font-weight:800;font-size:14px;text-align:center;width:150px;line-height:1.25}
 .src{padding:4px 24px 20px;font-size:13px;opacity:.92}
 .src a{color:#fff}
 footer{padding-block:28px 40px;color:var(--mute);font-size:14px}
@@ -150,7 +150,7 @@ table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
 .scroll{overflow-x:auto}
 @media(max-width:800px){.ed{grid-template-columns:minmax(0,1fr)}.clist{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
-@media(max-width:600px){.node{width:62px;height:62px;font-size:22px}.nlabel{width:110px;font-size:13px}.chead h2{font-size:26px}.path{height:240px}.match{gap:8px}.match .opt{font-size:15px;padding:10px 12px}}
+@media(max-width:600px){.node{width:62px;height:62px;font-size:22px}.nlabel{width:110px;font-size:13px}.chead h2{font-size:26px}.match{gap:8px}.match .opt{font-size:15px;padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){.pbar i{transition:none}.shake{animation:none}}
 </style>
 </head>

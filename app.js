@@ -217,13 +217,17 @@ function renderHome() {
 function drawPaths() { document.querySelectorAll('.path').forEach(drawPath); }
 function drawPath(el) {
   const c = courses.find(x => x.id === el.dataset.c); if (!c) return;
-  const n = c.lessons.length, W = el.clientWidth, H = el.clientHeight; if (!n) { el.innerHTML = '<p style="padding:20px 24px">Nessuna lezione ancora.</p>'; return; }
-  const pts = c.lessons.map((l, i) => [W * (i + 1) / (n + 1), H * (i % 2 ? 0.56 : 0.32)]);
-  const d = pts.map((p, i) => i ? `C ${(pts[i - 1][0] + p[0]) / 2} ${pts[i - 1][1]}, ${(pts[i - 1][0] + p[0]) / 2} ${p[1]}, ${p[0]} ${p[1]}` : `M ${p[0]} ${p[1]}`).join(' ');
+  const n = c.lessons.length, W = el.clientWidth; if (!n) { el.innerHTML = '<p style="padding:20px 24px">Nessuna lezione ancora.</p>'; return; }
+  // Percorso a serpentina: più righe, ognuna da sinistra a destra e poi da destra a sinistra
+  const small = W < 600, rowH = small ? 150 : 165, perRow = Math.max(2, Math.min(6, Math.floor((W - 20) / (small ? 120 : 160))));
+  const rows = Math.ceil(n / perRow), colW = W / perRow;
+  el.style.height = (rows * rowH + 20) + 'px';
+  const pts = c.lessons.map((l, i) => { const r = Math.floor(i / perRow), k = i % perRow, col = r % 2 ? perRow - 1 - k : k; return [colW * (col + 0.5), r * rowH + (small ? 56 : 62) + (k % 2 ? 14 : 0)]; });
+  const d = pts.map((p, i) => { if (!i) return `M ${p[0]} ${p[1]}`; const a = pts[i - 1]; return a[1] === p[1] || Math.abs(a[1] - p[1]) < rowH / 2 ? `C ${(a[0] + p[0]) / 2} ${a[1]}, ${(a[0] + p[0]) / 2} ${p[1]}, ${p[0]} ${p[1]}` : `C ${a[0]} ${a[1] + rowH * 0.6}, ${p[0]} ${p[1] - rowH * 0.6}, ${p[0]} ${p[1]}`; }).join(' ');
   let h = `<svg aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="10" stroke-dasharray="2 18" stroke-linecap="round"/></svg>`;
   c.lessons.forEach((l, i) => {
     const done = P.done[l.id], open = i === 0 || P.done[c.lessons[i - 1].id]; const [x, y] = pts[i];
-    h += `<button class="node ${done ? 'done' : open ? '' : 'locked'}" style="left:${x}px;top:${y}px" data-c="${esc(c.id)}" data-l="${esc(l.id)}" aria-label="${esc(l.name)}${open ? '' : ' (bloccata)'}">${done ? '✓' : i + 1}</button><div class="nlabel" style="left:${x}px;top:${y + (W < 600 ? 40 : 48)}px;width:${Math.min(150, W / n - 8)}px">${esc(l.name)}</div>`;
+    h += `<button class="node ${done ? 'done' : open ? '' : 'locked'}" style="left:${x}px;top:${y}px" data-c="${esc(c.id)}" data-l="${esc(l.id)}" aria-label="${esc(l.name)}${open ? '' : ' (bloccata)'}">${done ? '✓' : i + 1}</button><div class="nlabel" style="left:${x}px;top:${y + (small ? 40 : 48)}px;width:${Math.min(150, colW - 10)}px">${esc(l.name)}</div>`;
   });
   el.innerHTML = h;
 }

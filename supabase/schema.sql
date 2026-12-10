@@ -112,3 +112,8 @@ create policy "progressi: solo i miei" on public.progress
 
 grant execute on function public.set_role(uuid, text) to authenticated;
 grant execute on function public.my_role() to authenticated;
+
+-- 5) Permessi per l'API (servono se "Grant API access to new tables automatically" è spento)
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles to authenticated;
+grant select, insert, update, delete on public.courses, public.lessons, public.progress to authenticated;

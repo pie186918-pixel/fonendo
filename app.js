@@ -96,7 +96,7 @@ async function boot() {
 
 function renderAuth(mode, note) {
   const titles = { login: 'Accedi', signup: 'Crea un account', reset: 'Recupera la password', newpass: 'Nuova password' };
-  $('app').innerHTML = `<div class="auth"><h1>VetLingo</h1><p class="sub">Veterinaria per cani e gatti, una lezione alla volta.</p>
+  $('app').innerHTML = `<div class="auth"><h1>Fonendo</h1><p class="sub">Veterinaria per cani e gatti, una lezione alla volta.</p>
   <form class="panel" id="authForm"><h2 style="font-size:26px">${titles[mode]}</h2>
    ${mode === 'signup' ? '<label for="aName">Nome</label><input id="aName" autocomplete="name" required>' : ''}
    ${mode !== 'newpass' ? '<label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" required>' : ''}
@@ -162,7 +162,7 @@ window.addEventListener('hashchange', () => { if (DEMO || user) route(); });
 function header() {
   const name = DEMO ? 'Modalità demo' : esc(profile?.display_name || profile?.email || user?.email || '');
   const role = DEMO ? '' : ` · ${esc(profile?.role || 'studente')}`;
-  return `<header class="top wrap"><div class="topbar"><div><h1>VetLingo</h1><p class="sub">Cani e gatti. ${name}${role}</p></div>
+  return `<header class="top wrap"><div class="topbar"><div><h1>Fonendo</h1><p class="sub">Cani e gatti. ${name}${role}</p></div>
   <div class="stats">
    <span class="chip" title="Giorni di fila">${ICON.fire}${streak()}&nbsp;${streak() === 1 ? 'giorno' : 'giorni'}</span>
    <span class="chip" title="Punti esperienza">${ICON.star}${P.xp}&nbsp;XP</span>

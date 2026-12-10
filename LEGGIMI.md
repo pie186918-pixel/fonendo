@@ -1,4 +1,4 @@
-# VetLingo: come metterlo online
+# Fonendo: come metterlo online
 
 Il sito è fatto da questi file:
 
@@ -17,7 +17,7 @@ Se apri il sito senza aver compilato `config.js`, parte in **modalità demo**: n
 
 ## 1. Prepara Supabase
 
-1. Vai su supabase.com, apri il tuo account e crea un **nuovo progetto** (per esempio `vetlingo`). Salvati la password del database.
+1. Vai su supabase.com, apri il tuo account e crea un **nuovo progetto** (per esempio `fonendo`). Salvati la password del database.
 2. Nel menu a sinistra apri **SQL Editor** → **New query**.
 3. Apri il file `supabase/schema.sql`, copia tutto, incollalo e premi **Run**. Deve dire "Success".
 4. Fai una nuova query con tutto il contenuto di `supabase/seed.sql` e premi **Run**. Così carichi i corsi.
@@ -42,16 +42,16 @@ Questa chiave può stare in un sito pubblico, è fatta apposta. **Non** mettere 
 
 ## 3. Pubblica su GitHub Pages
 
-1. Su GitHub crea un **nuovo repository pubblico**, per esempio `vetlingo`.
+1. Su GitHub crea un **nuovo repository pubblico**, per esempio `fonendo`.
 2. **Add file → Upload files**: trascina tutti i file e la cartella `supabase`, poi **Commit changes**.
 3. Vai in **Settings → Pages**. In "Build and deployment" scegli **Deploy from a branch**, branch **main**, cartella **/ (root)**, e salva.
-4. Dopo uno o due minuti il sito è su `https://TUO-NOME.github.io/vetlingo/`.
+4. Dopo uno o due minuti il sito è su `https://TUO-NOME.github.io/fonendo/`.
 
 ## 4. Collega il sito al login
 
 In Supabase vai in **Authentication → URL Configuration**:
 
-- **Site URL**: `https://TUO-NOME.github.io/vetlingo/`
+- **Site URL**: `https://TUO-NOME.github.io/fonendo/`
 - **Redirect URLs**: aggiungi lo stesso indirizzo.
 
 Senza questo passaggio i link delle email (conferma account e password dimenticata) porterebbero alla pagina sbagliata.

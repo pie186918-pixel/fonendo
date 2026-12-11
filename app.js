@@ -173,6 +173,7 @@ function header() {
   return `<header class="top wrap"><div class="topbar"><div><h1>Fonendo</h1><p class="sub">Cani e gatti. ${name}${role}</p></div>
   <div class="stats">
    <span class="chip" title="Giorni di fila">${ICON.fire}${streak()}&nbsp;${streak() === 1 ? 'giorno' : 'giorni'}</span>
+   <span class="chip vchip" id="vChip" title="${vite() < MAX_VITE ? 'Prossima vita tra ' + prossimaVita() : 'Vite piene'}">${ICON.heart}<b>${vite()}</b></span>
    <span class="chip" title="Punti esperienza">${ICON.star}${P.xp}&nbsp;XP</span>
    <button class="chip" id="revBtn" ${P.review.length ? '' : 'disabled'}>${ICON.rev}Ripasso (${P.review.length})</button>
   </div></div>
@@ -191,6 +192,38 @@ function bindHeader() {
   $('appBtn').onclick = openAppSheet;
   if ($('outBtn')) $('outBtn').onclick = () => sb.auth.signOut();
 }
+// ---------- vite (come su Duolingo) ----------
+// Salvate nei progressi dell'account (dentro "done", chiave _vite) così valgono su tutti i dispositivi.
+const MAX_VITE = 5, RICARICA_MS = 30 * 60 * 1000;
+function vite() {
+  let v = P.done._vite;
+  if (!v || typeof v.n !== 'number') v = { n: MAX_VITE, t: Date.now() };
+  if (v.n < MAX_VITE) { const k = Math.floor((Date.now() - v.t) / RICARICA_MS); if (k > 0) { v.n = Math.min(MAX_VITE, v.n + k); v.t += k * RICARICA_MS; } }
+  if (v.n >= MAX_VITE) v = { n: MAX_VITE, t: Date.now() };
+  P.done._vite = v; return v.n;
+}
+function cambiaVite(d) {
+  const prima = vite(); const v = P.done._vite;
+  v.n = Math.max(0, Math.min(MAX_VITE, prima + d));
+  if (prima >= MAX_VITE && v.n < MAX_VITE) v.t = Date.now();
+  if (v.n >= MAX_VITE) v.t = Date.now();
+  return v.n;
+}
+function prossimaVita() {
+  if (vite() >= MAX_VITE) return '';
+  const ms = Math.max(0, RICARICA_MS - (Date.now() - P.done._vite.t)), m = Math.ceil(ms / 60000);
+  return m <= 1 ? 'meno di un minuto' : m + ' minuti';
+}
+function senzaVite() {
+  const box = $('lesson'); box.style.setProperty('--c', '#e5484d'); box.hidden = false; document.body.style.overflow = 'hidden';
+  box.innerHTML = `<div class="stage"><div class="wrap end"><h2>Hai finito le vite</h2><p class="q" style="margin-top:12px;font-size:20px">La prossima vita arriva tra ${prossimaVita()}. Le vite si ricaricano da sole: una ogni 30 minuti, fino a ${MAX_VITE}.</p>
+  <p style="margin-top:10px">Intanto puoi fare il <b>ripasso</b>: non toglie vite e, se lo finisci, te ne ridà una.</p>
+  ${P.review.length ? '<button class="go" id="nvRev">Fai il ripasso</button>' : ''}<button class="go" id="nvOk" style="margin-left:8px;${P.review.length ? 'background:#888' : ''}">Torna ai corsi</button></div></div>`;
+  $('nvOk').onclick = () => { box.hidden = true; document.body.style.overflow = ''; route(); };
+  if ($('nvRev')) $('nvRev').onclick = startReview;
+}
+setInterval(() => { const c = $('vChip'); if (c && $('lesson').hidden) { const n = vite(); c.querySelector('b').textContent = n; c.title = n < MAX_VITE ? 'Prossima vita tra ' + prossimaVita() : 'Vite piene'; } }, 30000);
+
 function streak() {
   const set = new Set(P.days); let n = 0; const d = new Date();
   if (!set.has(today())) d.setDate(d.getDate() - 1);
@@ -248,6 +281,7 @@ const ro = new ResizeObserver(() => { if (view === 'home') drawPaths(); }); ro.o
 // ---------- lezione ----------
 let L;
 function startLesson(c, l) {
+  if (vite() <= 0) return senzaVite();
   run({ color: c.color, title: l.name, steps: (l.steps || []).map((s, i) => ({ ...s, key: l.id + ':' + i })), doneKey: l.id, src: c.sources });
 }
 function startReview() {
@@ -257,7 +291,7 @@ function startReview() {
   run({ color: '#e07b00', title: 'Ripasso', steps: shuffle(steps), review: true });
 }
 function run(o) {
-  L = Object.assign(o, { queue: o.steps.slice(), i: 0, hearts: 5, right: 0, asked: 0, wrongOnce: new Set(), total: o.steps.length, wrongNow: false });
+  L = Object.assign(o, { queue: o.steps.slice(), i: 0, hearts: (o.review || o.preview) ? MAX_VITE : vite(), right: 0, asked: 0, wrongOnce: new Set(), total: o.steps.length, wrongNow: false });
   const box = $('lesson'); box.style.setProperty('--c', o.color); box.hidden = false; document.body.style.overflow = 'hidden'; step();
 }
 function closeLesson() { $('lesson').hidden = true; document.body.style.overflow = ''; if (L && L.preview) { L = null; return; } L = null; route(); }
@@ -270,7 +304,7 @@ function media(s) {
 function extLink(s) { const u = safeUrl(s.link && s.link.url); return u ? `<a class="ext" href="${esc(u)}" target="_blank" rel="noopener">${esc(s.link.label || 'Apri la fonte')} ↗</a>` : ''; }
 function step() {
   const box = $('lesson');
-  if (L.hearts <= 0) return endScreen(false);
+  if (!L.review && L.hearts <= 0) return endScreen(false);
   if (!L.queue.length) return endScreen(true);
   const s = L.queue[0]; let body = '', ready = false;
   if (s.color) box.style.setProperty('--c', s.color);
@@ -278,7 +312,7 @@ function step() {
   else if (s.t === 'mc') body = `<p class="kind">Scegli la risposta giusta</p>${media(s)}<h2 class="q">${esc(s.q)}</h2><div class="opts">${(s.o || []).map((x, i) => `<button class="opt" data-i="${i}">${esc(x)}</button>`).join('')}</div>${extLink(s)}`;
   else if (s.t === 'tf') body = `<p class="kind">Vero o falso?</p>${media(s)}<h2 class="q">${esc(s.q)}</h2><div class="opts tf"><button class="opt" data-i="1">Vero</button><button class="opt" data-i="0">Falso</button></div>`;
   else if (s.t === 'match') { const A = shuffle((s.p || []).map((p, i) => [p[0], i])), B = shuffle((s.p || []).map((p, i) => [p[1], i])); body = `<p class="kind">Abbina le coppie</p><h2 class="q">${esc(s.q)}</h2><div class="match"><div class="col">${A.map(x => `<button class="opt" data-side="l" data-i="${x[1]}">${esc(x[0])}</button>`).join('')}</div><div class="col">${B.map(x => `<button class="opt" data-side="r" data-i="${x[1]}">${esc(x[0])}</button>`).join('')}</div></div>`; }
-  box.innerHTML = `<div class="wrap lbar"><button class="x" id="xBtn" aria-label="Esci">×</button><div class="pbar"><i style="width:${Math.min(100, L.i / Math.max(1, L.total) * 100)}%"></i></div><span class="hearts">${ICON.heart}<span id="hN">${L.hearts}</span></span></div>
+  box.innerHTML = `<div class="wrap lbar"><button class="x" id="xBtn" aria-label="Esci">×</button><div class="pbar"><i style="width:${Math.min(100, L.i / Math.max(1, L.total) * 100)}%"></i></div><span class="hearts">${ICON.heart}<span id="hN">${L.review ? '∞' : L.hearts}</span></span></div>
   <div class="stage"><div class="wrap">${body}</div></div>
   <div class="foot" id="foot"><div class="wrap"><div class="fb" id="fb"></div><button class="go" id="goBtn" ${ready ? '' : 'disabled'}>${s.t === 'learn' ? 'Ho capito' : 'Controlla'}</button></div></div>`;
   $('xBtn').onclick = closeLesson;
@@ -309,18 +343,19 @@ function grade(s, ok) {
     fb.innerHTML = `<strong>${['Esatto!', 'Perfetto!', 'Ottimo!', 'Giusto!'][L.asked % 4]}</strong>${s.why ? `<p>${esc(s.why)}</p>` : ''}`;
     if (L.review) P.review = P.review.filter(k => k !== s.key);
   } else {
-    L.hearts--; L.wrongNow = true; foot.className = 'foot ko';
+    if (!L.review && !L.preview) L.hearts = cambiaVite(-1);
+    L.wrongNow = true; foot.className = 'foot ko';
     fb.innerHTML = `<strong>Non proprio.</strong><p>${right != null ? 'Risposta giusta: ' + esc(right) + '. ' : s.t === 'match' ? 'Hai sbagliato qualche coppia. ' : ''}${esc(s.why || '')}</p>`;
     if (!L.preview && !P.review.includes(s.key)) P.review.push(s.key);
     if (!L.wrongOnce.has(s.key)) { L.wrongOnce.add(s.key); L.queue.push(s); }
   }
   if (!L.preview) saveProgress();
-  $('goBtn').disabled = false; $('goBtn').textContent = 'Continua'; $('hN').textContent = L.hearts;
+  $('goBtn').disabled = false; $('goBtn').textContent = 'Continua'; $('hN').textContent = L.review ? '∞' : L.hearts;
 }
 function endScreen(won) {
   const acc = L.asked ? Math.round(L.right / L.asked * 100) : 100, gain = L.preview ? 0 : won ? 10 + L.right : L.right;
-  if (!L.preview) { P.xp += gain; if (won) { if (L.doneKey) P.done[L.doneKey] = true; if (!P.days.includes(today())) P.days.push(today()); } saveProgress(); }
-  $('lesson').innerHTML = `<div class="stage"><div class="wrap end"><h2>${won ? (L.review ? 'Ripasso finito!' : 'Lezione completata!') : 'Vite finite'}</h2><p class="q" style="margin-top:12px;font-size:22px">${won ? esc(L.title) : 'Rileggi le schede e riprova: gli errori sono finiti nel ripasso.'}</p>
+  if (!L.preview) { if (won && L.review) cambiaVite(+1); P.xp += gain; if (won) { if (L.doneKey) P.done[L.doneKey] = true; if (!P.days.includes(today())) P.days.push(today()); } saveProgress(); }
+  $('lesson').innerHTML = `<div class="stage"><div class="wrap end"><h2>${won ? (L.review ? 'Ripasso finito!' : 'Lezione completata!') : 'Vite finite'}</h2><p class="q" style="margin-top:12px;font-size:22px">${won ? esc(L.title) : 'Rileggi le schede e riprova: gli errori sono finiti nel ripasso. Il ripasso non toglie vite e, se lo finisci, te ne ridà una. Le altre si ricaricano da sole, una ogni 30 minuti.'}</p>
   <div class="tiles"><div class="tile"><b>+${gain}</b>XP</div><div class="tile"><b>${acc}%</b>precisione</div><div class="tile"><b>${streak()}</b>${streak() === 1 ? 'giorno' : 'giorni'} di fila</div></div>
   <button class="go" id="endBtn">Continua</button>${L.src && L.src.length ? `<p class="srcl">Fonti: ${L.src.map(s => esc(s.label)).join(' · ')}</p>` : ''}</div></div>`;
   $('endBtn').onclick = closeLesson;

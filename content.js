@@ -12403,8 +12403,8 @@ window.SEED_COURSES = [
   "description": "Come si legge una lastra: proiezioni, opacità, addome e torace, con lastre vere da guardare.",
   "sources": [
    {
-    "label": "Wellcome Collection – lastre del Royal Veterinary College (CC BY-NC 4.0)",
-    "url": "https://wellcomecollection.org/works/d5x5s954"
+    "label": "Wikimedia Commons – radiografie di cani e gatti (licenze indicate su ogni immagine)",
+    "url": "https://commons.wikimedia.org/wiki/Category:X-rays_of_dogs"
    },
    {
     "label": "Univ. of Illinois – Atlante di anatomia radiografica",
@@ -12487,9 +12487,9 @@ window.SEED_COURSES = [
       "h": "Proiezioni",
       "b": "Si fanno sempre **almeno due proiezioni perpendicolari**: una **laterale** (destra o sinistra) e una **ventrodorsale** o **dorsoventrale**. Una sola lastra può nascondere una lesione.\n\nIl nome dice da dove entra il raggio e dove esce: ventrodorsale = entra dalla pancia, esce dalla schiena.",
       "img": {
-       "src": "https://iiif.wellcomecollection.org/image/A0000042/full/800%2C/0/default.jpg",
-       "credit": "Royal Veterinary College, Wellcome Collection, CC BY-NC 4.0",
-       "href": "https://wellcomecollection.org/works/kvx7mzga"
+       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Normal%20canine%20hips.JPG?width=1000",
+       "credit": "Joel Mills, Wikimedia Commons, CC BY-SA 3.0",
+       "href": "https://commons.wikimedia.org/wiki/File:Normal_canine_hips.JPG"
       }
      },
      {
@@ -12501,11 +12501,11 @@ window.SEED_COURSES = [
        "Obliqua"
       ],
       "a": 1,
-      "why": "Il cane è sdraiato sulla schiena e vedi entrambe le anche simmetriche: è una ventrodorsale.",
+      "why": "Le due anche e i due femori sono simmetrici ai lati della colonna e del bacino: il cane è sdraiato sulla schiena e il raggio va dalla pancia alla schiena. È una ventrodorsale. Queste anche sono normali.",
       "img": {
-       "src": "https://iiif.wellcomecollection.org/image/A0000042/full/800%2C/0/default.jpg",
-       "credit": "Royal Veterinary College, Wellcome Collection, CC BY-NC 4.0",
-       "href": "https://wellcomecollection.org/works/kvx7mzga"
+       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Normal%20canine%20hips.JPG?width=1000",
+       "credit": "Joel Mills, Wikimedia Commons, CC BY-SA 3.0",
+       "href": "https://commons.wikimedia.org/wiki/File:Normal_canine_hips.JPG"
       }
      },
      {
@@ -12527,11 +12527,11 @@ window.SEED_COURSES = [
      {
       "t": "learn",
       "h": "Addome normale",
-      "b": "In laterale si riconoscono **fegato** (dietro al diaframma), **stomaco**, **reni**, **milza** e **vescica**.\n\nIl **grasso** intorno agli organi è quello che li rende visibili: dà contrasto con i tessuti molli.",
+      "b": "Questa è la laterale dell'addome di un **gatto di 12 anni**: l'apparato digerente è normale.\n\nIn laterale si riconoscono **fegato** (dietro al diaframma), **stomaco**, **intestino** con le feci, **reni** e **vescica**. Il **grasso** intorno agli organi è quello che li rende visibili: dà contrasto con i tessuti molli.\n\nUn dettaglio in più: tra le ultime vertebre toraciche e la prima lombare c'è un piccolo \"becco\" di osso (**spondilosi**), comune negli animali anziani.",
       "img": {
-       "src": "https://iiif.wellcomecollection.org/image/A0000433/full/800%2C/0/default.jpg",
-       "credit": "Royal Veterinary College, Wellcome Collection, CC BY-NC 4.0",
-       "href": "https://content.www.wellcomecollection.org/works/k7smnyt6"
+       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Radio%20abdominale%20chat%20-%20LL%20G%20-%20normale.jpg?width=1000",
+       "credit": "Anja, Wikimedia Commons, CC BY-SA 4.0",
+       "href": "https://commons.wikimedia.org/wiki/File:Radio_abdominale_chat_-_LL_G_-_normale.jpg"
       }
      },
      {
@@ -12605,11 +12605,11 @@ window.SEED_COURSES = [
      {
       "t": "learn",
       "h": "Torace normale",
-      "b": "I polmoni pieni d'aria sono **scuri** e fanno da sfondo a cuore e vasi, che sono **tessuto molle**.\n\nPer questo il torace ha un ottimo contrasto naturale.",
+      "b": "Questa è la laterale del torace di una **gatta**.\n\nI polmoni pieni d'aria sono **scuri** e fanno da sfondo a cuore e vasi, che sono **tessuto molle**. Per questo il torace ha un ottimo contrasto naturale.",
       "img": {
-       "src": "https://iiif.wellcomecollection.org/image/A0000431/full/800%2C/0/default.jpg",
-       "credit": "Royal Veterinary College, Wellcome Collection, CC BY-NC 4.0",
-       "href": "https://wellcomecollection.org/works/d5x5s954"
+       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Radiografia-lateral-gato.jpg?width=1000",
+       "credit": "Aurelio A. Heckert, Wikimedia Commons, pubblico dominio",
+       "href": "https://commons.wikimedia.org/wiki/File:Radiografia-lateral-gato.jpg"
       }
      },
      {
@@ -12623,9 +12623,9 @@ window.SEED_COURSES = [
       "a": 0,
       "why": "Vedi la colonna in alto, lo sterno in basso e il cuore di profilo: è una laterale.",
       "img": {
-       "src": "https://iiif.wellcomecollection.org/image/A0000431/full/800%2C/0/default.jpg",
-       "credit": "Royal Veterinary College, Wellcome Collection, CC BY-NC 4.0",
-       "href": "https://wellcomecollection.org/works/d5x5s954"
+       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Radiografia-lateral-gato.jpg?width=1000",
+       "credit": "Aurelio A. Heckert, Wikimedia Commons, pubblico dominio",
+       "href": "https://commons.wikimedia.org/wiki/File:Radiografia-lateral-gato.jpg"
       }
      },
      {
@@ -12881,9 +12881,9 @@ window.SEED_COURSES = [
       "h": "Prima di guardare l'organo",
       "b": "1. **Identità**: è il paziente giusto, la data giusta?\n\n2. **Marker destra/sinistra** e **proiezione**: laterale destra, sinistra, ventrodorsale?\n\n3. **Qualità**: esposizione giusta (né troppo chiara né troppo scura), posizionamento dritto, momento del respiro corretto.\n\nUna lastra di cattiva qualità può simulare malattie che non ci sono.",
       "img": {
-       "src": "https://iiif.wellcomecollection.org/image/A0000431/full/800%2C/0/default.jpg",
-       "credit": "Royal Veterinary College, Wellcome Collection, CC BY-NC 4.0",
-       "href": "https://wellcomecollection.org/works/d5x5s954"
+       "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Radiographie%20thoracique%20chien.jpg?width=1000",
+       "credit": "Ophélie Tissier, Wikimedia Commons, CC BY-SA 4.0",
+       "href": "https://commons.wikimedia.org/wiki/File:Radiographie_thoracique_chien.jpg"
       }
      },
      {
@@ -13503,7 +13503,8 @@ window.SEED_COURSES = [
       "img": {
        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%A9mothorax.jpg?width=1000",
        "credit": "Fourrure (boulesdefourrure.fr), Wikimedia Commons, CC BY-SA 2.0",
-       "href": "https://commons.wikimedia.org/wiki/File:H%C3%A9mothorax.jpg"
+       "href": "https://commons.wikimedia.org/wiki/File:H%C3%A9mothorax.jpg",
+       "fix": true
       }
      },
      {
@@ -13519,7 +13520,8 @@ window.SEED_COURSES = [
       "img": {
        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%A9mothorax.jpg?width=1000",
        "credit": "Fourrure (boulesdefourrure.fr), Wikimedia Commons, CC BY-SA 2.0",
-       "href": "https://commons.wikimedia.org/wiki/File:H%C3%A9mothorax.jpg"
+       "href": "https://commons.wikimedia.org/wiki/File:H%C3%A9mothorax.jpg",
+       "fix": true
       }
      },
      {
@@ -13609,7 +13611,8 @@ window.SEED_COURSES = [
       "img": {
        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Carcinome%20mammaire%20m%C3%A9tastatique.jpg?width=1000",
        "credit": "Fourrure (boulesdefourrure.fr), Wikimedia Commons, CC BY-SA 2.0",
-       "href": "https://commons.wikimedia.org/wiki/File:Carcinome_mammaire_m%C3%A9tastatique.jpg"
+       "href": "https://commons.wikimedia.org/wiki/File:Carcinome_mammaire_m%C3%A9tastatique.jpg",
+       "fix": true
       }
      },
      {
@@ -13625,7 +13628,8 @@ window.SEED_COURSES = [
       "img": {
        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Carcinome%20mammaire%20m%C3%A9tastatique.jpg?width=1000",
        "credit": "Fourrure (boulesdefourrure.fr), Wikimedia Commons, CC BY-SA 2.0",
-       "href": "https://commons.wikimedia.org/wiki/File:Carcinome_mammaire_m%C3%A9tastatique.jpg"
+       "href": "https://commons.wikimedia.org/wiki/File:Carcinome_mammaire_m%C3%A9tastatique.jpg",
+       "fix": true
       }
      },
      {
@@ -14095,7 +14099,8 @@ window.SEED_COURSES = [
       "img": {
        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%A9mothorax.jpg?width=1000",
        "credit": "Fourrure (boulesdefourrure.fr), Wikimedia Commons, CC BY-SA 2.0",
-       "href": "https://commons.wikimedia.org/wiki/File:H%C3%A9mothorax.jpg"
+       "href": "https://commons.wikimedia.org/wiki/File:H%C3%A9mothorax.jpg",
+       "fix": true
       }
      },
      {
@@ -14143,7 +14148,8 @@ window.SEED_COURSES = [
       "img": {
        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Carcinome%20mammaire%20m%C3%A9tastatique.jpg?width=1000",
        "credit": "Fourrure (boulesdefourrure.fr), Wikimedia Commons, CC BY-SA 2.0",
-       "href": "https://commons.wikimedia.org/wiki/File:Carcinome_mammaire_m%C3%A9tastatique.jpg"
+       "href": "https://commons.wikimedia.org/wiki/File:Carcinome_mammaire_m%C3%A9tastatique.jpg",
+       "fix": true
       }
      },
      {

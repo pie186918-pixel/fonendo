@@ -298,7 +298,7 @@ function closeLesson() { $('lesson').hidden = true; document.body.style.overflow
 function media(s) {
   let h = '';
   const src = safeUrl(s.img && s.img.src);
-  if (src) h += `<figure><img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer"><figcaption>${safeUrl(s.img.href) ? `<a href="${esc(safeUrl(s.img.href))}" target="_blank" rel="noopener">${esc(s.img.credit || 'Fonte immagine')}</a>` : esc(s.img.credit || '')}</figcaption></figure>`;
+  if (src) h += `<figure><img src="${esc(src)}"${s.img.fix ? ' class="fix"' : ''} alt="" loading="lazy" referrerpolicy="no-referrer"><figcaption>${safeUrl(s.img.href) ? `<a href="${esc(safeUrl(s.img.href))}" target="_blank" rel="noopener">${esc(s.img.credit || 'Fonte immagine')}</a>` : esc(s.img.credit || '')}</figcaption></figure>`;
   return h;
 }
 function extLink(s) { const u = safeUrl(s.link && s.link.url); return u ? `<a class="ext" href="${esc(u)}" target="_blank" rel="noopener">${esc(s.link.label || 'Apri la fonte')} ↗</a>` : ''; }
@@ -413,7 +413,8 @@ function stepFields(s, i) {
   const img = `<details ${s.img && s.img.src ? 'open' : ''}><summary class="hint" style="cursor:pointer">Immagine (facoltativa)</summary><div class="g2">
     <div><label>Indirizzo dell'immagine</label><input data-f="img.src" value="${esc(s.img?.src || '')}" placeholder="https://..."></div>
     <div><label>Crediti e licenza</label><input data-f="img.credit" value="${esc(s.img?.credit || '')}"></div>
-    <div><label>Pagina originale</label><input data-f="img.href" value="${esc(s.img?.href || '')}" placeholder="https://..."></div></div>
+    <div><label>Pagina originale</label><input data-f="img.href" value="${esc(s.img?.href || '')}" placeholder="https://..."></div>
+    <div><label><input type="checkbox" data-f="img.fix" ${s.img?.fix ? 'checked' : ''}> Aumenta il contrasto (per lastre sbiadite)</label></div></div>
     <p class="hint">Usa solo immagini tue o con licenza libera (es. Wikimedia Commons, Wellcome Collection) e scrivi sempre i crediti.</p></details>
    <details ${s.link && s.link.url ? 'open' : ''}><summary class="hint" style="cursor:pointer">Link esterno (facoltativo)</summary><div class="g2">
     <div><label>Testo del link</label><input data-f="link.label" value="${esc(s.link?.label || '')}"></div>
@@ -444,7 +445,7 @@ function readSteps() {
     if (t === 'tf') { s.q = g('q').trim(); s.a = g('a') === '1'; s.why = g('why').trim(); }
     if (t === 'match') { s.q = g('q').trim(); s.p = g('p').split('\n').map(r => r.split('|').map(x => x.trim())).filter(r => r.length >= 2 && r[0] && r[1]).map(r => [r[0], r[1]]); }
     if (t !== 'match') {
-      const src = safeUrl(g('img.src')); if (src) s.img = { src, credit: g('img.credit').trim(), href: safeUrl(g('img.href')) };
+      const src = safeUrl(g('img.src')); if (src) { s.img = { src, credit: g('img.credit').trim(), href: safeUrl(g('img.href')) }; if (el.querySelector('[data-f="img.fix"]')?.checked) s.img.fix = true; }
       const lu = safeUrl(g('link.url')); if (lu) s.link = { label: g('link.label').trim(), url: lu };
     }
     return s;

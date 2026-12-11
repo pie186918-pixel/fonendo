@@ -200,14 +200,26 @@ function streak() {
 
 // ---------- home ----------
 function renderHome() {
-  $('app').innerHTML = header() + `<main class="wrap" id="courses">${courses.length ? courses.map(c => {
+  // Come su Duolingo: i corsi stanno in una barra (a sinistra su schermi larghi, in alto sul telefono) e si vede un corso alla volta
+  let cur = LS.get('fonendo-corso', null);
+  if (!courses.find(x => x.id === cur)) cur = courses[0]?.id;
+  const c = courses.find(x => x.id === cur);
+  const pick = courses.map(x => {
+    const nd = x.lessons.filter(l => P.done[l.id]).length;
+    return `<button class="cpick ${x.id === cur ? 'on' : ''}" data-pick="${esc(x.id)}" style="--c:${esc(x.color)}" ${x.id === cur ? 'aria-current="true"' : ''}><span class="cdot"></span><span class="cname">${esc(x.name)}</span><span class="cnum">${nd}/${x.lessons.length}</span></button>`;
+  }).join('');
+  let main = '<p>Non ci sono ancora corsi.</p>';
+  if (c) {
     const nd = c.lessons.filter(l => P.done[l.id]).length;
     const src = (c.sources || []).map(s => safeUrl(s.url) ? `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label)).join(' · ');
-    return `<section class="course" style="--c:${esc(c.color)}"><div class="chead"><div><h2>${esc(c.name)}</h2><p>${esc(c.description)}</p></div><span class="prog">${nd} di ${c.lessons.length} lezioni</span></div><div class="path" data-c="${esc(c.id)}"></div>${src ? `<div class="src">Fonti: ${src}</div>` : ''}</section>`;
-  }).join('') : '<p>Non ci sono ancora corsi.</p>'}</main>
+    main = `<section class="course" style="--c:${esc(c.color)}"><div class="chead"><div><h2>${esc(c.name)}</h2><p>${esc(c.description)}</p></div><span class="prog">${nd} di ${c.lessons.length} lezioni</span></div><div class="path" data-c="${esc(c.id)}"></div>${src ? `<div class="src">Fonti: ${src}</div>` : ''}</section>`;
+  }
+  $('app').innerHTML = header() + `<div class="wrap home">${courses.length ? `<nav class="cbar" aria-label="Scegli il corso"><div class="cbar-t">I tuoi corsi</div>${pick}</nav>` : ''}<main id="courses">${main}</main></div>
   <footer class="wrap">I contenuti sono preparati a partire dalle fonti indicate in ogni corso e possono contenere errori: per dosi e procedure fai sempre riferimento alla fonte o a un veterinario.</footer>`;
   bindHeader();
   drawPaths();
+  const on = document.querySelector('.cpick.on'); if (on && on.scrollIntoView && innerWidth < 900) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+  document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { LS.set('fonendo-corso', b.dataset.pick); renderHome(); });
   $('courses').onclick = e => {
     const b = e.target.closest('.node'); if (!b || b.classList.contains('locked')) return;
     const c = courses.find(x => x.id === b.dataset.c); const l = c.lessons.find(x => x.id === b.dataset.l);

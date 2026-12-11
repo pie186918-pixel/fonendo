@@ -53,6 +53,18 @@ window.SEED_COURSES = [
    {
     "label": "Manuale MSD Veterinario – Clinical pathology and procedures",
     "url": "https://www.msdvetmanual.com/clinical-pathology-and-procedures"
+   },
+   {
+    "label": "eClinPath – Cornell University, patologia clinica veterinaria",
+    "url": "https://eclinpath.com/"
+   },
+   {
+    "label": "IRIS – International Renal Interest Society, linee guida",
+    "url": "http://www.iris-kidney.com/guidelines/"
+   },
+   {
+    "label": "Dewey & da Costa – Practical Guide to Canine and Feline Neurology",
+    "url": "https://www.wiley.com/en-us/Practical+Guide+to+Canine+and+Feline+Neurology%2C+3rd+Edition-p-9781119946113"
    }
   ],
   "lessons": [
@@ -1639,6 +1651,1448 @@ window.SEED_COURSES = [
       "why": "Nella fibrillazione atriale le P mancano e il ritmo è irregolare."
      }
     ]
+   },
+   {
+    "name": "Raccogliere l'anamnesi",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Metà della diagnosi",
+      "b": "L'**anamnesi** è la storia raccontata dal proprietario. Spesso orienta la diagnosi più di qualsiasi esame.\n\nSi parte dal **segnalamento**: specie, razza, età, sesso, se è sterilizzato. Molte malattie dipendono da questi dati."
+     },
+     {
+      "t": "learn",
+      "h": "Il problema principale",
+      "b": "Chiedi **da quando**, **come è iniziato** (all'improvviso o piano piano), **come è cambiato** e se è **continuo o a episodi**.\n\nFai domande **aperte** (\"Mi racconti com'è andata\") e poi domande precise. Evita di suggerire la risposta."
+     },
+     {
+      "t": "learn",
+      "h": "La revisione dei sistemi",
+      "b": "Poi si passa in rassegna tutto: appetito, sete, urine, feci, vomito, tosse, peso, energia.\n\nInfine **ambiente e storia**: vaccini, antiparassitari, alimentazione, farmaci, viaggi (per esempio nelle zone della leishmania), altri animali in casa, accesso all'esterno."
+     },
+     {
+      "t": "mc",
+      "q": "Un proprietario dice che il cane \"vomita\". Qual è la domanda più utile per prima?",
+      "o": [
+       "Che marca di cibo usa?",
+       "Lo butta fuori con sforzo addominale o gli esce senza fatica?",
+       "È vaccinato?"
+      ],
+      "a": 1,
+      "why": "Distinguere vomito (attivo, con contrazioni) da rigurgito (passivo) cambia completamente le cause da cercare."
+     },
+     {
+      "t": "learn",
+      "h": "Quanto beve davvero",
+      "b": "\"Beve tanto\" è vago. Chiedi di **misurare l'acqua** in 24 ore.\n\nNel cane e nel gatto si parla di poliuria-polidipsia sopra circa **100 ml/kg al giorno**."
+     },
+     {
+      "t": "mc",
+      "q": "Un cane di 10 kg beve 1,5 litri al giorno, misurati. Cosa ne pensi?",
+      "o": [
+       "È normale",
+       "È polidipsia: 150 ml/kg al giorno",
+       "Beve troppo poco"
+      ],
+      "a": 1,
+      "why": "1500 ml diviso 10 kg fa 150 ml/kg/giorno, sopra la soglia di circa 100 ml/kg."
+     },
+     {
+      "t": "tf",
+      "q": "Se il proprietario dice che il cane non ha mai preso farmaci, non serve chiedere degli antiparassitari.",
+      "a": false,
+      "why": "Molti proprietari non considerano \"farmaci\" antiparassitari, integratori o rimedi umani: vanno chiesti uno per uno."
+     },
+     {
+      "t": "match",
+      "q": "Abbina la domanda a cosa serve",
+      "p": [
+       [
+        "Da quando?",
+        "Acuto o cronico"
+       ],
+       [
+        "Ha viaggiato al sud?",
+        "Malattie trasmesse da vettori"
+       ],
+       [
+        "È sterilizzata?",
+        "Piometra e tumori mammari"
+       ],
+       [
+        "Cosa mangia?",
+        "Problemi della dieta e intossicazioni"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Il fondo dell'occhio",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è",
+      "b": "Il **fondo dell'occhio** è la parte interna dietro al cristallino: **retina**, **vasi** e **disco ottico** (dove parte il nervo).\n\nÈ l'unico punto del corpo dove si vedono **vasi e nervo** direttamente, senza tagliare."
+     },
+     {
+      "t": "learn",
+      "h": "Come si guarda",
+      "b": "Si usa l'**oftalmoscopio** in una stanza buia. Spesso si **dilata la pupilla** con un collirio (tropicamide).\n\nAttenzione: dopo la dilatazione **non si possono più valutare i riflessi pupillari**, quindi vanno controllati prima."
+     },
+     {
+      "t": "learn",
+      "h": "Il tappeto lucido",
+      "b": "Nella parte alta c'è il **tapetum lucidum**, che riflette la luce (gli occhi che brillano al buio). Ha colori diversi: giallo, verde, blu.\n\nSotto c'è la parte scura, **non tappetale**. Nei cuccioli il tappeto è bluastro e cambia colore crescendo."
+     },
+     {
+      "t": "mc",
+      "q": "Perché i riflessi pupillari si controllano prima di mettere il collirio che dilata la pupilla?",
+      "o": [
+       "Perché il collirio brucia",
+       "Perché con la pupilla già dilatata non si può vedere se si restringe alla luce",
+       "Perché la luce rovina il collirio"
+      ],
+      "a": 1,
+      "why": "La tropicamide blocca la contrazione della pupilla per alcune ore."
+     },
+     {
+      "t": "learn",
+      "h": "Cosa si cerca",
+      "b": "**Iperriflettività** del tappeto (più lucido): la retina si è assottigliata, come nell'**atrofia progressiva della retina** o dopo un'infiammazione.\n\n**Vasi sottili o pochi**: degenerazione della retina.\n\n**Vasi tortuosi ed emorragie**: spesso **ipertensione**.\n\n**Distacco di retina**: una \"tenda\" grigia che fluttua."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto di 15 anni diventato cieco all'improvviso, pupille dilatate. Nel fondo vedi emorragie e retina sollevata. Cosa misuri subito?",
+      "o": [
+       "La glicemia",
+       "La pressione arteriosa",
+       "La temperatura"
+      ],
+      "a": 1,
+      "why": "Il distacco di retina con emorragie nel gatto anziano è tipico dell'ipertensione, spesso legata a malattia renale o ipertiroidismo."
+     },
+     {
+      "t": "tf",
+      "q": "Nell'atrofia progressiva della retina il tappeto diventa più scuro e opaco.",
+      "a": false,
+      "why": "Al contrario: la retina si assottiglia e il tappeto sotto appare più riflettente."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il reperto alla causa probabile",
+      "p": [
+       [
+        "Retina sollevata con emorragie",
+        "Ipertensione"
+       ],
+       [
+        "Tappeto molto riflettente, vasi sottili",
+        "Atrofia della retina"
+       ],
+       [
+        "Disco ottico gonfio e sfumato",
+        "Infiammazione del nervo ottico"
+       ],
+       [
+        "Tappeto bluastro in un cucciolo",
+        "Normale per l'età"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Nervi cranici",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Perché esaminarli",
+      "b": "I **12 nervi cranici** partono dal **tronco encefalico**. Se uno funziona male, la lesione è nel nervo stesso o nel tronco.\n\nSi esaminano tutti con pochi test, partendo dalla testa e dagli occhi."
+     },
+     {
+      "t": "learn",
+      "h": "Occhi",
+      "b": "**Risposta alla minaccia**: avvicini la mano all'occhio e l'animale chiude le palpebre. Serve la vista (nervo II), il cervello e il nervo facciale (VII) per chiudere.\n\n**Riflesso pupillare**: la luce restringe la pupilla. Va dal nervo II al nervo III.\n\n**Strabismo** e movimenti degli occhi: nervi III, IV e VI."
+     },
+     {
+      "t": "learn",
+      "h": "Faccia",
+      "b": "**Trigemino (V)**: sensibilità della faccia e muscoli della masticazione. Se è leso da tutti e due i lati, la **mandibola cade** e il cane non chiude la bocca.\n\n**Facciale (VII)**: muove orecchie, palpebre, labbra. Se è leso, la faccia \"cade\" da un lato e l'occhio non si chiude."
+     },
+     {
+      "t": "mc",
+      "q": "Un cane non chiude l'occhio quando gli tocchi l'angolo della palpebra, ma si ritrae dal dolore se gli tocchi il naso. Quale nervo è il sospetto?",
+      "o": [
+       "Facciale (VII)",
+       "Ottico (II)",
+       "Ipoglosso (XII)"
+      ],
+      "a": 0,
+      "why": "La sensibilità c'è (trigemino ok), ma manca la chiusura della palpebra: lavoro del nervo facciale."
+     },
+     {
+      "t": "learn",
+      "h": "Equilibrio, gola e lingua",
+      "b": "**Vestibolococleare (VIII)**: udito ed equilibrio. Se è colpito: **testa inclinata**, **nistagmo** (occhi che si muovono a scatti), cadute da un lato.\n\n**IX e X**: deglutizione e laringe. **XII**: lingua."
+     },
+     {
+      "t": "learn",
+      "h": "La sindrome di Horner",
+      "b": "Pupilla piccola (**miosi**), palpebra un po' abbassata, **terza palpebra** sollevata e occhio infossato, dallo stesso lato.\n\nÈ un danno ai nervi **simpatici** dell'occhio, che fanno un lungo giro dal collo al torace. Nel cane spesso è **idiopatica**, ma va cercata anche un'**otite media**."
+     },
+     {
+      "t": "tf",
+      "q": "Un cane cieco per un problema della retina può ancora avere la pupilla che si restringe alla luce.",
+      "a": true,
+      "why": "Il riflesso pupillare usa una via diversa e può restare presente anche con una vista molto ridotta; per questo non basta da solo per dire che l'animale vede."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il nervo alla funzione",
+      "p": [
+       [
+        "II – ottico",
+        "Vista"
+       ],
+       [
+        "V – trigemino",
+        "Sensibilità della faccia e masticazione"
+       ],
+       [
+        "VII – facciale",
+        "Muovere palpebre e labbra"
+       ],
+       [
+        "VIII – vestibolococleare",
+        "Equilibrio e udito"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Andatura e atassia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Guardarlo camminare",
+      "b": "Prima di toccare l'animale, **guardalo muoversi**: al passo, al trotto, in cerchio, su un pavimento che non scivola.\n\nTi chiedi: è un problema **ortopedico** (zoppia, dolore) o **neurologico** (non coordina, è debole)?"
+     },
+     {
+      "t": "learn",
+      "h": "Paresi e plegia",
+      "b": "**Paresi**: il movimento c'è ma è debole.\n\n**Plegia** (paralisi): il movimento volontario non c'è più.\n\n**Tetra-** quattro arti, **para-** solo i posteriori, **emi-** un lato."
+     },
+     {
+      "t": "learn",
+      "h": "Tre tipi di atassia",
+      "b": "**Propriocettiva**: l'animale non sa dove ha le zampe; le incrocia, struscia le unghie, appoggia il dorso del piede. Problema del **midollo spinale**.\n\n**Vestibolare**: testa inclinata, cade da un lato, gira in cerchio.\n\n**Cerebellare**: movimenti esagerati, passi \"da soldatino\" (**ipermetria**), tremori quando prova a fare qualcosa."
+     },
+     {
+      "t": "mc",
+      "q": "Un gatto alza le zampe in modo esagerato, oscilla e trema quando si avvicina alla ciotola, ma non è debole. Che atassia è?",
+      "o": [
+       "Propriocettiva",
+       "Vestibolare",
+       "Cerebellare"
+      ],
+      "a": 2,
+      "why": "Ipermetria e tremore intenzionale, con forza conservata, sono tipici del cervelletto."
+     },
+     {
+      "t": "learn",
+      "h": "Unghie consumate",
+      "b": "Guarda le **unghie**: se il dorso è consumato, l'animale **struscia le zampe**. È un segno di problema neurologico di lunga durata, anche quando in visita sembra camminare bene."
+     },
+     {
+      "t": "mc",
+      "q": "Cane anziano con le unghie posteriori consumate sul dorso, che incrocia le zampe dietro. Che tipo di problema è più probabile?",
+      "o": [
+       "Ortopedico",
+       "Neurologico del midollo spinale",
+       "Cardiaco"
+      ],
+      "a": 1,
+      "why": "Strusciare le zampe e incrociarle indica atassia propriocettiva, tipica delle lesioni del midollo."
+     },
+     {
+      "t": "tf",
+      "q": "Un cane con una zoppia ortopedica dolorosa di solito ha anche le reazioni posturali assenti.",
+      "a": false,
+      "why": "Nei problemi solo ortopedici le reazioni posturali sono normali, anche se il cane può essere riluttante per il dolore."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il termine",
+      "p": [
+       [
+        "Paraparesi",
+        "Posteriori deboli"
+       ],
+       [
+        "Tetraplegia",
+        "Nessun movimento ai quattro arti"
+       ],
+       [
+        "Ipermetria",
+        "Passi troppo alti"
+       ],
+       [
+        "Emiparesi",
+        "Un lato debole"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Palpazione dell'addome",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Come si fa",
+      "b": "L'animale in piedi, rilassato. Si usano **due mani**, una per lato, e si scorre **dal davanti verso dietro**, piano e poi più in profondità.\n\nNel gatto e nei cani piccoli spesso basta **una mano** che prende l'addome tra pollice e dita."
+     },
+     {
+      "t": "learn",
+      "h": "Cosa si sente nel normale",
+      "b": "Nel gatto si palpano facilmente i **reni**, le **anse intestinali**, la **vescica** (se piena) e spesso il colon con le feci.\n\nNel cane grande è più difficile: spesso si sentono solo la vescica e parte dell'intestino."
+     },
+     {
+      "t": "learn",
+      "h": "Dolore addominale",
+      "b": "Segni di dolore: l'animale **tende i muscoli**, si gira, geme, oppure assume la **\"posizione di preghiera\"** (davanti giù, sedere in alto).\n\nDolore molto forte o addome teso fanno pensare a **pancreatite**, **peritonite**, **ostruzione**."
+     },
+     {
+      "t": "mc",
+      "q": "Palpando un gatto senti due reni di forma diversa: uno grande e irregolare, l'altro piccolo. A cosa pensi tra queste?",
+      "o": [
+       "Normale per il gatto",
+       "Malattia renale, per esempio con un rene compensatorio o un tumore",
+       "Vescica piena"
+      ],
+      "a": 1,
+      "why": "Reni asimmetrici e irregolari sono anomali: si indaga con esami del sangue, urine ed ecografia."
+     },
+     {
+      "t": "learn",
+      "h": "Le anse ispessite",
+      "b": "Nel gatto, sentire anse intestinali **spesse e rigide** (\"come tubi di gomma\") fa pensare a **malattia infiammatoria intestinale** o **linfoma intestinale**.\n\nLa palpazione da sola non distingue: servono ecografia e biopsie."
+     },
+     {
+      "t": "learn",
+      "h": "Vescica: attenzione",
+      "b": "Una vescica **grande e dura** che non si svuota in un gatto maschio fa pensare a **ostruzione**.\n\nNon si spreme mai una vescica ostruita: può **rompersi**."
+     },
+     {
+      "t": "tf",
+      "q": "Se un cane grande non mostra dolore alla palpazione, si può escludere una malattia addominale grave.",
+      "a": false,
+      "why": "Nei cani grandi e muscolosi la palpazione è poco sensibile; con sintomi sospetti si fanno comunque esami di immagine."
+     },
+     {
+      "t": "mc",
+      "q": "Quale segno suggerisce dolore addominale anteriore, per esempio da pancreatite?",
+      "o": [
+       "Posizione di preghiera",
+       "Testa inclinata",
+       "Coda alta e scodinzolante"
+      ],
+      "a": 0,
+      "why": "La posizione di preghiera allunga l'addome anteriore e allevia il dolore."
+     }
+    ]
+   },
+   {
+    "name": "Esplorazione rettale",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Quando si fa",
+      "b": "Nel cane l'**esplorazione rettale** con un dito guantato e lubrificato fa parte della visita completa, soprattutto in caso di problemi a **defecare**, **urinare**, dolore alla schiena o **maschi anziani**.\n\nNel gatto si fa raramente, spesso in sedazione."
+     },
+     {
+      "t": "learn",
+      "h": "Cosa si sente",
+      "b": "**Sacche anali**: ai lati, a ore 4 e 8. Possono essere piene, dolenti o con una massa.\n\n**Prostata** nel maschio: davanti al bacino, sotto il retto.\n\n**Uretra**, **linfonodi sottolombari**, ossa del **bacino**, la **parete del retto** e le **feci**."
+     },
+     {
+      "t": "mc",
+      "q": "Dove si trovano le sacche anali guardando l'ano come un orologio?",
+      "o": [
+       "A ore 12 e 6",
+       "A ore 4 e 8",
+       "A ore 3 e 9 sopra la coda"
+      ],
+      "a": 1,
+      "why": "Le sacche anali stanno in basso ai lati, a circa ore 4 e 8."
+     },
+     {
+      "t": "learn",
+      "h": "La prostata",
+      "b": "Normale: **liscia, simmetrica, non dolente**, con un solco al centro.\n\n**Grande e simmetrica, non dolente** nel maschio intero anziano: spesso **iperplasia prostatica benigna**.\n\n**Dolente**: prostatite o ascesso.\n\n**Irregolare e dura**, soprattutto in un **maschio castrato**: sospetto di **tumore**."
+     },
+     {
+      "t": "mc",
+      "q": "Cane castrato di 11 anni con prostata grande, dura e irregolare. Cosa preoccupa di più?",
+      "o": [
+       "Iperplasia benigna",
+       "Tumore della prostata",
+       "Nulla, è normale"
+      ],
+      "a": 1,
+      "why": "Dopo la castrazione la prostata si rimpicciolisce: se è grande e irregolare il primo sospetto è il tumore."
+     },
+     {
+      "t": "learn",
+      "h": "La massa nelle sacche anali",
+      "b": "L'**adenocarcinoma delle sacche anali** può essere piccolo ma dare **calcio alto** nel sangue (ipercalcemia).\n\nPer questo in un cane con calcio alto si fa **sempre** l'esplorazione rettale."
+     },
+     {
+      "t": "tf",
+      "q": "In un cane con ipercalcemia non spiegata l'esplorazione rettale è uno degli esami da fare.",
+      "a": true,
+      "why": "Il tumore delle sacche anali è una causa classica di ipercalcemia e si trova con il dito."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il reperto",
+      "p": [
+       [
+        "Sacca anale piena e dolente",
+        "Impatto o infezione della sacca"
+       ],
+       [
+        "Prostata grande e liscia in maschio intero",
+        "Iperplasia benigna"
+       ],
+       [
+        "Linfonodi sottolombari grandi",
+        "Possibile diffusione di un tumore"
+       ],
+       [
+        "Parete del retto con un difetto molle a lato",
+        "Ernia perineale"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Apparato genitale maschile",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Testicoli",
+      "b": "Si controllano **entrambi i testicoli**: presenza nello scroto, dimensione, consistenza, dolore.\n\nNel cucciolo di solito scendono nello scroto entro **2 mesi** circa; se a **6 mesi** uno manca, è **criptorchidismo**."
+     },
+     {
+      "t": "learn",
+      "h": "Il testicolo rimasto dentro",
+      "b": "Il testicolo **ritenuto** (in addome o nell'inguine) ha un rischio molto più alto di diventare **tumore** e può **torcersi**.\n\nPer questo si consiglia di toglierlo. Il criptorchidismo è ereditario: questi cani non dovrebbero riprodursi."
+     },
+     {
+      "t": "mc",
+      "q": "Cane di 7 mesi con un solo testicolo nello scroto. Cosa si consiglia?",
+      "o": [
+       "Aspettare fino a 3 anni",
+       "Castrazione con rimozione di entrambi i testicoli",
+       "Nulla, è normale"
+      ],
+      "a": 1,
+      "why": "A 7 mesi il testicolo non scende più; quello ritenuto rischia tumore e torsione, ed è un difetto ereditario."
+     },
+     {
+      "t": "learn",
+      "h": "Tumori dei testicoli",
+      "b": "Nel cane anziano sono comuni. Il **sertolioma** può produrre **estrogeni**: il maschio diventa \"femminile\" (mammelle ingrossate, pelo perso su entrambi i lati, attira altri maschi) e il midollo osseo può soffrire.\n\nIl testicolo opposto spesso è **piccolo** (atrofico)."
+     },
+     {
+      "t": "learn",
+      "h": "Pene e prepuzio",
+      "b": "Si guarda il **pene** estraendolo dal prepuzio. Un po' di scolo giallastro dal prepuzio è comune nel cane intero (**balanopostite** lieve).\n\n**Parafimosi**: il pene resta fuori e non rientra. È un'**urgenza**: la mucosa si secca e si gonfia."
+     },
+     {
+      "t": "tf",
+      "q": "La parafimosi può aspettare qualche giorno senza rischi.",
+      "a": false,
+      "why": "Il pene esposto si gonfia e si danneggia: va lubrificato, ridotto e riposizionato subito."
+     },
+     {
+      "t": "mc",
+      "q": "Cane anziano intero con mammelle ingrossate, perdita di pelo simmetrica sui fianchi e un testicolo grande mentre l'altro è piccolo. Sospetto?",
+      "o": [
+       "Sertolioma che produce estrogeni",
+       "Ipotiroidismo",
+       "Allergia alimentare"
+      ],
+      "a": 0,
+      "why": "Femminilizzazione con testicolo asimmetrico è il quadro classico del sertolioma."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Criptorchidismo",
+        "Testicolo non sceso"
+       ],
+       [
+        "Parafimosi",
+        "Pene che non rientra"
+       ],
+       [
+        "Orchite",
+        "Testicolo infiammato e dolente"
+       ],
+       [
+        "Sertolioma",
+        "Tumore che può produrre estrogeni"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Mammelle e apparato genitale femminile",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Palpare le mammelle",
+      "b": "La cagna ha di solito **5 paia** di mammelle, la gatta **4 paia**. Si palpano **tutte**, una per una, cercando noduli, anche piccoli.\n\nPer ogni nodulo si annota: **dove**, **quanto è grande**, se è **mobile o attaccato**, se la pelle è **ulcerata**."
+     },
+     {
+      "t": "learn",
+      "h": "Perché è importante",
+      "b": "I **tumori mammari** sono tra i più comuni nella cagna non sterilizzata. Circa **la metà** è maligna.\n\nNella **gatta** la situazione è peggiore: la grande maggioranza dei tumori mammari è **maligna**. Ogni nodulo va preso sul serio."
+     },
+     {
+      "t": "mc",
+      "q": "Gatta di 10 anni con un nodulo di 1 cm in una mammella. Cosa fai?",
+      "o": [
+       "Aspetti che cresca",
+       "Lo consideri potenzialmente maligno e proponi esami e chirurgia",
+       "Lo tratti con antibiotici"
+      ],
+      "a": 1,
+      "why": "Nella gatta la maggior parte dei tumori mammari è maligna: si stadia e si toglie presto, di solito con mastectomia ampia."
+     },
+     {
+      "t": "learn",
+      "h": "La sterilizzazione protegge",
+      "b": "Sterilizzare la cagna **prima del primo calore** riduce moltissimo il rischio di tumori mammari. Dopo alcuni calori l'effetto protettivo diminuisce.\n\nAnche nella gatta la sterilizzazione precoce riduce il rischio."
+     },
+     {
+      "t": "learn",
+      "h": "La vulva e le perdite",
+      "b": "Si guarda la **vulva**: dimensione, perdite, arrossamento.\n\nPerdite **sanguinolente** in una cagna intera possono essere un calore normale. Perdite **purulente** dopo il calore fanno pensare a **piometra**.\n\nIn una cagna sterilizzata un comportamento \"da calore\" fa pensare a una **sindrome dell'ovaio residuo**."
+     },
+     {
+      "t": "tf",
+      "q": "Una cagna sterilizzata che mostra segni di calore può avere un pezzo di ovaio rimasto dopo l'intervento.",
+      "a": true,
+      "why": "È la sindrome dell'ovaio residuo: il tessuto ovarico rimasto produce ormoni."
+     },
+     {
+      "t": "learn",
+      "h": "La pseudogravidanza",
+      "b": "Circa 2 mesi dopo il calore, alcune cagne hanno mammelle gonfie, latte, nido, \"adottano\" peluche. È la **pseudogravidanza**, legata al calo del progesterone e all'aumento della **prolattina**.\n\nDi solito passa da sola; non bisogna stimolare le mammelle."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Nodulo mammario nella gatta",
+        "Spesso maligno"
+       ],
+       [
+        "Perdite di pus dopo il calore",
+        "Sospetto piometra"
+       ],
+       [
+        "Latte e nido senza gravidanza",
+        "Pseudogravidanza"
+       ],
+       [
+        "Calore dopo la sterilizzazione",
+        "Ovaio residuo"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Citologia per ago sottile",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è",
+      "b": "Con un **ago sottile** si prelevano cellule da un nodulo, un linfonodo o un organo, si mettono su un vetrino e si guardano al microscopio.\n\nÈ **rapida**, costa poco e di solito **non serve sedare**. Spesso dice subito se un nodulo è innocuo o pericoloso."
+     },
+     {
+      "t": "learn",
+      "h": "Due tecniche",
+      "b": "**Senza aspirazione**: si infila l'ago e lo si muove avanti e indietro; le cellule entrano da sole. Meno sangue, ottima per organi molto vascolarizzati.\n\n**Con aspirazione**: si attacca una siringa e si crea vuoto. Utile per noduli duri che liberano poche cellule. Si **toglie il vuoto prima di uscire** dal nodulo."
+     },
+     {
+      "t": "mc",
+      "q": "Perché si rilascia la siringa prima di estrarre l'ago dal nodulo?",
+      "o": [
+       "Per non far male",
+       "Per non risucchiare le cellule dentro la siringa dove si perdono",
+       "Per non rompere l'ago"
+      ],
+      "a": 1,
+      "why": "Se esci in aspirazione le cellule finiscono nella siringa e il vetrino resta vuoto."
+     },
+     {
+      "t": "learn",
+      "h": "Fare un buon vetrino",
+      "b": "Si soffia il materiale su un vetrino e lo si **stende** delicatamente con un secondo vetrino, senza schiacciare: le cellule si rompono facilmente.\n\nSi fa **asciugare all'aria** e poi si colora. Più vetrini aumentano le probabilità di una diagnosi."
+     },
+     {
+      "t": "learn",
+      "h": "I limiti",
+      "b": "La citologia vede le **cellule**, non come sono **organizzate**. Per alcuni tumori serve l'**istologia** (biopsia).\n\nUn risultato \"non diagnostico\" non vuol dire \"benigno\": vuol dire che non ci sono abbastanza cellule."
+     },
+     {
+      "t": "tf",
+      "q": "Se la citologia di un nodulo non è diagnostica, il nodulo è sicuramente benigno.",
+      "a": false,
+      "why": "Non diagnostico significa solo campione insufficiente: si ripete o si fa una biopsia."
+     },
+     {
+      "t": "learn",
+      "h": "Sempre prima della chirurgia",
+      "b": "Fare la citologia **prima** di togliere un nodulo cambia l'intervento: per esempio un **mastocitoma** richiede **margini più ampi** di un lipoma."
+     },
+     {
+      "t": "mc",
+      "q": "Perché si fa la citologia di un nodulo cutaneo prima di toglierlo?",
+      "o": [
+       "Per decidere quanto tessuto sano togliere intorno",
+       "Per sapere il colore",
+       "Non serve, si fa solo dopo"
+      ],
+      "a": 0,
+      "why": "Il tipo di nodulo decide i margini chirurgici: un mastocitoma va tolto con margini ampi."
+     }
+    ]
+   },
+   {
+    "name": "Citologia: infiammazione o tumore?",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "La prima domanda",
+      "b": "Guardando un vetrino ci si chiede: queste cellule sono di **infiammazione**, di **tumore**, o è **tessuto normale**?\n\nNell'**infiammazione** prevalgono globuli bianchi: **neutrofili**, **macrofagi**, **linfociti**, **eosinofili**."
+     },
+     {
+      "t": "learn",
+      "h": "Tre famiglie di tumori",
+      "b": "**Epiteliali**: cellule in **gruppi** attaccate tra loro (carcinomi, adenomi).\n\n**Mesenchimali**: cellule **affusolate**, singole, poche (sarcomi).\n\n**A cellule rotonde**: cellule **singole e tonde**. Comprendono mastocitoma, linfoma, istiocitoma, plasmocitoma e il tumore venereo trasmissibile."
+     },
+     {
+      "t": "mc",
+      "q": "Al microscopio vedi tante cellule singole e rotonde, piene di granuli viola. Cosa sospetti?",
+      "o": [
+       "Lipoma",
+       "Mastocitoma",
+       "Carcinoma"
+      ],
+      "a": 1,
+      "why": "I granuli metacromatici viola sono tipici dei mastociti."
+     },
+     {
+      "t": "learn",
+      "h": "I criteri di malignità",
+      "b": "Si guardano le cellule: **dimensioni molto diverse** tra loro, **nuclei grandi**, **nucleoli grandi e multipli**, **mitosi** anomale, più nuclei nella stessa cellula.\n\nPiù criteri ci sono, più è probabile un tumore maligno."
+     },
+     {
+      "t": "learn",
+      "h": "La trappola dell'infiammazione",
+      "b": "Un'**infiammazione forte** può far cambiare aspetto alle cellule normali (displasia) e farle sembrare maligne.\n\nPer questo, se c'è molta infiammazione, il citologo è prudente e può chiedere di ripetere dopo aver trattato l'infiammazione."
+     },
+     {
+      "t": "tf",
+      "q": "Il lipoma al vetrino mostra solo goccioline di grasso e poche cellule adipose, spesso il vetrino sembra \"unto\" e non si asciuga.",
+      "a": true,
+      "why": "È il quadro tipico del lipoma; la diagnosi però va correlata alla palpazione (molle, mobile)."
+     },
+     {
+      "t": "mc",
+      "q": "Linfonodo di un cane con tantissimi linfociti grandi e tutti uguali, al posto della popolazione mista normale. Cosa sospetti?",
+      "o": [
+       "Linfonodo reattivo",
+       "Linfoma",
+       "Lipoma"
+      ],
+      "a": 1,
+      "why": "Una popolazione uniforme di linfociti grandi è tipica del linfoma; nel linfonodo reattivo le cellule sono miste."
+     },
+     {
+      "t": "match",
+      "q": "Abbina la cellula al gruppo",
+      "p": [
+       [
+        "Cellule in gruppi coese",
+        "Tumore epiteliale"
+       ],
+       [
+        "Cellule affusolate singole",
+        "Tumore mesenchimale"
+       ],
+       [
+        "Cellule rotonde singole",
+        "Tumore a cellule rotonde"
+       ],
+       [
+        "Tanti neutrofili",
+        "Infiammazione"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Lo striscio di sangue",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Perché guardarlo",
+      "b": "L'analizzatore conta le cellule, ma **sbaglia** in alcune situazioni: aggregati di piastrine, globuli rossi strani, cellule immature.\n\nGuardare lo **striscio** al microscopio è il controllo più semplice per **confermare** i numeri."
+     },
+     {
+      "t": "learn",
+      "h": "Come si fa",
+      "b": "Una goccia di sangue vicino a un'estremità del vetrino. Con un secondo vetrino inclinato a circa **30°** si tocca la goccia e si spinge con un movimento **rapido e regolare**.\n\nUn buon striscio ha una **coda sottile** a forma di piuma, dove le cellule sono in un solo strato."
+     },
+     {
+      "t": "mc",
+      "q": "Il contatore dà piastrine bassissime in un gatto che sta bene. Sullo striscio, nella coda, vedi grossi grumi di piastrine. Cosa concludi?",
+      "o": [
+       "Trombocitopenia vera",
+       "Falso valore basso per aggregazione delle piastrine",
+       "Anemia"
+      ],
+      "a": 1,
+      "why": "Nel gatto le piastrine si aggregano facilmente e il contatore non le conta: i grumi nella coda lo confermano."
+     },
+     {
+      "t": "learn",
+      "h": "I globuli rossi",
+      "b": "**Policromasia** (globuli rossi bluastri): sono giovani, il midollo risponde all'anemia.\n\n**Sferociti** (piccoli, rotondi, senza zona chiara al centro) nel cane: fanno pensare ad **anemia emolitica immunomediata**.\n\n**Schistociti** (frammenti): globuli rossi tagliati in vasi danneggiati, per esempio con **emangiosarcoma** o **coagulazione intravascolare disseminata**."
+     },
+     {
+      "t": "learn",
+      "h": "Parassiti nel sangue",
+      "b": "Sullo striscio si possono vedere **Babesia** dentro i globuli rossi, **Mycoplasma** sulla loro superficie (nel gatto) e altri parassiti.\n\nNon vederli **non li esclude**: per alcuni serve la **PCR**."
+     },
+     {
+      "t": "mc",
+      "q": "Cane anemico con molti sferociti e globuli rossi che si agglutinano sul vetrino. Sospetto?",
+      "o": [
+       "Anemia emolitica immunomediata",
+       "Anemia da malattia renale",
+       "Normale"
+      ],
+      "a": 0,
+      "why": "Sferociti e autoagglutinazione sono segni forti di distruzione immunomediata dei globuli rossi."
+     },
+     {
+      "t": "tf",
+      "q": "Contare le piastrine sullo striscio: in genere ogni piastrina vista per campo a forte ingrandimento corrisponde a circa 15-20 mila piastrine per microlitro.",
+      "a": true,
+      "why": "È una stima pratica; se in media ci sono 10-15 piastrine per campo il numero è di solito adeguato."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Policromasia",
+        "Risposta rigenerativa"
+       ],
+       [
+        "Sferociti",
+        "Distruzione immunomediata"
+       ],
+       [
+        "Schistociti",
+        "Globuli rossi frammentati"
+       ],
+       [
+        "Grumi di piastrine",
+        "Falsa trombocitopenia"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Urine: striscia reattiva e UPC",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "La striscia",
+      "b": "La **striscia reattiva** misura in pochi secondi: pH, proteine, glucosio, chetoni, bilirubina, sangue.\n\nAlcuni campi **non sono affidabili** negli animali: **peso specifico**, **leucociti** e **nitriti** della striscia non vanno usati. Il peso specifico si misura con il **rifrattometro**."
+     },
+     {
+      "t": "mc",
+      "q": "Come misuri correttamente il peso specifico delle urine di un cane?",
+      "o": [
+       "Con la striscia reattiva",
+       "Con il rifrattometro",
+       "A occhio dal colore"
+      ],
+      "a": 1,
+      "why": "Le strisce per uso umano non sono affidabili per il peso specifico negli animali."
+     },
+     {
+      "t": "learn",
+      "h": "Glucosio e chetoni",
+      "b": "**Glucosio nelle urine** con glicemia alta: diabete (o nel gatto anche stress molto forte).\n\n**Glucosio nelle urine con glicemia normale**: problema dei **tubuli renali** (per esempio danno da tossici o sindrome di Fanconi).\n\n**Chetoni** con glucosio: pensa alla **chetoacidosi diabetica**."
+     },
+     {
+      "t": "learn",
+      "h": "Proteine nelle urine",
+      "b": "Se la striscia trova **proteine**, bisogna capire da dove vengono: sangue o infezione nelle vie urinarie, oppure **perdita dai reni**.\n\nPer misurarle davvero si fa il rapporto **proteine/creatinina urinarie** (**UPC**), su urine con **sedimento pulito**."
+     },
+     {
+      "t": "learn",
+      "h": "Leggere l'UPC",
+      "b": "Secondo **IRIS**, nel cane: **sotto 0,2** normale, **0,2-0,5** borderline, **sopra 0,5** proteinuria.\n\nNel gatto: sotto 0,2 normale, **0,2-0,4** borderline, **sopra 0,4** proteinuria.\n\nLa proteinuria renale persistente **peggiora la malattia renale** e si tratta."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con malattia renale, sedimento pulito, UPC 1,8 confermato in più controlli. Cosa significa?",
+      "o": [
+       "Normale",
+       "Proteinuria renale significativa da trattare",
+       "Contaminazione"
+      ],
+      "a": 1,
+      "why": "UPC sopra 0,5 nel cane con sedimento pulito e persistente indica perdita renale di proteine."
+     },
+     {
+      "t": "tf",
+      "q": "Se nel sedimento ci sono molti globuli bianchi e batteri, l'UPC si interpreta senza problemi.",
+      "a": false,
+      "why": "Infezione e infiammazione fanno salire le proteine: prima si risolve l'infezione, poi si misura l'UPC."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Glucosio e chetoni nelle urine",
+        "Chetoacidosi diabetica"
+       ],
+       [
+        "Glucosio urinario con glicemia normale",
+        "Danno dei tubuli"
+       ],
+       [
+        "UPC 1,2 nel gatto con sedimento pulito",
+        "Proteinuria"
+       ],
+       [
+        "Bilirubina nel gatto",
+        "Sempre da indagare"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Elettroliti: sodio, potassio, cloro",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Perché contano",
+      "b": "Gli **elettroliti** sono sali sciolti nel sangue. Il **sodio** regola l'acqua tra le cellule; il **potassio** fa funzionare **cuore e muscoli**.\n\nPiccole variazioni di potassio possono essere **pericolose per il cuore**."
+     },
+     {
+      "t": "learn",
+      "h": "Potassio alto",
+      "b": "Cause principali: **ostruzione uretrale** (il gatto non urina), **rottura della vescica**, **morbo di Addison**, insufficienza renale acuta con poca urina.\n\nAll'ECG: **bradicardia**, onde T alte, P che spariscono. Può portare all'**arresto cardiaco**."
+     },
+     {
+      "t": "learn",
+      "h": "Potassio basso",
+      "b": "Comune nel **gatto con malattia renale cronica**, con vomito o diarrea, con fluidi senza potassio, con insulina.\n\nSegni: **debolezza muscolare**; nel gatto un segno tipico è la **testa piegata in basso** (ventroflessione del collo)."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto anziano con malattia renale cronica, debole, tiene la testa piegata verso il basso. Quale elettrolita controlli per primo?",
+      "o": [
+       "Potassio",
+       "Sodio",
+       "Cloro"
+      ],
+      "a": 0,
+      "why": "La ventroflessione del collo nel gatto è il segno classico dell'ipokaliemia."
+     },
+     {
+      "t": "learn",
+      "h": "Il rapporto sodio/potassio",
+      "b": "Nel **morbo di Addison** spesso il sodio è basso e il potassio alto: il **rapporto Na/K** scende, a volte **sotto 27**.\n\nAttenzione: il rapporto basso è un **indizio**, non la diagnosi. Si conferma con il **test di stimolazione con ACTH**."
+     },
+     {
+      "t": "tf",
+      "q": "Un rapporto sodio/potassio basso basta da solo per diagnosticare il morbo di Addison.",
+      "a": false,
+      "why": "Anche altre condizioni lo abbassano (malattie gastrointestinali, versamenti): serve il test con ACTH."
+     },
+     {
+      "t": "learn",
+      "h": "Sodio: correggerlo piano",
+      "b": "Se il sodio è molto alto o molto basso da tempo, il cervello si è adattato. Correggerlo **troppo in fretta** può causare **edema cerebrale** o danni ai nervi.\n\nLa regola pratica è non cambiarlo più di circa **0,5 mmol/L all'ora** (circa 10-12 al giorno)."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Gatto ostruito",
+        "Potassio alto"
+       ],
+       [
+        "Gatto con malattia renale e debolezza",
+        "Potassio basso"
+       ],
+       [
+        "Na/K basso",
+        "Sospetto Addison"
+       ],
+       [
+        "Correzione rapida del sodio",
+        "Rischio di danno neurologico"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Calcio e fosforo",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Due forme di calcio",
+      "b": "Nel sangue il calcio è in parte **legato all'albumina** e in parte **libero (ionizzato)**. È quello **ionizzato** che conta davvero.\n\nIl **calcio totale** può ingannare: se l'albumina è bassa, il totale è basso anche se l'ionizzato è normale. Quando c'è un dubbio si misura l'**ionizzato**."
+     },
+     {
+      "t": "learn",
+      "h": "Calcio alto: le cause",
+      "b": "Le cause più importanti di **ipercalcemia**: **tumori** (soprattutto **linfoma** e **adenocarcinoma delle sacche anali** nel cane), **iperparatiroidismo primario**, **Addison**, **intossicazione da vitamina D** (pomate per la psoriasi, alcuni topicidi), malattia renale.\n\nNel gatto è comune l'**ipercalcemia idiopatica**."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con calcio ionizzato alto, linfonodi tutti ingrossati. Prima ipotesi?",
+      "o": [
+       "Linfoma",
+       "Ipotiroidismo",
+       "Diabete"
+      ],
+      "a": 0,
+      "why": "Il linfoma è la causa tumorale più frequente di ipercalcemia nel cane."
+     },
+     {
+      "t": "learn",
+      "h": "Perché è pericoloso",
+      "b": "Il calcio alto danneggia i **reni** (si deposita nei tessuti, soprattutto se anche il fosforo è alto) e causa **sete e urine abbondanti**, debolezza, vomito.\n\nCalcio per fosforo molto alto: rischio di **mineralizzazione dei tessuti**."
+     },
+     {
+      "t": "learn",
+      "h": "Calcio basso",
+      "b": "**Eclampsia** nella cagna che allatta (tremori, rigidità, febbre alta), dopo chirurgia della **tiroide** nel gatto (danno alle paratiroidi), **pancreatite**, intossicazione da **glicole etilenico** (antigelo).\n\nSegni: **tremori**, contrazioni muscolari, prurito al muso, convulsioni."
+     },
+     {
+      "t": "mc",
+      "q": "Cagna che allatta 6 cuccioli, 3 settimane dopo il parto: tremori, rigida, febbre alta. Cosa sospetti?",
+      "o": [
+       "Eclampsia, calcio basso",
+       "Piometra",
+       "Avvelenamento da cioccolato"
+      ],
+      "a": 0,
+      "why": "L'eclampsia colpisce soprattutto cagne piccole con molti cuccioli nelle prime settimane di allattamento."
+     },
+     {
+      "t": "tf",
+      "q": "Nella malattia renale cronica il fosforo tende a salire e va controllato con la dieta.",
+      "a": true,
+      "why": "I reni eliminano meno fosforo; tenerlo basso con dieta renale ed eventualmente chelanti rallenta la malattia."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Linfoma",
+        "Calcio alto"
+       ],
+       [
+        "Eclampsia",
+        "Calcio basso"
+       ],
+       [
+        "Albumina bassa",
+        "Calcio totale falsamente basso"
+       ],
+       [
+        "Malattia renale cronica",
+        "Fosforo alto"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Proteine: albumina e globuline",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Le proteine del sangue",
+      "b": "Le **proteine totali** sono soprattutto **albumina** (fatta dal fegato, trattiene l'acqua nei vasi) e **globuline** (tra cui gli **anticorpi**).\n\nSi possono misurare velocemente anche con il **rifrattometro** sul plasma dopo la centrifuga."
+     },
+     {
+      "t": "learn",
+      "h": "Albumina bassa: le tre strade",
+      "b": "L'albumina scende per tre motivi principali:\n\n1. Il **fegato** non la produce (insufficienza epatica).\n\n2. Si perde dai **reni** (proteinuria).\n\n3. Si perde dall'**intestino** (enteropatia proteino-disperdente).\n\nAnche emorragie e versamenti la abbassano, ma di solito insieme alle globuline."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con albumina molto bassa, globuline normali, UPC normale, acidi biliari normali, diarrea cronica. Dove perde le proteine?",
+      "o": [
+       "Reni",
+       "Intestino",
+       "Fegato"
+      ],
+      "a": 1,
+      "why": "Reni e fegato sono stati controllati: resta la perdita intestinale (enteropatia proteino-disperdente)."
+     },
+     {
+      "t": "learn",
+      "h": "Albumina molto bassa",
+      "b": "Sotto circa **1,5 g/dl** l'acqua esce dai vasi: si formano **edemi** e **versamenti** (ascite).\n\nLa perdita di proteine può anche causare **trombosi**, perché si perde l'antitrombina."
+     },
+     {
+      "t": "learn",
+      "h": "Globuline alte",
+      "b": "Le globuline salgono per **infiammazione cronica**, **infezioni** (nel cane per esempio **leishmaniosi** ed **ehrlichiosi**; nel gatto la **FIP**) e alcuni **tumori** (mieloma multiplo).\n\nL'**elettroforesi** delle proteine dice se l'aumento è **policlonale** (tanti anticorpi diversi, infiammazione) o **monoclonale** (un solo tipo, tipico dei tumori)."
+     },
+     {
+      "t": "tf",
+      "q": "Nel gatto giovane con febbre, versamento giallo e globuline molto alte, la FIP è tra i primi sospetti.",
+      "a": true,
+      "why": "Gatto giovane, globuline alte e rapporto albumina/globuline basso sono indizi tipici della FIP."
+     },
+     {
+      "t": "mc",
+      "q": "Elettroforesi con un picco stretto e alto nelle gamma-globuline. Cosa suggerisce?",
+      "o": [
+       "Gammopatia monoclonale, sospetto mieloma o linfoma (anche se ehrlichia e leishmania a volte lo imitano)",
+       "Disidratazione",
+       "Nulla"
+      ],
+      "a": 0,
+      "why": "Un picco stretto indica un solo clone di cellule che produce anticorpi; alcune infezioni croniche possono però imitarlo."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Albumina bassa e UPC alto",
+        "Perdita renale"
+       ],
+       [
+        "Albumina bassa e acidi biliari alti",
+        "Insufficienza epatica"
+       ],
+       [
+        "Proteine totali e albumina alte insieme",
+        "Disidratazione"
+       ],
+       [
+        "Globuline alte policlonali",
+        "Infiammazione cronica o infezione"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Fegato: enzimi e acidi biliari",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Enzimi di danno",
+      "b": "**ALT**: esce dalle cellule del fegato quando si danneggiano. È l'enzima del **danno epatocellulare**.\n\n**AST**: anche dai muscoli, meno specifica."
+     },
+     {
+      "t": "learn",
+      "h": "Enzimi di colestasi",
+      "b": "**ALP** e **GGT** salgono quando la **bile ristagna** (colestasi).\n\nNel **cane** l'ALP sale anche per **cortisone** (farmaci o Cushing), **crescita ossea** nei giovani, alcuni farmaci come il **fenobarbitale**. Da sola è poco specifica.\n\nNel **gatto** l'ALP ha vita breve: anche un aumento lieve è **significativo**."
+     },
+     {
+      "t": "mc",
+      "q": "Cane in terapia con prednisolone da un mese, ALP molto alta, ALT un po' alta, sta bene. Cosa pensi per prima cosa?",
+      "o": [
+       "Tumore al fegato",
+       "Effetto del cortisone",
+       "Epatite acuta grave"
+      ],
+      "a": 1,
+      "why": "Nel cane i corticosteroidi inducono un'isoforma di ALP: è un effetto atteso del farmaco."
+     },
+     {
+      "t": "learn",
+      "h": "Enzimi alti non vuol dire che il fegato non funziona",
+      "b": "Gli enzimi misurano il **danno**, non la **funzione**. Un fegato può avere enzimi altissimi e funzionare ancora, oppure enzimi normali e funzionare poco (per esempio con **shunt** o **cirrosi**).\n\nI segni di **funzione ridotta**: albumina, urea, glucosio e colesterolo **bassi**, bilirubina e **acidi biliari alti**, ammoniaca alta."
+     },
+     {
+      "t": "learn",
+      "h": "Gli acidi biliari",
+      "b": "Il test misura gli **acidi biliari** a **digiuno** e **2 ore dopo un pasto**. Se sono alti, il fegato non li recupera bene dal sangue.\n\nÈ utile per sospettare uno **shunt portosistemico** o un'insufficienza epatica. Non va fatto se c'è già **ittero** (non aggiunge informazioni)."
+     },
+     {
+      "t": "mc",
+      "q": "Yorkshire di 6 mesi, piccolo per l'età, dopo i pasti è confuso e sbava. Urea e albumina basse. Cosa sospetti e quale test fai?",
+      "o": [
+       "Shunt portosistemico; acidi biliari prima e dopo il pasto",
+       "Diabete; curva glicemica",
+       "Allergia; dieta"
+      ],
+      "a": 0,
+      "why": "Cane di piccola razza giovane con segni neurologici dopo i pasti e bassa funzione epatica: tipico shunt."
+     },
+     {
+      "t": "tf",
+      "q": "Nel gatto anche un aumento lieve dell'ALP va considerato importante.",
+      "a": true,
+      "why": "Nel gatto l'ALP ha emivita brevissima e non viene indotta dal cortisone come nel cane."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "ALT",
+        "Danno delle cellule del fegato"
+       ],
+       [
+        "ALP e GGT",
+        "Colestasi"
+       ],
+       [
+        "Acidi biliari",
+        "Funzione epatica"
+       ],
+       [
+        "Ammoniaca alta",
+        "Encefalopatia epatica"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Tiroide: T4 e altri test",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Il T4 totale",
+      "b": "Il **T4 totale** è il primo esame per la tiroide.\n\nNel **gatto anziano** un T4 **alto** conferma quasi sempre l'**ipertiroidismo**.\n\nNel **cane**, un T4 **basso** da solo **non basta** per dire ipotiroidismo."
+     },
+     {
+      "t": "learn",
+      "h": "Il sick euthyroid",
+      "b": "Molte malattie, e molti farmaci (cortisone, fenobarbitale, sulfamidici), **abbassano il T4** anche se la tiroide è sana. Si chiama **sindrome del malato eutiroideo**.\n\nPer questo nel cane malato di altro **non si testa la tiroide** finché la malattia non è risolta."
+     },
+     {
+      "t": "mc",
+      "q": "Cane ricoverato per pancreatite grave con T4 basso. Cosa fai?",
+      "o": [
+       "Inizi subito la levotiroxina",
+       "Non diagnostichi ipotiroidismo ora; ricontrolli quando è guarito",
+       "Fai la castrazione"
+      ],
+      "a": 1,
+      "why": "Una malattia grave abbassa il T4 senza che la tiroide sia malata."
+     },
+     {
+      "t": "learn",
+      "h": "Confermare l'ipotiroidismo nel cane",
+      "b": "Si usano insieme **T4 totale**, **fT4** (T4 libero, meglio se con dialisi all'equilibrio) e **TSH**.\n\nT4 basso + fT4 basso + **TSH alto** = diagnosi molto probabile. Circa un quarto dei cani ipotiroidei però ha il TSH normale."
+     },
+     {
+      "t": "learn",
+      "h": "Segni dell'ipotiroidismo",
+      "b": "Cane di mezza età, **ingrassa** senza mangiare di più, **pigro**, cerca il caldo, **pelo che cade** (coda \"di ratto\"), pelle scura e infezioni ricorrenti.\n\nNegli esami: **colesterolo alto** e lieve **anemia non rigenerativa**."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto di 13 anni che dimagrisce mangiando tantissimo, iperattivo, cuore veloce, T4 normale-alto. Cosa fai?",
+      "o": [
+       "Escludi l'ipertiroidismo",
+       "Ripeti il T4 dopo qualche settimana o misuri il fT4, perché in fase iniziale o con altre malattie può essere nella norma",
+       "Diagnostichi diabete"
+      ],
+      "a": 1,
+      "why": "Nell'ipertiroidismo iniziale o con malattie concomitanti il T4 può essere ancora nel range alto."
+     },
+     {
+      "t": "tf",
+      "q": "Nel gatto ipertiroideo il trattamento può far emergere una malattia renale che prima era nascosta.",
+      "a": true,
+      "why": "L'ipertiroidismo aumenta la filtrazione dei reni e abbassa la creatinina; curandolo la creatinina può salire."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "T4 alto nel gatto anziano",
+        "Ipertiroidismo"
+       ],
+       [
+        "T4 basso + TSH alto nel cane",
+        "Ipotiroidismo"
+       ],
+       [
+        "T4 basso in cane con altra malattia grave",
+        "Malato eutiroideo"
+       ],
+       [
+        "Colesterolo alto e coda senza pelo",
+        "Sospetto ipotiroidismo"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Pelle: tricogramma, scotch test e citologia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Il tricogramma",
+      "b": "Si strappano alcuni **peli** con una pinza e si guardano al microscopio in olio.\n\nSi vede se le punte sono **spezzate** (l'animale si gratta o si lecca: utile nel gatto che \"perde pelo\"), se ci sono **spore di dermatofiti**, **uova di pidocchi** o **Demodex**."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto con chiazze senza pelo sulla pancia; il proprietario dice che non si lecca. Al tricogramma le punte sono tutte spezzate. Cosa significa?",
+      "o": [
+       "Il pelo cade da solo per un problema ormonale",
+       "Il gatto si lecca, probabilmente di nascosto",
+       "Tigna sicura"
+      ],
+      "a": 1,
+      "why": "Punte spezzate indicano trauma: il gatto si lecca. Molti gatti lo fanno quando nessuno guarda, spesso per prurito."
+     },
+     {
+      "t": "learn",
+      "h": "Lo scotch test",
+      "b": "Si appoggia un pezzo di **nastro adesivo trasparente** sulla pelle, si stacca, si colora e si guarda al microscopio.\n\nServe a trovare **lieviti** (**Malassezia**, a forma di \"impronta di scarpa\" o arachide), **batteri** e cellule infiammatorie. Si usa in pieghe, spazi tra le dita, orecchie."
+     },
+     {
+      "t": "learn",
+      "h": "Citologia per impronta",
+      "b": "Su lesioni umide, pustole o sotto le croste si appoggia un **vetrino** direttamente. Una pustola si apre con un ago sottile e si preme il vetrino.\n\nVedere **neutrofili** con **cocchi** dentro (fagocitati) conferma una **piodermite** batterica."
+     },
+     {
+      "t": "learn",
+      "h": "Il raschiato profondo",
+      "b": "Per il **Demodex** il raschiato va fatto **profondo**, finché la pelle **sanguina un po'**, dopo averla stretta tra le dita per far uscire gli acari dai follicoli.\n\nIn zone difficili (zampe) il **tricogramma** è un'alternativa."
+     },
+     {
+      "t": "tf",
+      "q": "Trovare qualche Malassezia sulla pelle di un cane è sempre una malattia.",
+      "a": false,
+      "why": "La Malassezia vive normalmente sulla pelle; conta il numero e la presenza di segni clinici."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con pustole sull'addome. Nella citologia vedi neutrofili con cocchi al loro interno. Diagnosi?",
+      "o": [
+       "Piodermite batterica",
+       "Demodicosi",
+       "Allergia alimentare sicura"
+      ],
+      "a": 0,
+      "why": "Batteri fagocitati dai neutrofili confermano un'infezione batterica, di solito da stafilococco."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il test a cosa cerchi",
+      "p": [
+       [
+        "Raschiato profondo",
+        "Demodex"
+       ],
+       [
+        "Scotch test",
+        "Malassezia"
+       ],
+       [
+        "Tricogramma",
+        "Peli spezzati da leccamento"
+       ],
+       [
+        "Impronta su pustola",
+        "Batteri fagocitati"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Citologia dell'orecchio",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Sempre in un'otite",
+      "b": "In ogni **otite** si fa la **citologia** del cerume: con un cotton fioc si raccoglie materiale dal condotto, si stende su un vetrino e si colora.\n\nDice cosa c'è (lieviti, cocchi, bastoncelli) e guida la scelta del farmaco."
+     },
+     {
+      "t": "learn",
+      "h": "Cosa si vede",
+      "b": "**Malassezia**: lieviti a forma di arachide.\n\n**Cocchi**: batteri tondi, di solito stafilococchi.\n\n**Bastoncelli**: batteri allungati. Spesso è **Pseudomonas**, che dà otiti **dolorose, purulente** e resistenti a molti antibiotici.\n\n**Neutrofili**: infezione attiva e importante."
+     },
+     {
+      "t": "mc",
+      "q": "Citologia dell'orecchio con tanti bastoncelli e neutrofili, otite dolorosa con pus. Cosa fai?",
+      "o": [
+       "Antimicotico da solo",
+       "Coltura e antibiogramma, con pulizia accurata",
+       "Nulla"
+      ],
+      "a": 1,
+      "why": "I bastoncelli fanno sospettare Pseudomonas, spesso resistente: la coltura guida la scelta."
+     },
+     {
+      "t": "learn",
+      "h": "Gli acari",
+      "b": "Gli **Otodectes** si vedono mettendo il cerume in **olio minerale** su un vetrino, senza colorare. Sono comuni nei **gattini**, con cerume scuro e secco.\n\nSono contagiosi: si trattano **tutti gli animali** di casa."
+     },
+     {
+      "t": "learn",
+      "h": "La causa primaria",
+      "b": "Lieviti e batteri sono quasi sempre **secondari**. Dietro un'otite che torna c'è spesso una **causa primaria**: soprattutto **allergia** (atopia o alimentare), ma anche corpi estranei (forasacchi), parassiti, polipi, problemi ormonali.\n\nSe non si tratta la causa primaria, l'otite **ritorna**."
+     },
+     {
+      "t": "tf",
+      "q": "Un cane con otiti che tornano a ogni stagione va trattato solo con gocce ogni volta, senza cercare altro.",
+      "a": false,
+      "why": "Le otiti ricorrenti sono quasi sempre legate a una causa primaria, di solito allergica, che va gestita."
+     },
+     {
+      "t": "learn",
+      "h": "Il timpano",
+      "b": "Prima di mettere farmaci nell'orecchio si guarda il **timpano** con l'otoscopio. Alcuni prodotti sono **tossici per l'orecchio interno** se il timpano è rotto (per esempio gli aminoglicosidi e la clorexidina in alte concentrazioni)."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Lieviti a forma di arachide",
+        "Malassezia"
+       ],
+       [
+        "Bastoncelli con neutrofili",
+        "Sospetto Pseudomonas"
+       ],
+       [
+        "Acari nel cerume nero di un gattino",
+        "Otodectes"
+       ],
+       [
+        "Spiga d'erba nel condotto",
+        "Forasacco"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Analisi dei versamenti",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Prima di tutto toglierlo",
+      "b": "Un liquido nel **torace** che impedisce di respirare va **tolto subito** con la **toracocentesi**: è terapia e diagnosi insieme.\n\nIl liquido raccolto si analizza: **colore**, **proteine totali**, **cellule**, e se serve coltura."
+     },
+     {
+      "t": "learn",
+      "h": "Tre categorie",
+      "b": "**Trasudato**: liquido chiaro, **poche proteine e cellule**. Per esempio albumina molto bassa.\n\n**Trasudato modificato**: un po' più ricco. Per esempio insufficienza cardiaca destra, alcuni tumori.\n\n**Essudato**: **tante proteine e cellule**. Infiammazione o infezione, come il **piotorace**."
+     },
+     {
+      "t": "mc",
+      "q": "Liquido toracico di un gatto: torbido, maleodorante, tantissimi neutrofili e batteri. Diagnosi?",
+      "o": [
+       "Trasudato",
+       "Piotorace",
+       "Chilotorace"
+      ],
+      "a": 1,
+      "why": "Essudato settico con neutrofili e batteri: il torace è pieno di pus."
+     },
+     {
+      "t": "learn",
+      "h": "Il chilotorace",
+      "b": "Liquido **bianco latte**: può essere **chilo**, cioè linfa ricca di grassi.\n\nSi conferma confrontando i **trigliceridi**: nel versamento sono **più alti** che nel sangue. Al microscopio prevalgono i **linfociti** piccoli."
+     },
+     {
+      "t": "learn",
+      "h": "Il sangue nel versamento",
+      "b": "Se il liquido sembra **sangue**, si confronta l'**ematocrito** con quello del sangue.\n\nUn **emoaddome** vero **non coagula** nella provetta (il sangue è lì da un po'), mentre se si è punto un vaso coagula. Nel cane anziano con emoaddome si pensa spesso a **emangiosarcoma** della milza."
+     },
+     {
+      "t": "tf",
+      "q": "Il sangue raccolto da un emoaddome vero di solito non coagula nella provetta.",
+      "a": true,
+      "why": "Il sangue in addome perde piastrine e fibrinogeno; se coagula, forse è stato punto un vaso o la milza."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto giovane con versamento giallo, denso, viscoso, ricco di proteine ma con poche cellule. A cosa pensi?",
+      "o": [
+       "FIP",
+       "Insufficienza cardiaca",
+       "Normale"
+      ],
+      "a": 0,
+      "why": "Il versamento della FIP è tipicamente giallo, viscoso, ricco di proteine e relativamente povero di cellule."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Liquido bianco con trigliceridi alti",
+        "Chilotorace"
+       ],
+       [
+        "Pus con batteri",
+        "Piotorace"
+       ],
+       [
+        "Liquido chiaro con poche proteine",
+        "Trasudato"
+       ],
+       [
+        "Liquido giallo e filante nel gatto giovane",
+        "Sospetto FIP"
+       ]
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1679,6 +3133,18 @@ window.SEED_COURSES = [
    {
     "label": "Ministero della Salute – Ricetta elettronica veterinaria",
     "url": "https://www.salute.gov.it/"
+   },
+   {
+    "label": "ISCAID – Linee guida sull'uso degli antimicrobici",
+    "url": "https://www.iscaid.org/guidelines"
+   },
+   {
+    "label": "Ministero della Salute – Farmacovigilanza veterinaria",
+    "url": "https://www.salute.gov.it/portale/temi/p2_6.jsp?area=veterinari&id=1376&menu=farmaci"
+   },
+   {
+    "label": "Plumb's Veterinary Drug Handbook",
+    "url": "https://www.wiley.com/en-us/Plumb%27s+Veterinary+Drug+Handbook%3A+Desk%2C+10th+Edition-p-9781394172443"
    }
   ],
   "lessons": [
@@ -3211,6 +4677,1460 @@ window.SEED_COURSES = [
       ]
      }
     ]
+   },
+   {
+    "name": "Farmacocinetica: emivita e dosi",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cosa fa il corpo al farmaco",
+      "b": "La **farmacocinetica** descrive il viaggio del farmaco: **assorbimento**, **distribuzione** nei tessuti, **metabolismo** (soprattutto nel fegato) ed **eliminazione** (soprattutto reni e bile).\n\nOgni passaggio può cambiare con la **specie**, l'**età** e le **malattie**."
+     },
+     {
+      "t": "learn",
+      "h": "L'emivita",
+      "b": "L'**emivita** è il tempo in cui la concentrazione del farmaco nel sangue si **dimezza**.\n\nDopo circa **4-5 emivite** il farmaco è quasi del tutto eliminato. Con dosi ripetute, dopo circa **4-5 emivite** si raggiunge lo **stato stazionario** (livello stabile)."
+     },
+     {
+      "t": "mc",
+      "q": "Un farmaco ha emivita di 6 ore. Dopo quanto tempo, circa, è quasi tutto eliminato?",
+      "o": [
+       "6 ore",
+       "24-30 ore",
+       "1 settimana"
+      ],
+      "a": 1,
+      "why": "4-5 emivite: 6 × 4-5 = 24-30 ore."
+     },
+     {
+      "t": "learn",
+      "h": "La dose di carico",
+      "b": "Se un farmaco ha un'emivita **lunga**, servirebbe molto tempo per raggiungere il livello utile. Allora si dà una **dose di carico** più alta all'inizio.\n\nEsempio: il **bromuro di potassio** ha un'emivita di settimane nel cane; senza carico serve molto tempo prima che funzioni."
+     },
+     {
+      "t": "learn",
+      "h": "Dipendenti dal tempo o dalla concentrazione",
+      "b": "Alcuni antibiotici funzionano meglio se restano **a lungo** sopra la concentrazione utile (**tempo-dipendenti**, come le **penicilline** e le **cefalosporine**): conta dare le dosi **agli orari giusti**.\n\nAltri funzionano meglio con un **picco alto** (**concentrazione-dipendenti**, come i **fluorochinoloni** e gli **aminoglicosidi**): spesso una dose al giorno."
+     },
+     {
+      "t": "mc",
+      "q": "Per un antibiotico tempo-dipendente come l'amoxicillina, cosa è più importante?",
+      "o": [
+       "Dare un'unica dose enorme",
+       "Rispettare gli intervalli tra le dosi",
+       "Darlo solo quando c'è febbre"
+      ],
+      "a": 1,
+      "why": "Conta il tempo in cui la concentrazione resta sopra la MIC: le dosi vanno date regolarmente."
+     },
+     {
+      "t": "tf",
+      "q": "In un paziente con insufficienza renale, un farmaco eliminato dai reni può accumularsi.",
+      "a": true,
+      "why": "Se i reni eliminano meno, il farmaco resta di più: spesso si riduce la dose o si allunga l'intervallo."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Emivita",
+        "Tempo per dimezzare la concentrazione"
+       ],
+       [
+        "Dose di carico",
+        "Raggiungere subito il livello utile"
+       ],
+       [
+        "Stato stazionario",
+        "Livello stabile dopo 4-5 emivite"
+       ],
+       [
+        "Metabolismo",
+        "Trasformazione, spesso nel fegato"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Vie di somministrazione",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Le vie principali",
+      "b": "**Orale** (PO), **sottocutanea** (SC), **intramuscolare** (IM), **endovenosa** (IV), e poi topica, inalatoria, rettale, transdermica, intranasale.\n\nLa via cambia **velocità**, **quantità che arriva nel sangue** (biodisponibilità) e **sicurezza**."
+     },
+     {
+      "t": "learn",
+      "h": "La biodisponibilità",
+      "b": "La **biodisponibilità** è la parte del farmaco che arriva davvero nel sangue. Per la via **endovenosa** è il **100%**.\n\nPer via orale può essere molto più bassa: il farmaco può essere poco assorbito o distrutto dal fegato al primo passaggio."
+     },
+     {
+      "t": "mc",
+      "q": "Quale via ha sempre una biodisponibilità del 100%?",
+      "o": [
+       "Orale",
+       "Endovenosa",
+       "Sottocutanea"
+      ],
+      "a": 1,
+      "why": "Per definizione tutto il farmaco dato in vena entra in circolo."
+     },
+     {
+      "t": "learn",
+      "h": "Non tutti i farmaci vanno bene in vena",
+      "b": "Alcuni farmaci **non si danno mai in vena** o vanno dati **molto lentamente**.\n\nEsempi: il **potassio** non diluito o troppo veloce può fermare il cuore; alcuni farmaci **solo IM o SC** formano depositi; certi prodotti oleosi in vena sono pericolosi. Leggere **sempre** la via indicata."
+     },
+     {
+      "t": "learn",
+      "h": "Il paziente in shock",
+      "b": "In un paziente in **shock** o molto **disidratato**, il sangue arriva poco alla pelle e ai muscoli: un farmaco dato **SC** viene assorbito **male e lentamente**.\n\nIn questi casi si preferisce la via **endovenosa**."
+     },
+     {
+      "t": "tf",
+      "q": "In un cane in shock, i fluidi sottocutanei sono la scelta migliore per ripristinare il volume.",
+      "a": false,
+      "why": "In shock la circolazione periferica è ridotta: i fluidi vanno dati in vena (o per via intraossea)."
+     },
+     {
+      "t": "learn",
+      "h": "Vie alternative utili",
+      "b": "**Intraossea**: un ago nel midollo osseo, quando non si trova la vena (neonati, gatti molto piccoli in shock).\n\n**Transmucosa** (sotto la lingua, guancia): per esempio la **buprenorfina** nel gatto viene assorbita bene così.\n\n**Intranasale** o **rettale**: per esempio il **midazolam** o il **diazepam** in caso di convulsioni a casa."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Intraossea",
+        "Neonato senza vena accessibile"
+       ],
+       [
+        "Transmucosa",
+        "Buprenorfina nel gatto"
+       ],
+       [
+        "Endovenosa",
+        "Effetto immediato in emergenza"
+       ],
+       [
+        "Rettale o intranasale",
+        "Convulsioni a casa"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Antibiotici: categorie EMA e uso prudente",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Perché esistono le categorie",
+      "b": "L'**EMA** (Agenzia europea dei medicinali) ha diviso gli antibiotici in **4 categorie**, dalla A alla D, in base a quanto sono **importanti per la salute umana** e al rischio di resistenze.\n\nServe a usare con più prudenza quelli critici."
+     },
+     {
+      "t": "learn",
+      "h": "Le quattro categorie",
+      "b": "**A – Evitare**: non autorizzati in veterinaria nell'UE.\n\n**B – Limitare**: **fluorochinoloni**, **cefalosporine di 3ª e 4ª generazione**, **polimixine**. Solo quando non c'è alternativa, idealmente dopo **antibiogramma**.\n\n**C – Cautela**: per esempio **aminoglicosidi**, amoxicillina con acido clavulanico.\n\n**D – Prudenza**: prima scelta quando servono, per esempio **amoxicillina**, **doxiciclina**, **sulfamidici con trimetoprim**."
+     },
+     {
+      "t": "mc",
+      "q": "In quale categoria EMA si trovano i fluorochinoloni come l'enrofloxacina?",
+      "o": [
+       "D – Prudenza",
+       "B – Limitare",
+       "A – Evitare"
+      ],
+      "a": 1,
+      "why": "I fluorochinoloni sono critici per la medicina umana: vanno usati solo quando necessario, possibilmente dopo antibiogramma."
+     },
+     {
+      "t": "learn",
+      "h": "Il principio",
+      "b": "Prima di dare un antibiotico chiediti: **c'è davvero un'infezione batterica?** Molte diarree acute, tossi e cistiti del gatto **non sono batteriche**.\n\nSe serve: il farmaco **giusto**, alla dose **giusta**, per il tempo **più breve efficace**."
+     },
+     {
+      "t": "learn",
+      "h": "Esempi pratici",
+      "b": "**Diarrea acuta** nel cane che sta bene: di solito **niente antibiotici**.\n\n**Cistite** nel gatto giovane: spesso è **idiopatica**, non batterica; si fa l'esame delle urine con coltura.\n\n**Cistite batterica semplice** nel cane: le linee guida ISCAID suggeriscono cicli **brevi** (3-5 giorni)."
+     },
+     {
+      "t": "tf",
+      "q": "Nella maggior parte delle diarree acute del cane, senza febbre né sangue abbondante né sepsi, gli antibiotici non servono.",
+      "a": true,
+      "why": "Le linee guida raccomandano di non usarli di routine: non accelerano la guarigione e aumentano le resistenze."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto di 3 anni con sangue nelle urine e sforzo a urinare, urinocoltura negativa. Serve un antibiotico?",
+      "o": [
+       "Sì, sempre",
+       "No, probabile cistite idiopatica",
+       "Sì, un fluorochinolone"
+      ],
+      "a": 1,
+      "why": "Nel gatto giovane la cistite è spesso idiopatica: si gestiscono dolore, stress e idratazione."
+     },
+     {
+      "t": "match",
+      "q": "Abbina l'antibiotico alla categoria EMA",
+      "p": [
+       [
+        "Amoxicillina",
+        "D – Prudenza"
+       ],
+       [
+        "Enrofloxacina",
+        "B – Limitare"
+       ],
+       [
+        "Gentamicina",
+        "C – Cautela"
+       ],
+       [
+        "Antibiotici non autorizzati in veterinaria",
+        "A – Evitare"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Antibiogramma e MIC",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Coltura e antibiogramma",
+      "b": "La **coltura** fa crescere il batterio dal campione e lo identifica. L'**antibiogramma** prova quali antibiotici lo bloccano.\n\nSi fa **prima** di iniziare la terapia, perché l'antibiotico può rendere la coltura negativa."
+     },
+     {
+      "t": "learn",
+      "h": "La MIC",
+      "b": "La **MIC** (concentrazione minima inibente) è la concentrazione più bassa di antibiotico che **blocca la crescita** del batterio.\n\nIl laboratorio la confronta con i **breakpoint**: valori di riferimento che dicono se il batterio è **S** (sensibile), **I** (intermedio o sensibile ad alte dosi) o **R** (resistente)."
+     },
+     {
+      "t": "mc",
+      "q": "Il batterio è risultato R (resistente) a un antibiotico. Cosa significa?",
+      "o": [
+       "Funzionerà sicuramente",
+       "È molto probabile che non funzioni",
+       "Va dato a dose doppia"
+      ],
+      "a": 1,
+      "why": "R indica che alle dosi utilizzabili il farmaco non raggiunge concentrazioni efficaci."
+     },
+     {
+      "t": "learn",
+      "h": "Non confrontare i numeri tra farmaci",
+      "b": "Un errore comune è scegliere l'antibiotico con la **MIC più bassa**. I numeri di farmaci diversi **non si confrontano** direttamente, perché ogni farmaco ha breakpoint diversi.\n\nSi sceglie tra i **sensibili** quello più **adatto**: arriva nel tessuto giusto, categoria EMA più bassa, si somministra facilmente, costa meno."
+     },
+     {
+      "t": "learn",
+      "h": "Il campione giusto",
+      "b": "Le **urine** vanno raccolte con **cistocentesi** (ago nella vescica): il campione preso dal pavimento o con il catetere si contamina.\n\nPer la pelle si prende il materiale da una **pustola intatta**, non dalla superficie."
+     },
+     {
+      "t": "tf",
+      "q": "Tra due antibiotici entrambi sensibili, si sceglie sempre quello con la MIC numericamente più bassa.",
+      "a": false,
+      "why": "Le MIC di farmaci diversi non si confrontano: si valutano tessuto, sicurezza, categoria EMA e praticità."
+     },
+     {
+      "t": "mc",
+      "q": "Qual è il modo migliore per raccogliere urine per la coltura in un gatto?",
+      "o": [
+       "Dalla lettiera",
+       "Con cistocentesi",
+       "Spremendo la vescica"
+      ],
+      "a": 1,
+      "why": "La cistocentesi evita la contaminazione da pelle e uretra."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "S",
+        "Sensibile"
+       ],
+       [
+        "R",
+        "Resistente"
+       ],
+       [
+        "MIC",
+        "Concentrazione minima che blocca il batterio"
+       ],
+       [
+        "Breakpoint",
+        "Soglia per classificare S, I o R"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Antimicotici",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "I funghi più comuni",
+      "b": "Nel cane e nel gatto i funghi più comuni sono i **dermatofiti** (tigna, per esempio **Microsporum canis**) e la **Malassezia** (lievito della pelle e delle orecchie).\n\nPiù rari ma gravi: **Aspergillus** nel naso del cane, **Cryptococcus** nel gatto."
+     },
+     {
+      "t": "learn",
+      "h": "Le famiglie",
+      "b": "**Azoli**: **itraconazolo**, **ketoconazolo**, **fluconazolo**, **miconazolo** e **clotrimazolo** (topici). Bloccano la costruzione della membrana del fungo.\n\n**Terbinafina**: usata per dermatofiti.\n\n**Amfotericina B**: per infezioni sistemiche gravi, è **tossica per i reni**."
+     },
+     {
+      "t": "learn",
+      "h": "La tigna nel gatto",
+      "b": "Si tratta **insieme**: farmaco **orale** (spesso **itraconazolo**) + trattamento **topico** di tutto il corpo (per esempio **zolfo-calce** o **enilconazolo**) + **pulizia dell'ambiente**.\n\nSi continua fino a **colture negative**, non solo fino a quando il pelo ricresce."
+     },
+     {
+      "t": "mc",
+      "q": "Quando si può fermare la terapia della tigna in un gatto?",
+      "o": [
+       "Quando il pelo è ricresciuto",
+       "Quando le colture di controllo sono negative",
+       "Dopo una settimana"
+      ],
+      "a": 1,
+      "why": "Il pelo può ricrescere mentre il fungo è ancora presente: servono colture negative."
+     },
+     {
+      "t": "learn",
+      "h": "Effetti avversi degli azoli",
+      "b": "Il **ketoconazolo** può dare problemi al **fegato** e riduce la produzione di **cortisolo**; nel gatto è poco tollerato.\n\nGli azoli **inibiscono gli enzimi del fegato** e aumentano i livelli di altri farmaci, come la **ciclosporina**. A volte questo effetto si sfrutta per ridurre la dose di ciclosporina."
+     },
+     {
+      "t": "tf",
+      "q": "La tigna è una zoonosi: può passare dal gatto alle persone.",
+      "a": true,
+      "why": "Microsporum canis infetta spesso bambini e proprietari: va spiegato e gestito anche l'ambiente."
+     },
+     {
+      "t": "mc",
+      "q": "Un cane in terapia con ciclosporina inizia il ketoconazolo. Cosa succede ai livelli di ciclosporina?",
+      "o": [
+       "Salgono",
+       "Scendono",
+       "Non cambiano"
+      ],
+      "a": 0,
+      "why": "Il ketoconazolo inibisce gli enzimi che degradano la ciclosporina, che quindi aumenta."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Itraconazolo",
+        "Tigna del gatto"
+       ],
+       [
+        "Amfotericina B",
+        "Infezioni sistemiche gravi, tossica per i reni"
+       ],
+       [
+        "Miconazolo topico",
+        "Malassezia della pelle"
+       ],
+       [
+        "Zolfo-calce",
+        "Trattamento topico della tigna"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Oppioidi in dettaglio",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "I recettori",
+      "b": "Gli **oppioidi** agiscono soprattutto sui recettori **mu (μ)** e **kappa (κ)**.\n\nPiù un oppioide attiva i recettori **mu**, più è **potente** contro il dolore."
+     },
+     {
+      "t": "learn",
+      "h": "Agonisti puri",
+      "b": "Attivano a pieno il recettore mu: **metadone**, **morfina**, **fentanyl**, **idromorfone**.\n\nSono i più efficaci per il **dolore forte**, per esempio dopo un'ortopedia. Il **metadone** ha anche un effetto **NMDA** che aiuta nel dolore cronico."
+     },
+     {
+      "t": "learn",
+      "h": "Agonisti parziali e misti",
+      "b": "**Buprenorfina**: agonista **parziale** mu. Dura a lungo (6-8 ore), buona per dolore **lieve-moderato**. Si lega molto forte al recettore: è difficile da \"scalzare\".\n\n**Butorfanolo**: agonista kappa, antagonista mu. **Buon sedativo**, analgesia breve e modesta: va bene per procedure poco dolorose."
+     },
+     {
+      "t": "mc",
+      "q": "Per un cane dopo la riparazione di una frattura, quale oppioide è più adatto?",
+      "o": [
+       "Butorfanolo",
+       "Metadone",
+       "Nessuno"
+      ],
+      "a": 1,
+      "why": "Il dolore ortopedico è forte: serve un agonista puro mu come il metadone."
+     },
+     {
+      "t": "learn",
+      "h": "Effetti collaterali",
+      "b": "**Depressione respiratoria** (soprattutto con altri anestetici), **bradicardia**, **vomito** (tipico della **morfina**), **ansimare** nel cane, **dilatazione delle pupille** e a volte euforia nel gatto, **febbre** post-operatoria nel gatto con alcuni oppioidi come l'idromorfone."
+     },
+     {
+      "t": "learn",
+      "h": "L'antagonista",
+      "b": "Il **naloxone** blocca gli effetti degli oppioidi. Dura **meno** di molti oppioidi: l'effetto dell'oppioide può **tornare** e va monitorato.\n\nAttenzione: annulla anche l'**analgesia**, quindi il dolore può ricomparire all'improvviso."
+     },
+     {
+      "t": "tf",
+      "q": "Il butorfanolo è una buona scelta per controllare il dolore dopo una chirurgia ortopedica importante.",
+      "a": false,
+      "why": "Il butorfanolo dà analgesia breve e moderata: adatto a procedure poco dolorose, non al dolore ortopedico forte."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Metadone",
+        "Agonista puro, dolore forte"
+       ],
+       [
+        "Buprenorfina",
+        "Agonista parziale, lunga durata"
+       ],
+       [
+        "Butorfanolo",
+        "Sedazione, analgesia breve"
+       ],
+       [
+        "Naloxone",
+        "Antagonista"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Farmaci per il comportamento",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Quando si usano",
+      "b": "I farmaci per il comportamento aiutano in **ansia da separazione**, **fobie dei rumori**, **aggressività da paura**, **stress da visita**.\n\nFunzionano **insieme** a un piano di **modificazione del comportamento**, non al posto di esso."
+     },
+     {
+      "t": "learn",
+      "h": "Farmaci a lungo termine",
+      "b": "**Fluoxetina** (un SSRI) e **clomipramina** (un antidepressivo triciclico) sono registrati per il cane per l'**ansia da separazione**.\n\nRichiedono **4-6 settimane** per l'effetto pieno. Non si sospendono all'improvviso."
+     },
+     {
+      "t": "mc",
+      "q": "Un proprietario inizia la fluoxetina per l'ansia da separazione e dopo 5 giorni dice che non funziona. Cosa gli dici?",
+      "o": [
+       "Smettere subito",
+       "Servono alcune settimane per l'effetto pieno, insieme agli esercizi",
+       "Raddoppiare la dose"
+      ],
+      "a": 1,
+      "why": "Gli SSRI hanno bisogno di 4-6 settimane per il pieno effetto."
+     },
+     {
+      "t": "learn",
+      "h": "Farmaci per le situazioni",
+      "b": "Si danno **prima** di un evento stressante:\n\n**Gabapentin**: nel gatto, qualche ora prima della visita, lo rende più tranquillo e facile da maneggiare.\n\n**Trazodone**: nel cane per visite, viaggi, riposo dopo chirurgia.\n\n**Dexmedetomidina in gel orale**: registrata per la **paura dei rumori** (fuochi d'artificio)."
+     },
+     {
+      "t": "learn",
+      "h": "La sindrome serotoninergica",
+      "b": "Combinare più farmaci che aumentano la **serotonina** (fluoxetina, clomipramina, trazodone, **tramadolo**, **selegilina**, alcuni antiparassitari come l'**amitraz**) può causare la **sindrome serotoninergica**: agitazione, tremori, febbre, tachicardia.\n\nLe combinazioni vanno valutate con attenzione."
+     },
+     {
+      "t": "tf",
+      "q": "L'acepromazina da sola è una buona scelta per la paura dei fuochi d'artificio.",
+      "a": false,
+      "why": "L'acepromazina seda il movimento ma non riduce la paura: l'animale può restare spaventato senza poter reagire."
+     },
+     {
+      "t": "mc",
+      "q": "Quale combinazione richiede più attenzione per il rischio di sindrome serotoninergica?",
+      "o": [
+       "Fluoxetina + tramadolo",
+       "Fluoxetina + amoxicillina",
+       "Gabapentin + cibo"
+      ],
+      "a": 0,
+      "why": "Sia la fluoxetina sia il tramadolo aumentano la serotonina."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Gabapentin",
+        "Gatto prima della visita"
+       ],
+       [
+        "Fluoxetina",
+        "Ansia da separazione"
+       ],
+       [
+        "Dexmedetomidina gel orale",
+        "Paura dei rumori"
+       ],
+       [
+        "Trazodone",
+        "Riposo dopo chirurgia nel cane"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Diuretici",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "A cosa servono",
+      "b": "I **diuretici** fanno eliminare più **acqua e sale** con le urine.\n\nSi usano soprattutto nell'**insufficienza cardiaca** (edema polmonare, ascite) e a volte in caso di **sovraccarico di liquidi**."
+     },
+     {
+      "t": "learn",
+      "h": "La furosemide",
+      "b": "La **furosemide** è il diuretico più usato. Agisce sull'**ansa di Henle** ed è molto potente.\n\nIn **edema polmonare acuto** si dà in **vena** o **in muscolo**: l'effetto inizia in pochi minuti. Si controlla la **frequenza respiratoria**."
+     },
+     {
+      "t": "learn",
+      "h": "Torasemide e spironolattone",
+      "b": "**Torasemide**: simile alla furosemide ma più **potente e duratura**; si usa quando la furosemide non basta più.\n\n**Spironolattone**: blocca l'**aldosterone**. Diuretico debole, ma protegge il cuore dal rimodellamento. Risparmia il potassio."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con edema polmonare acuto da cuore, respira a 80 atti al minuto. Quale diuretico e come?",
+      "o": [
+       "Spironolattone per bocca",
+       "Furosemide in vena o in muscolo",
+       "Nessun diuretico"
+      ],
+      "a": 1,
+      "why": "Serve un diuretico potente e veloce: furosemide per via parenterale, più ossigeno e tranquillità."
+     },
+     {
+      "t": "learn",
+      "h": "I rischi",
+      "b": "Troppi diuretici: **disidratazione**, **azotemia** (i reni ricevono meno sangue), **potassio basso**, **sodio** e **cloro bassi**.\n\nSi controllano **reni ed elettroliti** dopo l'inizio e dopo ogni aumento di dose."
+     },
+     {
+      "t": "tf",
+      "q": "Dopo aver aumentato la dose di furosemide è utile ricontrollare creatinina ed elettroliti.",
+      "a": true,
+      "why": "I diuretici possono peggiorare la funzione renale e abbassare il potassio."
+     },
+     {
+      "t": "learn",
+      "h": "A casa: il respiro a riposo",
+      "b": "Il proprietario conta la **frequenza respiratoria durante il sonno**. Nel cane e nel gatto di solito è **sotto 30** atti al minuto.\n\nSe sale stabilmente sopra 30, può essere il primo segno di **edema** che ritorna."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Furosemide",
+        "Edema polmonare acuto"
+       ],
+       [
+        "Torasemide",
+        "Quando la furosemide non basta"
+       ],
+       [
+        "Spironolattone",
+        "Blocco dell'aldosterone"
+       ],
+       [
+        "Respiro nel sonno sopra 30",
+        "Possibile ritorno dell'edema"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Farmaci per l'apparato urinario",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Incontinenza nella cagna",
+      "b": "La causa più comune di **incontinenza** nella cagna sterilizzata è l'**incompetenza dello sfintere uretrale**: perde urina quando dorme o è rilassata.\n\nSi tratta con **fenilpropanolamina** (rinforza lo sfintere) o con **estriolo** (un estrogeno)."
+     },
+     {
+      "t": "mc",
+      "q": "Cagna sterilizzata di 8 anni che bagna la cuccia quando dorme ma urina normalmente da sveglia. Sospetto principale?",
+      "o": [
+       "Cistite",
+       "Incompetenza dello sfintere uretrale",
+       "Diabete"
+      ],
+      "a": 1,
+      "why": "Perdite a riposo in una cagna sterilizzata sono tipiche dell'incompetenza dello sfintere."
+     },
+     {
+      "t": "learn",
+      "h": "Effetti della fenilpropanolamina",
+      "b": "È un farmaco simile all'adrenalina: può alzare la **pressione**, aumentare la **frequenza cardiaca**, causare **irrequietezza**.\n\nAttenzione nei cani con **malattie del cuore**, **ipertensione** o **malattia renale**."
+     },
+     {
+      "t": "learn",
+      "h": "Rilassare l'uretra",
+      "b": "Dopo un'ostruzione nel gatto, l'uretra può restare **contratta**. Si usano:\n\n**Prazosina**: rilassa la parte **liscia**. Nel gatto le prove di efficacia recenti sono deboli.\n\n**Analgesici**: il dolore stesso fa contrarre l'uretra; sono la parte più importante."
+     },
+     {
+      "t": "learn",
+      "h": "Sciogliere i calcoli",
+      "b": "I calcoli di **struvite** si possono **sciogliere** con una **dieta specifica** (urine acide e povere di magnesio e fosfati). Nel gatto spesso in 2-4 settimane.\n\nI calcoli di **ossalato di calcio** **non si sciolgono**: si tolgono."
+     },
+     {
+      "t": "tf",
+      "q": "I calcoli di ossalato di calcio si sciolgono con la dieta come quelli di struvite.",
+      "a": false,
+      "why": "L'ossalato non si scioglie: si rimuove (chirurgia, idropulsione) e poi si previene."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con cistiti ripetute e calcoli di struvite. Cosa c'è spesso dietro?",
+      "o": [
+       "Un'infezione urinaria da batteri che producono ureasi",
+       "Troppa acqua",
+       "Allergia"
+      ],
+      "a": 0,
+      "why": "Nel cane gli struviti nascono quasi sempre da infezioni da batteri ureasi-positivi (es. stafilococchi): si tratta anche l'infezione."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Fenilpropanolamina",
+        "Incontinenza da sfintere"
+       ],
+       [
+        "Estriolo",
+        "Incontinenza nella cagna, estrogeno"
+       ],
+       [
+        "Dieta di dissoluzione",
+        "Calcoli di struvite"
+       ],
+       [
+        "Chirurgia o idropulsione",
+        "Calcoli di ossalato"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Farmaci per l'intestino",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Procinetici",
+      "b": "I **procinetici** fanno muovere stomaco e intestino.\n\n**Metoclopramide**: stimola lo stomaco e blocca il vomito a livello centrale.\n\n**Cisapride**: agisce anche sul **colon**; si usa nel gatto con **megacolon**.\n\nNon si usano mai se c'è un'**ostruzione**."
+     },
+     {
+      "t": "mc",
+      "q": "Perché non si dà un procinetico a un cane con un corpo estraneo intestinale?",
+      "o": [
+       "Perché non funziona",
+       "Perché spingere contro un'ostruzione può causare una perforazione",
+       "Perché fa dormire"
+      ],
+      "a": 1,
+      "why": "Con un'ostruzione meccanica la stimolazione aumenta pressione e rischio di rottura."
+     },
+     {
+      "t": "learn",
+      "h": "Lassativi",
+      "b": "**Lattulosio**: richiama acqua nel colon; serve anche nell'**encefalopatia epatica** perché riduce l'assorbimento dell'ammoniaca.\n\n**Polietilenglicole (PEG)**: lassativo osmotico ben tollerato.\n\n**Fibre** (psyllium, zucca): aumentano il volume delle feci.\n\nNel gatto **non si usano clisteri al fosfato**: sono **tossici**."
+     },
+     {
+      "t": "tf",
+      "q": "I clisteri al fosfato per uso umano sono sicuri per i gatti stitici.",
+      "a": false,
+      "why": "Causano gravi squilibri di fosforo, calcio e sodio nel gatto e nei cani piccoli."
+     },
+     {
+      "t": "learn",
+      "h": "Antidiarroici e probiotici",
+      "b": "Nella diarrea acuta i farmaci che **bloccano il movimento** (loperamide) si usano poco: trattengono i batteri e le tossine. La **loperamide** è pericolosa nei cani con **mutazione MDR1**.\n\n**Probiotici** e **fibre** possono aiutare a ripristinare la flora."
+     },
+     {
+      "t": "learn",
+      "h": "Malattia infiammatoria cronica",
+      "b": "Nella **enteropatia cronica** il primo passo è la **dieta** (idrolizzata o a nuova proteina). Molti cani rispondono così.\n\nSolo se non basta si passa a **immunosoppressori** (prednisolone, eventualmente clorambucile o ciclosporina)."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con diarrea cronica, sta bene, esami normali, feci negative ai parassiti. Primo passo terapeutico?",
+      "o": [
+       "Cortisone ad alte dosi",
+       "Prova con dieta idrolizzata o a nuova proteina",
+       "Antibiotici per mesi"
+      ],
+      "a": 1,
+      "why": "Molti cani con enteropatia cronica rispondono alla dieta: è il primo step."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Lattulosio",
+        "Encefalopatia epatica e stitichezza"
+       ],
+       [
+        "Cisapride",
+        "Megacolon del gatto"
+       ],
+       [
+        "Metoclopramide",
+        "Vomito e svuotamento gastrico"
+       ],
+       [
+        "Clistere al fosfato",
+        "Da evitare nel gatto"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Farmaci respiratori",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Broncodilatatori",
+      "b": "Aprono i **bronchi** ristretti.\n\n**Salbutamolo** (beta-2 agonista) per **inalazione**: effetto in pochi minuti, usato nell'**attacco d'asma** del gatto.\n\n**Terbutalina**: in iniezione o per bocca.\n\n**Teofillina**: per bocca, meno usata."
+     },
+     {
+      "t": "learn",
+      "h": "L'inalazione nel gatto",
+      "b": "Si usa un **distanziatore** con una **mascherina** adatta al muso: si spruzza il farmaco nella camera e il gatto respira **7-10 volte**.\n\nCosì il farmaco arriva direttamente ai bronchi, con meno effetti nel resto del corpo."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto con asma in crisi, respira a bocca aperta. Quale farmaco agisce più velocemente sui bronchi?",
+      "o": [
+       "Fluticasone per inalazione",
+       "Salbutamolo per inalazione o terbutalina iniettabile",
+       "Antibiotico"
+      ],
+      "a": 1,
+      "why": "Il salbutamolo apre i bronchi in pochi minuti; il fluticasone controlla l'infiammazione nel lungo periodo."
+     },
+     {
+      "t": "learn",
+      "h": "Cortisonici inalatori",
+      "b": "Il **fluticasone** inalato controlla l'**infiammazione** dei bronchi nell'asma felina e nella **bronchite cronica** del cane.\n\nCi mette **1-2 settimane** per funzionare: all'inizio si associa spesso il cortisone per bocca."
+     },
+     {
+      "t": "learn",
+      "h": "Sedativi della tosse",
+      "b": "La tosse **secca e non produttiva** (per esempio nel **collasso tracheale**) si può calmare con **antitussivi** come il **butorfanolo** o l'**idrocodone**.\n\nNon si usano se la tosse è **produttiva** (con catarro): serve a pulire le vie aeree."
+     },
+     {
+      "t": "tf",
+      "q": "Nella polmonite batterica è utile sopprimere la tosse con un antitussivo.",
+      "a": false,
+      "why": "La tosse aiuta a eliminare il materiale infetto; bloccarla peggiora la polmonite."
+     },
+     {
+      "t": "mc",
+      "q": "Il salbutamolo inalato si usa ogni giorno da solo, senza cortisonici, per controllare l'asma del gatto a lungo termine. È corretto?",
+      "o": [
+       "Sì",
+       "No: da solo può peggiorare l'infiammazione; il controllo si fa con il cortisone"
+      ],
+      "a": 1,
+      "why": "Il salbutamolo è per le crisi; usato da solo e di continuo può aumentare l'infiammazione delle vie aeree."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Salbutamolo",
+        "Crisi d'asma"
+       ],
+       [
+        "Fluticasone",
+        "Controllo dell'infiammazione"
+       ],
+       [
+        "Butorfanolo",
+        "Tosse secca"
+       ],
+       [
+        "Distanziatore con mascherina",
+        "Somministrare farmaci inalatori al gatto"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Chemioterapia: sicurezza",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Obiettivo diverso",
+      "b": "Nel cane e nel gatto la chemioterapia ha come obiettivo una **buona qualità di vita**. Si usano dosi che danno **pochi effetti collaterali**: la maggior parte degli animali la tollera bene.\n\nSpesso il risultato è una **remissione**, non sempre una guarigione."
+     },
+     {
+      "t": "learn",
+      "h": "Effetti avversi",
+      "b": "I farmaci colpiscono le cellule che si dividono velocemente: **midollo osseo** (calo dei **neutrofili**), **intestino** (vomito, diarrea), pelo nelle razze con crescita continua (barboncino).\n\nIl calo dei neutrofili è più forte circa **7-10 giorni** dopo molti farmaci: si fa l'**emocromo** in quel momento."
+     },
+     {
+      "t": "mc",
+      "q": "Cane in chemioterapia, 8 giorni dopo la dose, ha febbre e neutrofili molto bassi. Cosa preoccupa?",
+      "o": [
+       "Sepsi da neutropenia: urgenza",
+       "Normale stanchezza",
+       "Allergia al cibo"
+      ],
+      "a": 0,
+      "why": "Febbre con neutropenia è un'emergenza: rischio di infezione grave, servono antibiotici e ricovero."
+     },
+     {
+      "t": "learn",
+      "h": "Proteggere le persone",
+      "b": "Molti chemioterapici sono **tossici** per chi li maneggia: si usano **guanti** specifici, **camice**, sistemi chiusi, cappa.\n\nLe **compresse non si spezzano** né si schiacciano. **Donne incinte** e bambini non devono maneggiarle."
+     },
+     {
+      "t": "learn",
+      "h": "Urine e feci",
+      "b": "Per alcuni giorni dopo la chemioterapia, **urine, feci e vomito** possono contenere il farmaco.\n\nSi raccolgono con **guanti**, si sciacqua il water due volte, si lavano i tessuti sporchi a parte."
+     },
+     {
+      "t": "tf",
+      "q": "Se le compresse di chemioterapico sono troppo grandi, il proprietario può spezzarle a metà a casa.",
+      "a": false,
+      "why": "Spezzarle libera polvere tossica: si fanno preparare dosi giuste in farmacia."
+     },
+     {
+      "t": "learn",
+      "h": "Stravaso",
+      "b": "Alcuni farmaci (per esempio **vincristina** e **doxorubicina**) se escono dalla vena causano **necrosi** grave dei tessuti.\n\nSi usa un **catetere nuovo**, inserito al **primo tentativo**, e si controlla che sia ben in vena."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Neutropenia",
+        "7-10 giorni dopo molti farmaci"
+       ],
+       [
+        "Doxorubicina fuori vena",
+        "Necrosi dei tessuti"
+       ],
+       [
+        "Guanti per chemioterapici",
+        "Protezione dell'operatore"
+       ],
+       [
+        "Febbre in paziente neutropenico",
+        "Urgenza"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Immunosoppressori",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Quando si usano",
+      "b": "Nelle malattie in cui il sistema immunitario **attacca il corpo**: **anemia emolitica immunomediata**, **trombocitopenia immunomediata**, **poliartrite**, alcune malattie della pelle e dell'intestino.\n\nIl primo farmaco è di solito un **cortisonico** a dose immunosoppressiva."
+     },
+     {
+      "t": "learn",
+      "h": "I farmaci aggiuntivi",
+      "b": "Se il cortisone non basta o dà troppi effetti, si aggiunge un altro farmaco per poterlo ridurre:\n\n**Ciclosporina**, **micofenolato**, **azatioprina** (solo nel cane), **clorambucile**, **leflunomide**."
+     },
+     {
+      "t": "mc",
+      "q": "Quale di questi immunosoppressori non si usa nel gatto perché è molto tossico per il suo midollo?",
+      "o": [
+       "Azatioprina",
+       "Clorambucile",
+       "Ciclosporina"
+      ],
+      "a": 0,
+      "why": "Il gatto ha poca attività dell'enzima che degrada l'azatioprina: rischia una grave soppressione del midollo."
+     },
+     {
+      "t": "learn",
+      "h": "La ciclosporina",
+      "b": "Usata nella **dermatite atopica**, nelle **fistole perianali** e in molte malattie immunomediate.\n\nEffetti più comuni: **vomito** e diarrea all'inizio, **gengive ingrossate**, **papillomi**. Nel gatto: attenzione alla **toxoplasmosi** se il gatto non l'ha mai incontrata."
+     },
+     {
+      "t": "learn",
+      "h": "I controlli",
+      "b": "Con questi farmaci si controllano regolarmente **emocromo**, **fegato** e a volte **reni**.\n\nIl rischio comune a tutti è l'**infezione**: anche infezioni delle **vie urinarie** senza sintomi sono frequenti, si cercano con l'urinocoltura."
+     },
+     {
+      "t": "tf",
+      "q": "Nei cani in terapia immunosoppressiva lunga le infezioni urinarie possono essere presenti anche senza sintomi.",
+      "a": true,
+      "why": "L'immunosoppressione maschera i segni: si fanno controlli periodici delle urine."
+     },
+     {
+      "t": "learn",
+      "h": "Ridurre piano",
+      "b": "Quando la malattia è controllata, la dose si **riduce lentamente**, in settimane o mesi. Una riduzione troppo rapida può causare una **ricaduta**.\n\nIl cortisone usato a lungo non si interrompe all'improvviso: le surrenali hanno bisogno di tempo per riprendere."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Azatioprina",
+        "Solo nel cane"
+       ],
+       [
+        "Ciclosporina",
+        "Gengive ingrossate"
+       ],
+       [
+        "Clorambucile",
+        "Usato anche nel gatto"
+       ],
+       [
+        "Prednisolone",
+        "Primo farmaco nelle malattie immunomediate"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Trasfusione",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Quando serve",
+      "b": "Non si decide solo sull'**ematocrito**: si guarda il **paziente**. Una perdita acuta con tachicardia, debolezza e lattato alto richiede sangue anche con un ematocrito non bassissimo.\n\nUn'anemia cronica lenta è spesso **ben compensata**."
+     },
+     {
+      "t": "learn",
+      "h": "I gruppi sanguigni del gatto",
+      "b": "Il gatto ha i gruppi **A**, **B** e **AB**. I gatti di gruppo **B** hanno **anticorpi forti contro A**: anche una **prima** trasfusione sbagliata può essere **mortale**.\n\nNel gatto si fa **sempre** il gruppo (e meglio anche la **prova crociata**), anche alla prima trasfusione."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto di razza British mai trasfuso: serve sapere il gruppo prima della prima trasfusione?",
+      "o": [
+       "No, la prima è sempre sicura",
+       "Sì, sempre",
+       "Solo se è un maschio"
+      ],
+      "a": 1,
+      "why": "I gatti hanno anticorpi naturali: un B che riceve sangue A può morire già alla prima trasfusione. Il gruppo B è più frequente in alcune razze."
+     },
+     {
+      "t": "learn",
+      "h": "I gruppi del cane",
+      "b": "Il gruppo più importante è **DEA 1**. Il cane **non ha anticorpi naturali** importanti: la **prima** trasfusione è di solito sicura anche senza tipizzazione, ma si preferisce tipizzare.\n\nDopo una trasfusione il cane può **produrre anticorpi**: dalla seconda (dopo circa 4 giorni) si fa la **prova crociata**."
+     },
+     {
+      "t": "learn",
+      "h": "Quale prodotto",
+      "b": "**Sangue intero**: perdita di sangue acuta.\n\n**Globuli rossi concentrati**: anemia senza bisogno di volume.\n\n**Plasma fresco congelato**: problemi di **coagulazione** (per esempio intossicazione da rodenticidi).\n\nSi usa sempre un **set con filtro**."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con intossicazione da rodenticida anticoagulante che sanguina, ematocrito ancora buono. Quale emoderivato aiuta di più?",
+      "o": [
+       "Plasma fresco congelato",
+       "Globuli rossi concentrati",
+       "Albumina"
+      ],
+      "a": 0,
+      "why": "Mancano i fattori della coagulazione: il plasma li fornisce subito, insieme alla vitamina K."
+     },
+     {
+      "t": "learn",
+      "h": "Le reazioni",
+      "b": "Durante la trasfusione si controllano **temperatura**, **frequenza cardiaca e respiratoria**, mucose. Si inizia **lentamente** per i primi 15-30 minuti.\n\nSegni di reazione: **febbre**, orticaria, vomito, tachicardia, urine rosse. Si **ferma** la trasfusione."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Gatto gruppo B",
+        "Anticorpi forti contro A"
+       ],
+       [
+        "DEA 1",
+        "Gruppo più importante nel cane"
+       ],
+       [
+        "Plasma fresco congelato",
+        "Fattori della coagulazione"
+       ],
+       [
+        "Febbre durante la trasfusione",
+        "Fermarla e valutare"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Potassio e bicarbonato in flebo",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Il potassio nei fluidi",
+      "b": "Molti pazienti in fluidoterapia (che non mangiano, vomitano, ricevono diuretici o insulina) perdono **potassio**. Si **aggiunge** ai fluidi in base al valore nel sangue.\n\nLa sacca va **mescolata bene** dopo l'aggiunta: il potassio è più pesante e si concentra in basso."
+     },
+     {
+      "t": "learn",
+      "h": "La regola di sicurezza",
+      "b": "Il potassio in vena non deve superare **0,5 mEq/kg/ora**. Oltre si rischiano **aritmie** gravi.\n\nNon si fa **mai** un **bolo** di potassio: può fermare il cuore."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto di 4 kg in flebo con potassio. Qual è la velocità massima di potassio da non superare?",
+      "o": [
+       "2 mEq all'ora",
+       "10 mEq all'ora",
+       "Non c'è limite"
+      ],
+      "a": 0,
+      "why": "0,5 mEq/kg/h × 4 kg = 2 mEq/h."
+     },
+     {
+      "t": "learn",
+      "h": "Attenzione ai boli di fluido",
+      "b": "Se una sacca contiene potassio, **non si usa per i boli** in caso di shock: insieme al liquido entra troppo potassio.\n\nPer i boli si usa una sacca **senza potassio aggiunto**. Le sacche con potassio si **etichettano**."
+     },
+     {
+      "t": "tf",
+      "q": "Una sacca con potassio aggiunto si può usare per un bolo rapido in caso di shock.",
+      "a": false,
+      "why": "Il bolo farebbe entrare troppo potassio troppo velocemente: rischio di arresto cardiaco."
+     },
+     {
+      "t": "learn",
+      "h": "Il bicarbonato",
+      "b": "Il **bicarbonato di sodio** corregge l'**acidosi**, ma si usa **raramente**: di solito l'acidosi migliora trattando la causa (fluidi, perfusione, insulina).\n\nSi considera solo nell'**acidosi grave** che non migliora, o in alcune intossicazioni e nell'**iperkaliemia** grave."
+     },
+     {
+      "t": "learn",
+      "h": "Rischi del bicarbonato",
+      "b": "Troppo bicarbonato può **abbassare il calcio ionizzato** e il **potassio**, aumentare il **sodio** e la **CO2** (serve una buona ventilazione per eliminarla).\n\nNon si mescola con soluzioni che contengono **calcio**: precipita."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "0,5 mEq/kg/h",
+        "Velocità massima del potassio"
+       ],
+       [
+        "Bolo di potassio",
+        "Mai"
+       ],
+       [
+        "Sacca con potassio",
+        "Da non usare per i boli"
+       ],
+       [
+        "Bicarbonato con calcio",
+        "Precipita"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Il carrello delle emergenze",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Pronto prima che serva",
+      "b": "Il **carrello delle emergenze** contiene tutto quello che serve per una **rianimazione**: tubi endotracheali, laringoscopio, pallone (Ambu), cateteri, fluidi e farmaci.\n\nSi **controlla regolarmente** (per esempio ogni settimana e dopo ogni uso) con una lista."
+     },
+     {
+      "t": "learn",
+      "h": "I farmaci principali",
+      "b": "**Adrenalina**: nell'**arresto cardiaco**.\n\n**Atropina**: per la **bradicardia** da tono vagale o nell'arresto con asistolia da causa vagale.\n\n**Antagonisti**: **naloxone** (oppioidi), **atipamezolo** (dexmedetomidina), **flumazenil** (benzodiazepine).\n\n**Lidocaina**: per alcune aritmie ventricolari e per la defibrillazione chimica in certi casi."
+     },
+     {
+      "t": "mc",
+      "q": "Un cane sedato con dexmedetomidina ha una bradicardia importante con pressione bassa. Quale farmaco annulla la sedazione?",
+      "o": [
+       "Atipamezolo",
+       "Naloxone",
+       "Flumazenil"
+      ],
+      "a": 0,
+      "why": "L'atipamezolo è l'antagonista specifico degli alfa-2 agonisti."
+     },
+     {
+      "t": "learn",
+      "h": "Tabella delle dosi",
+      "b": "In emergenza non c'è tempo per calcolare. Si tiene una **tabella** con i **volumi già calcolati** per peso (per esempio ogni 5 kg) appesa al carrello.\n\nLe linee guida **RECOVER** forniscono queste tabelle per la rianimazione di cani e gatti."
+     },
+     {
+      "t": "tf",
+      "q": "Durante una rianimazione l'adrenalina si dà ogni 3-5 minuti circa, cioè ogni due cicli di massaggio.",
+      "a": true,
+      "why": "Secondo RECOVER, l'adrenalina a basso dosaggio si ripete ogni altro ciclo di 2 minuti."
+     },
+     {
+      "t": "learn",
+      "h": "Altri farmaci utili",
+      "b": "**Glucosio** al 50% da **diluire** prima di darlo in vena (per l'ipoglicemia).\n\n**Calcio gluconato** lento in vena con ECG (ipocalcemia, iperkaliemia).\n\n**Diazepam** o **midazolam** per le **convulsioni**.\n\n**Furosemide** per l'edema polmonare."
+     },
+     {
+      "t": "mc",
+      "q": "Perché il glucosio al 50% si diluisce prima di darlo in vena?",
+      "o": [
+       "Perché costa meno",
+       "Perché è molto irritante per le vene",
+       "Perché non funziona puro"
+      ],
+      "a": 1,
+      "why": "Una soluzione così concentrata può danneggiare la vena (flebite) e i tessuti."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il farmaco all'antagonismo o uso",
+      "p": [
+       [
+        "Naloxone",
+        "Oppioidi"
+       ],
+       [
+        "Atipamezolo",
+        "Dexmedetomidina"
+       ],
+       [
+        "Flumazenil",
+        "Benzodiazepine"
+       ],
+       [
+        "Adrenalina",
+        "Arresto cardiaco"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Farmaci nel gatto: cosa cambia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Un fegato diverso",
+      "b": "Il gatto ha poca **glucuronidazione**, una delle vie con cui il fegato elimina i farmaci.\n\nPer questo farmaci come **paracetamolo** (mortale), **aspirina** (eliminata molto lentamente) e alcuni **FANS** sono più pericolosi."
+     },
+     {
+      "t": "learn",
+      "h": "La permetrina",
+      "b": "Gli antiparassitari per **cani** a base di **permetrina** sono **tossici per il gatto**: tremori, convulsioni, possono uccidere.\n\nBasta anche il **contatto stretto** con un cane appena trattato."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto con tremori e convulsioni dopo che il proprietario gli ha messo lo spot-on del cane. Sostanza sospetta?",
+      "o": [
+       "Permetrina",
+       "Fipronil",
+       "Vitamina C"
+      ],
+      "a": 0,
+      "why": "La permetrina dei prodotti per cani è una delle intossicazioni più comuni del gatto."
+     },
+     {
+      "t": "learn",
+      "h": "Le compresse nell'esofago",
+      "b": "Nel gatto le compresse (soprattutto **doxiciclina** e **clindamicina**) possono **fermarsi nell'esofago** e causare una **stenosi**.\n\nDopo ogni compressa si danno **5-6 ml di acqua** con una siringa o un po' di cibo."
+     },
+     {
+      "t": "learn",
+      "h": "Altri farmaci da ricordare",
+      "b": "**Enrofloxacina** a dosi alte: può causare **cecità** improvvisa nel gatto (danno alla retina).\n\n**Metronidazolo** a dosi alte: segni **neurologici**.\n\n**Oli essenziali** (tea tree): tossici sulla pelle."
+     },
+     {
+      "t": "tf",
+      "q": "L'enrofloxacina a dosi alte può causare una cecità improvvisa nel gatto.",
+      "a": true,
+      "why": "I fluorochinoloni, soprattutto l'enrofloxacina sopra la dose indicata, possono danneggiare la retina felina."
+     },
+     {
+      "t": "learn",
+      "h": "Farmaci pensati per il gatto",
+      "b": "Il gatto rifiuta facilmente le pastiglie. Esistono formulazioni utili: **sospensioni appetibili**, **gel transdermici** (per esempio **metimazolo** sull'orecchio per l'ipertiroidismo), **iniezioni a lunga durata**.\n\nScegliere la forma giusta aiuta a far fare davvero la terapia."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Paracetamolo",
+        "Mortale nel gatto"
+       ],
+       [
+        "Permetrina",
+        "Tremori e convulsioni"
+       ],
+       [
+        "Doxiciclina",
+        "Stenosi dell'esofago"
+       ],
+       [
+        "Enrofloxacina ad alte dosi",
+        "Cecità"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Farmaci per gli occhi",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Il colorante prima di tutto",
+      "b": "Prima di mettere un collirio con **cortisone**, si fa il test della **fluoresceina**.\n\nSe c'è un'**ulcera** della cornea, il cortisone **rallenta la guarigione** e può farla **peggiorare** fino a perforare l'occhio."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con occhio rosso e una zona verde dopo la fluoresceina. Quale collirio è vietato?",
+      "o": [
+       "Antibiotico",
+       "Cortisonico",
+       "Lacrime artificiali"
+      ],
+      "a": 1,
+      "why": "La fluoresceina positiva indica un'ulcera: i cortisonici possono farla peggiorare."
+     },
+     {
+      "t": "learn",
+      "h": "Antibiotici e dolore",
+      "b": "Nelle **ulcere** si mette un **collirio antibiotico** per prevenire le infezioni.\n\nIl dolore dell'ulcera viene anche dallo **spasmo** dei muscoli dentro l'occhio: l'**atropina** collirio lo rilassa. L'atropina **non si usa** se c'è sospetto di **glaucoma**."
+     },
+     {
+      "t": "learn",
+      "h": "L'occhio secco",
+      "b": "La **cheratocongiuntivite secca** si diagnostica con il **test di Schirmer**: meno di circa **15 mm** al minuto è sospetto, meno di 10 è chiaramente basso.\n\nSi tratta con **ciclosporina** o **tacrolimus** collirio, che stimolano le lacrime, più **lacrime artificiali**."
+     },
+     {
+      "t": "learn",
+      "h": "Il glaucoma",
+      "b": "Nel **glaucoma acuto** la pressione dell'occhio è altissima e la vista è a rischio in poche ore.\n\nFarmaci: **latanoprost** (fa uscire il liquido; molto efficace nel cane, **poco nel gatto**), **dorzolamide** (riduce la produzione di liquido), **timololo**."
+     },
+     {
+      "t": "tf",
+      "q": "Il latanoprost funziona bene sia nel cane sia nel gatto con glaucoma.",
+      "a": false,
+      "why": "Nel gatto ha effetto scarso: si preferiscono altri farmaci, come la dorzolamide."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con test di Schirmer a 4 mm/min, occhio opaco e secrezione densa. Terapia principale?",
+      "o": [
+       "Ciclosporina collirio",
+       "Solo antibiotico",
+       "Atropina"
+      ],
+      "a": 0,
+      "why": "È occhio secco: la ciclosporina stimola la produzione di lacrime."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Fluoresceina",
+        "Trovare le ulcere"
+       ],
+       [
+        "Schirmer",
+        "Misurare le lacrime"
+       ],
+       [
+        "Ciclosporina collirio",
+        "Occhio secco"
+       ],
+       [
+        "Latanoprost",
+        "Glaucoma nel cane"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Farmaci per la pelle: topici e shampoo",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Perché i topici",
+      "b": "La terapia **topica** (shampoo, spray, salviette, mousse) porta il farmaco **dove serve** e riduce l'uso di antibiotici per bocca.\n\nPer le **piodermiti superficiali** le linee guida suggeriscono di usare il più possibile **solo topici**."
+     },
+     {
+      "t": "learn",
+      "h": "La clorexidina",
+      "b": "La **clorexidina** (di solito al **2-4%** negli shampoo) è un antisettico efficace contro **batteri** e, con il **miconazolo**, contro la **Malassezia**.\n\nLo shampoo deve restare a **contatto** sulla pelle per circa **10 minuti** prima di risciacquare."
+     },
+     {
+      "t": "mc",
+      "q": "Quanto tempo deve restare sulla pelle uno shampoo con clorexidina per funzionare?",
+      "o": [
+       "Pochi secondi",
+       "Circa 10 minuti",
+       "Un'ora"
+      ],
+      "a": 1,
+      "why": "Il tempo di contatto è essenziale: risciacquare subito lo rende poco utile."
+     },
+     {
+      "t": "learn",
+      "h": "Altri principi attivi",
+      "b": "**Perossido di benzoile**: pulisce i follicoli, utile nella **seborrea grassa** e nei comedoni. Può seccare e irritare.\n\n**Zolfo e acido salicilico**: contro squame e seborrea.\n\n**Idratanti** (ceramidi, acidi grassi): ricostruiscono la barriera nella **dermatite atopica**."
+     },
+     {
+      "t": "learn",
+      "h": "Il prurito allergico",
+      "b": "Nella **dermatite atopica** si usano:\n\n**Oclacitinib**: agisce in poche ore sul prurito.\n\n**Lokivetmab**: anticorpo **solo per il cane**, un'iniezione dura circa un mese.\n\nCortisonici e **ciclosporina**. Spray di cortisone a basso assorbimento (**idrocortisone aceponato**) per zone limitate."
+     },
+     {
+      "t": "tf",
+      "q": "Nella piodermite superficiale del cane le linee guida preferiscono, quando possibile, una terapia solo topica.",
+      "a": true,
+      "why": "Riduce l'uso di antibiotici sistemici e il rischio di resistenze, come nello stafilococco meticillino-resistente."
+     },
+     {
+      "t": "mc",
+      "q": "Quale farmaco è un anticorpo monoclonale per il prurito del cane, somministrato circa una volta al mese?",
+      "o": [
+       "Lokivetmab",
+       "Oclacitinib",
+       "Ketoconazolo"
+      ],
+      "a": 0,
+      "why": "Il lokivetmab neutralizza l'interleuchina 31, coinvolta nel prurito."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Clorexidina",
+        "Antisettico per batteri"
+       ],
+       [
+        "Perossido di benzoile",
+        "Pulizia dei follicoli"
+       ],
+       [
+        "Oclacitinib",
+        "Prurito allergico rapido"
+       ],
+       [
+        "Ceramidi",
+        "Barriera cutanea"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Farmacovigilanza",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è",
+      "b": "La **farmacovigilanza** raccoglie le segnalazioni di **reazioni avverse** ai farmaci, dopo che sono in commercio. Gli studi prima dell'autorizzazione non vedono tutto: alcune reazioni rare emergono solo dopo.\n\nOgni segnalazione aiuta a rendere i farmaci più sicuri."
+     },
+     {
+      "t": "learn",
+      "h": "Cosa si segnala",
+      "b": "Si segnala ogni **evento avverso** sospetto: reazioni negli **animali**, nelle **persone** che hanno maneggiato il farmaco, **mancanza di efficacia**, problemi nei **residui** negli alimenti, effetti sull'**ambiente**.\n\nNon serve essere **sicuri** che sia stato il farmaco: basta il **sospetto**."
+     },
+     {
+      "t": "mc",
+      "q": "Serve essere sicuri che sia colpa del farmaco per fare una segnalazione di farmacovigilanza?",
+      "o": [
+       "Sì",
+       "No, basta il sospetto"
+      ],
+      "a": 1,
+      "why": "Si segnala il sospetto: sarà l'analisi di molte segnalazioni a stabilire il nesso."
+     },
+     {
+      "t": "learn",
+      "h": "Come si fa in Italia",
+      "b": "Il veterinario segnala tramite la **scheda di segnalazione** del **Ministero della Salute**, oggi online attraverso il sistema della farmacovigilanza veterinaria.\n\nAnche i **proprietari** possono segnalare."
+     },
+     {
+      "t": "learn",
+      "h": "L'uso in deroga",
+      "b": "In veterinaria spesso si usano farmaci **fuori dalle indicazioni** (\"in deroga\" o con la \"cascata\"): se non esiste un farmaco veterinario registrato per quella specie e malattia, si può usare quello di un'altra specie o umano, seguendo un ordine preciso.\n\nIn questi casi la segnalazione è ancora **più importante**, perché i dati sono pochi."
+     },
+     {
+      "t": "tf",
+      "q": "Anche una mancanza di efficacia (il farmaco non funziona come previsto) si può segnalare in farmacovigilanza.",
+      "a": true,
+      "why": "La mancanza di efficacia può indicare resistenze, problemi di qualità o uso sbagliato."
+     },
+     {
+      "t": "mc",
+      "q": "Un'infermiera si punge con un ago contenente un farmaco veterinario e sta male. Va segnalato?",
+      "o": [
+       "No, riguarda solo gli animali",
+       "Sì, anche gli effetti sulle persone si segnalano"
+      ],
+      "a": 1,
+      "why": "La farmacovigilanza veterinaria comprende anche le reazioni nelle persone esposte."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Reazione avversa rara",
+        "Emerge dopo la commercializzazione"
+       ],
+       [
+        "Uso in deroga",
+        "Farmaco fuori indicazione quando manca un'alternativa"
+       ],
+       [
+        "Segnalazione",
+        "Basta il sospetto"
+       ],
+       [
+        "Mancanza di efficacia",
+        "Si segnala anche questa"
+       ]
+      ]
+     }
+    ]
    }
   ]
  },
@@ -3243,6 +6163,10 @@ window.SEED_COURSES = [
    {
     "label": "WSAVA 2022 – Guidelines on pain",
     "url": "https://wsava.org/global-guidelines/global-pain-council-guidelines/"
+   },
+   {
+    "label": "Grimm et al. – Veterinary Anesthesia and Analgesia (Lumb & Jones)",
+    "url": "https://www.wiley.com/en-us/Veterinary+Anesthesia+and+Analgesia%2C+The+Sixth+Edition+of+Lumb+and+Jones-p-9781119830276"
    }
   ],
   "lessons": [
@@ -4822,6 +7746,1563 @@ window.SEED_COURSES = [
       ]
      }
     ]
+   },
+   {
+    "name": "Premedicazione: scegliere il protocollo",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "A cosa serve",
+      "b": "La **premedicazione** si dà prima dell'induzione. Serve a: **calmare** il paziente, dare **analgesia** prima del dolore, **ridurre la dose** degli altri anestetici e rendere il risveglio più tranquillo.\n\nDi solito è un **sedativo** + un **oppioide**."
+     },
+     {
+      "t": "learn",
+      "h": "Scegliere il sedativo",
+      "b": "**Dexmedetomidina**: sedazione profonda e analgesia, ma **abbassa molto la frequenza** e la gittata del cuore. Ottima per animali **giovani e sani**, agitati.\n\n**Acepromazina**: tranquillante, abbassa la **pressione** (dilata i vasi), dura a lungo, non si antagonizza.\n\n**Midazolam**: poca sedazione nei sani, a volte li eccita; utile negli **anziani e malati**."
+     },
+     {
+      "t": "mc",
+      "q": "Cane di 13 anni con insufficienza cardiaca da malattia della mitrale. Quale sedativo eviti di più nella premedicazione?",
+      "o": [
+       "Dexmedetomidina",
+       "Midazolam",
+       "Metadone"
+      ],
+      "a": 0,
+      "why": "La dexmedetomidina aumenta le resistenze e riduce la gittata: rischiosa nei cardiopatici con insufficienza."
+     },
+     {
+      "t": "learn",
+      "h": "Scegliere l'oppioide",
+      "b": "In base al **dolore atteso**:\n\n**Lieve** (procedura non dolorosa): **butorfanolo** o **buprenorfina**.\n\n**Moderato-forte** (sterilizzazione, ortopedia, laparotomia): **metadone** o un altro **agonista puro**."
+     },
+     {
+      "t": "learn",
+      "h": "La via",
+      "b": "La premedicazione si fa di solito **IM** (in muscolo) negli animali non cateterizzati, o **IV** se il catetere c'è già: in vena l'effetto è più rapido e servono **dosi più basse**.\n\nDopo la premedicazione si aspetta il **tempo giusto** (10-20 minuti IM) prima di manipolare."
+     },
+     {
+      "t": "tf",
+      "q": "L'acepromazina è una buona scelta in un cane in shock ipovolemico.",
+      "a": false,
+      "why": "Dilata i vasi e abbassa la pressione: in un paziente ipovolemico peggiora lo shock."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto giovane, sano e aggressivo per una castrazione. Quale combinazione è adatta?",
+      "o": [
+       "Dexmedetomidina + metadone (o buprenorfina)",
+       "Solo midazolam",
+       "Nessuna premedicazione"
+      ],
+      "a": 0,
+      "why": "Nel gatto sano e agitato la dexmedetomidina con un oppioide dà sedazione profonda e analgesia."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Dexmedetomidina",
+        "Bradicardia e sedazione profonda"
+       ],
+       [
+        "Acepromazina",
+        "Ipotensione per vasodilatazione"
+       ],
+       [
+        "Midazolam",
+        "Utile in anziani e malati"
+       ],
+       [
+        "Metadone",
+        "Analgesia per dolore forte"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Induzione: propofol, alfaxalone, ketamina",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "L'induzione",
+      "b": "L'**induzione** porta il paziente dall'essere sveglio all'**incoscienza**, abbastanza per **intubarlo**.\n\nSi dà in **vena** e **\"a effetto\"**: si inietta lentamente una parte della dose e si valuta, finché si può intubare."
+     },
+     {
+      "t": "learn",
+      "h": "Propofol",
+      "b": "Agisce in pochi secondi, risveglio rapido. Effetti: **apnea** (soprattutto se iniettato veloce), **ipotensione**.\n\nNel **gatto** dosi ripetute per giorni possono danneggiare i globuli rossi (corpi di Heinz). Il propofol senza conservanti va usato entro poche ore dall'apertura: contamina facilmente."
+     },
+     {
+      "t": "mc",
+      "q": "Qual è l'effetto più comune del propofol iniettato troppo velocemente?",
+      "o": [
+       "Apnea",
+       "Ipertensione",
+       "Tachicardia estrema"
+      ],
+      "a": 0,
+      "why": "Un bolo rapido causa spesso apnea: si inietta lentamente, a effetto."
+     },
+     {
+      "t": "learn",
+      "h": "Alfaxalone",
+      "b": "Simile al propofol per effetto, con **meno ipotensione** a dosi corrette. Si può dare anche **IM** nel gatto per sedare.\n\nAl risveglio, se non c'è una buona premedicazione, può dare **agitazione** e movimenti."
+     },
+     {
+      "t": "learn",
+      "h": "Ketamina",
+      "b": "Un **dissociativo**: dà **analgesia** e mantiene la **pressione** (stimola il simpatico). Gli occhi restano aperti e i riflessi presenti.\n\nDa sola causa **rigidità muscolare**: si associa a una **benzodiazepina** (midazolam o diazepam).\n\nDa evitare nei **cardiopatici** con cardiomiopatia ipertrofica e in caso di **pressione intracranica** alta."
+     },
+     {
+      "t": "tf",
+      "q": "La ketamina si usa da sola perché dà un ottimo rilassamento muscolare.",
+      "a": false,
+      "why": "Al contrario, da sola dà rigidità: si associa a una benzodiazepina."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto con cardiomiopatia ipertrofica: quale induttore è meno indicato?",
+      "o": [
+       "Ketamina",
+       "Alfaxalone",
+       "Propofol lento"
+      ],
+      "a": 0,
+      "why": "La ketamina aumenta la frequenza e il lavoro del cuore, peggiorando l'ostruzione e il riempimento nell'HCM."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Propofol",
+        "Apnea se veloce"
+       ],
+       [
+        "Alfaxalone",
+        "Anche IM nel gatto"
+       ],
+       [
+        "Ketamina",
+        "Mantiene la pressione, rigidità da sola"
+       ],
+       [
+        "Induzione a effetto",
+        "Dose data lentamente fino a poter intubare"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Anestetici inalatori e MAC",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Isoflurano e sevoflurano",
+      "b": "Sono i gas più usati per il **mantenimento**. Si respirano, arrivano ai polmoni e da lì al cervello.\n\nIl **sevoflurano** è meno solubile nel sangue: induzione e risveglio **più rapidi** e odore meno irritante (adatto all'induzione in maschera)."
+     },
+     {
+      "t": "learn",
+      "h": "La MAC",
+      "b": "La **MAC** (concentrazione alveolare minima) è la concentrazione di gas che impedisce al **50%** degli animali di muoversi a uno stimolo doloroso.\n\nPer un'anestesia chirurgica serve di solito circa **1,2-1,5 volte la MAC**.\n\nNel cane la MAC dell'isoflurano è circa **1,3%**, del sevoflurano circa **2,3%**."
+     },
+     {
+      "t": "mc",
+      "q": "Cosa significa \"MAC\"?",
+      "o": [
+       "La concentrazione minima che impedisce il movimento nel 50% degli animali",
+       "La concentrazione massima sicura",
+       "La dose per kg"
+      ],
+      "a": 0,
+      "why": "È una misura della potenza: più è bassa, più il gas è potente."
+     },
+     {
+      "t": "learn",
+      "h": "Ridurre la MAC",
+      "b": "**Oppioidi**, **dexmedetomidina**, **lidocaina** e **ketamina** in infusione, **blocchi locali**, **ipotermia** e **età avanzata** riducono la MAC.\n\nUsare meno gas è utile perché il gas **abbassa la pressione** in modo proporzionale alla dose."
+     },
+     {
+      "t": "learn",
+      "h": "Effetti dei gas",
+      "b": "Gli inalatori **dilatano i vasi** e **deprimono il cuore**: la pressione scende con l'aumentare della concentrazione.\n\nDeprimono anche il **respiro**: aumenta la CO2."
+     },
+     {
+      "t": "tf",
+      "q": "Fornire una buona analgesia con oppioidi e blocchi locali permette di usare meno isoflurano.",
+      "a": true,
+      "why": "È il principio dell'anestesia bilanciata: meno gas, meno ipotensione."
+     },
+     {
+      "t": "mc",
+      "q": "In anestesia con isoflurano al 3% la pressione media è 50 mmHg. Una delle prime azioni?",
+      "o": [
+       "Aumentare il gas",
+       "Ridurre il gas se la profondità lo permette, e valutare il resto",
+       "Spegnere il monitor"
+      ],
+      "a": 1,
+      "why": "Il gas abbassa la pressione in modo dose-dipendente: ridurlo, se possibile, è una prima mossa."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Sevoflurano",
+        "Risveglio più rapido"
+       ],
+       [
+        "Isoflurano",
+        "MAC circa 1,3% nel cane"
+       ],
+       [
+        "MAC",
+        "Misura di potenza dei gas"
+       ],
+       [
+        "Oppioide in infusione",
+        "Riduce la MAC"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Macchina anestetica: controlli prima dell'uso",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Ogni giorno, prima del primo paziente",
+      "b": "Si controlla la macchina con una **lista**: **ossigeno** sufficiente (bombola o impianto), **vaporizzatore** pieno e chiuso, **calce sodata** non esaurita, **circuito** integro, **sistema di evacuazione** dei gas collegato.\n\nLe linee guida AAHA raccomandano una checklist scritta."
+     },
+     {
+      "t": "learn",
+      "h": "La prova di tenuta",
+      "b": "Si chiude la **valvola di scarico (APL)**, si tappa il raccordo del paziente e si riempie il circuito fino a circa **30 cmH2O**.\n\nSe la pressione **resta stabile**, il circuito non perde. Se scende, c'è una **perdita** da trovare.\n\nAlla fine **si riapre la valvola**."
+     },
+     {
+      "t": "mc",
+      "q": "Dopo la prova di tenuta, cosa bisogna fare prima di collegare il paziente?",
+      "o": [
+       "Riaprire la valvola APL",
+       "Svuotare il vaporizzatore",
+       "Togliere la calce sodata"
+      ],
+      "a": 0,
+      "why": "Con la valvola chiusa la pressione nei polmoni del paziente sale e può causare un barotrauma."
+     },
+     {
+      "t": "learn",
+      "h": "La valvola APL chiusa",
+      "b": "Lasciare la **valvola APL chiusa** con un paziente collegato è uno degli **errori più pericolosi**: la pressione sale nei polmoni, il ritorno del sangue al cuore cala, la pressione crolla.\n\nAlcune macchine hanno un **pulsante** che si chiude solo finché lo tieni premuto."
+     },
+     {
+      "t": "learn",
+      "h": "La calce sodata",
+      "b": "Assorbe la **CO2** nei circuiti con rirespirazione. Quando è **esaurita** cambia colore (spesso diventa **viola**) e diventa dura.\n\nIl colore può **tornare** come prima dopo un po' di riposo: non è affidabile da solo. Se la **CO2 inspirata** al capnografo sale sopra zero, la calce va cambiata."
+     },
+     {
+      "t": "tf",
+      "q": "Se la calce sodata è tornata bianca dopo una notte di riposo, è di nuovo efficace.",
+      "a": false,
+      "why": "Il colore può tornare ma la capacità di assorbire CO2 resta ridotta: si guarda la CO2 inspirata e le ore di uso."
+     },
+     {
+      "t": "mc",
+      "q": "Al capnografo la linea di base non torna a zero (CO2 inspirata 6 mmHg) in un circuito circolare. Causa frequente?",
+      "o": [
+       "Calce sodata esaurita o valvole unidirezionali difettose",
+       "Paziente troppo profondo",
+       "Tubo troppo corto"
+      ],
+      "a": 0,
+      "why": "La CO2 viene rirespirata: si controllano calce e valvole."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Valvola APL chiusa",
+        "Pressione alta nei polmoni"
+       ],
+       [
+        "Calce sodata viola",
+        "Esaurita"
+       ],
+       [
+        "Prova di tenuta",
+        "Trovare perdite nel circuito"
+       ],
+       [
+        "Sistema di evacuazione",
+        "Proteggere il personale dai gas"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Flussi di gas fresco",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Il gas fresco",
+      "b": "Il **flusso di gas fresco** è l'ossigeno (con l'anestetico) che esce dal flussimetro ed entra nel circuito.\n\nIl flusso giusto dipende dal **circuito** e dalla **fase** dell'anestesia."
+     },
+     {
+      "t": "learn",
+      "h": "Circuito con rirespirazione",
+      "b": "Nel **circuito circolare** la CO2 è tolta dalla calce sodata, quindi il paziente può rirespirare il gas.\n\nAll'**inizio** si usano **flussi alti** per cambiare velocemente la concentrazione di gas; poi si **riducono** per risparmiare gas e calore.\n\nIl flusso non deve mai scendere sotto il **consumo di ossigeno** del paziente (circa **5-10 ml/kg/min**)."
+     },
+     {
+      "t": "mc",
+      "q": "Perché all'inizio dell'anestesia con un circuito circolare si usa un flusso più alto?",
+      "o": [
+       "Per raggiungere più in fretta la concentrazione di gas desiderata nel circuito",
+       "Per raffreddare il paziente",
+       "Per risparmiare"
+      ],
+      "a": 0,
+      "why": "Con flussi bassi la concentrazione nel circuito cambia lentamente."
+     },
+     {
+      "t": "learn",
+      "h": "Circuito senza rirespirazione",
+      "b": "Nei **pazienti piccoli** (di solito sotto circa **5-7 kg**) si usano circuiti senza rirespirazione (per esempio **Bain** o **Jackson-Rees**).\n\nQui non c'è calce sodata: la CO2 si elimina solo con un **flusso alto**, di solito **2-3 volte il volume minuto** (circa **200-300 ml/kg/min**)."
+     },
+     {
+      "t": "tf",
+      "q": "In un circuito senza rirespirazione, un flusso troppo basso porta alla rirespirazione di CO2.",
+      "a": true,
+      "why": "Senza calce sodata, solo il flusso lava via la CO2 espirata."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto di 4 kg su circuito Bain: quale flusso approssimativo?",
+      "o": [
+       "100 ml/min",
+       "800-1200 ml/min",
+       "10 litri/min"
+      ],
+      "a": 1,
+      "why": "200-300 ml/kg/min × 4 kg = circa 800-1200 ml/min."
+     },
+     {
+      "t": "learn",
+      "h": "Cambiare il vaporizzatore",
+      "b": "Con flussi **bassi** nel circuito circolare, se alzi il vaporizzatore la concentrazione nel paziente cambia **lentamente**. Per approfondire in fretta l'anestesia si aumentano **insieme** vaporizzatore e flusso."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Circuito circolare",
+        "Calce sodata"
+       ],
+       [
+        "Bain o Jackson-Rees",
+        "Pazienti piccoli"
+       ],
+       [
+        "Flusso alto all'inizio",
+        "Cambiare rapidamente la concentrazione"
+       ],
+       [
+        "5-10 ml/kg/min",
+        "Consumo di ossigeno"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Misurare la pressione: Doppler, oscillometrico, invasiva",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Perché misurarla",
+      "b": "In anestesia la **pressione arteriosa** dice se gli organi ricevono sangue. L'obiettivo di solito è una **pressione media sopra 60-70 mmHg** o una **sistolica sopra 90**.\n\nSi misura almeno ogni **5 minuti**."
+     },
+     {
+      "t": "learn",
+      "h": "Il Doppler",
+      "b": "Una sonda sopra un'arteria (zampa o coda) fa **sentire il flusso** come un suono. Si gonfia un bracciale fino a far sparire il suono, poi si sgonfia: quando ritorna, è la pressione **sistolica**.\n\nFunziona bene anche nei **gatti** e nei pazienti piccoli. Nel gatto tende a dare un valore più vicino alla **media** che alla sistolica."
+     },
+     {
+      "t": "learn",
+      "h": "La larghezza del bracciale",
+      "b": "Il bracciale deve avere una **larghezza circa del 30-40%** della circonferenza dell'arto.\n\n**Troppo stretto**: il valore risulta **falsamente alto**. **Troppo largo**: **falsamente basso**."
+     },
+     {
+      "t": "mc",
+      "q": "Usi un bracciale troppo stretto sulla zampa di un cane. Come sarà il valore?",
+      "o": [
+       "Falsamente basso",
+       "Falsamente alto",
+       "Corretto"
+      ],
+      "a": 1,
+      "why": "Serve più pressione per chiudere l'arteria con un bracciale stretto: il valore sale in modo falso."
+     },
+     {
+      "t": "learn",
+      "h": "Oscillometrico",
+      "b": "Il monitor gonfia e sgonfia il bracciale da solo e misura **sistolica, media e diastolica**. È automatico e comodo.\n\nÈ **meno affidabile** con pressioni molto basse, **aritmie**, tremori e nei pazienti molto piccoli."
+     },
+     {
+      "t": "learn",
+      "h": "La pressione invasiva",
+      "b": "Un **catetere in un'arteria** (spesso la **dorsale del piede**) collegato a un trasduttore dà la pressione **battito per battito**. È il metodo più **accurato**.\n\nSi usa nei pazienti **critici** o instabili. Il trasduttore va **azzerato** all'altezza del **cuore**."
+     },
+     {
+      "t": "tf",
+      "q": "Nella pressione invasiva il trasduttore si azzera all'altezza del cuore del paziente.",
+      "a": true,
+      "why": "Se il trasduttore è più in basso o più in alto del cuore, il valore sarà sbagliato."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Doppler",
+        "Suono del flusso, sistolica"
+       ],
+       [
+        "Oscillometrico",
+        "Misura automatica"
+       ],
+       [
+        "Pressione invasiva",
+        "Battito per battito, più accurata"
+       ],
+       [
+        "Bracciale troppo largo",
+        "Valore falsamente basso"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Profondità dell'anestesia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Né troppo né troppo poco",
+      "b": "Un'anestesia **troppo leggera** lascia sentire lo stimolo: il paziente si muove, la frequenza e la pressione salgono.\n\nUn'anestesia **troppo profonda** deprime cuore e respiro: **pressione bassa**, apnea, fino all'arresto.\n\nSi valutano **più segni insieme**."
+     },
+     {
+      "t": "learn",
+      "h": "L'occhio",
+      "b": "In un piano **chirurgico** con isoflurano o sevoflurano, l'occhio di solito **ruota verso il basso** (ventromediale) e il **riflesso palpebrale** è debole o assente.\n\nSe l'occhio torna **centrale** con pupilla dilatata e niente riflessi, l'anestesia può essere **troppo profonda**.\n\nCon la **ketamina** gli occhi restano centrali e aperti: questi segni non valgono."
+     },
+     {
+      "t": "mc",
+      "q": "In anestesia con isoflurano, occhio centrale, pupilla dilatata, nessun riflesso palpebrale, pressione bassa. Cosa pensi?",
+      "o": [
+       "Troppo leggera",
+       "Troppo profonda",
+       "Normale"
+      ],
+      "a": 1,
+      "why": "Occhio centrale con pupilla dilatata e areflessia, insieme a ipotensione, indica eccessiva profondità."
+     },
+     {
+      "t": "learn",
+      "h": "Altri segni",
+      "b": "**Tono della mandibola**: in un piano adeguato la bocca si apre con poca resistenza.\n\n**Movimenti**, deglutizione, aumento improvviso di **frequenza** e **pressione** con lo stimolo chirurgico: anestesia o analgesia **insufficiente**."
+     },
+     {
+      "t": "learn",
+      "h": "Dolore o profondità?",
+      "b": "Se a un'incisione la frequenza e la pressione salgono, il problema spesso è l'**analgesia**, non il gas.\n\nAggiungere un **oppioide** o un blocco locale spesso è meglio che alzare il vaporizzatore."
+     },
+     {
+      "t": "tf",
+      "q": "Con la ketamina la posizione dell'occhio è un buon indicatore della profondità.",
+      "a": false,
+      "why": "Con la ketamina l'occhio resta centrale e i riflessi presenti anche in un piano adeguato."
+     },
+     {
+      "t": "mc",
+      "q": "Durante la trazione sull'ovaio la frequenza sale da 90 a 140 e la pressione sale. Prima azione utile?",
+      "o": [
+       "Bolo di oppioide o analgesia aggiuntiva",
+       "Spegnere il gas",
+       "Sospendere i fluidi"
+      ],
+      "a": 0,
+      "why": "È una risposta al dolore: si migliora l'analgesia."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Occhio ruotato in basso",
+        "Piano chirurgico con gas"
+       ],
+       [
+        "Movimento allo stimolo",
+        "Troppo leggera"
+       ],
+       [
+        "Pupilla dilatata, occhio centrale, ipotensione",
+        "Troppo profonda"
+       ],
+       [
+        "Mandibola rilassata",
+        "Piano adeguato"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ipossiemia: cause e cosa fare",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è",
+      "b": "L'**ipossiemia** è poco ossigeno nel sangue arterioso: **PaO2 sotto 80 mmHg** o **SpO2 sotto circa 95%**.\n\nCon ossigeno al 100% in anestesia la **SpO2** dovrebbe essere **98-100%**."
+     },
+     {
+      "t": "learn",
+      "h": "Prima: è vero?",
+      "b": "La **SpO2** bassa può essere un **errore**: lingua fredda o vasocostretta, sonda spostata, movimento, luce forte.\n\nSi controllano **mucose**, **onda** del pulsossimetro (se è regolare), si sposta la sonda. Se il valore resta basso, si cerca la causa."
+     },
+     {
+      "t": "mc",
+      "q": "SpO2 82% con un'onda irregolare e piatta, mucose rosa. Prima cosa?",
+      "o": [
+       "Intubare di nuovo",
+       "Controllare e riposizionare la sonda",
+       "Defibrillare"
+      ],
+      "a": 1,
+      "why": "Un'onda di scarsa qualità fa sospettare un errore di lettura; mucose rosa sono rassicuranti."
+     },
+     {
+      "t": "learn",
+      "h": "Le cause vere",
+      "b": "**Problemi di attrezzatura**: ossigeno finito, tubo **in esofago**, tubo **in un bronco** (troppo lungo), tubo **piegato** o ostruito, circuito scollegato.\n\n**Problemi del paziente**: **ipoventilazione**, **atelettasia** (polmone collassato), polmonite, edema, pneumotorace, versamento."
+     },
+     {
+      "t": "learn",
+      "h": "Il tubo in un bronco",
+      "b": "Se il tubo è **troppo lungo**, entra in un solo bronco (di solito il **destro**) e ventila solo un polmone.\n\nIl tubo si misura prima: la punta deve arrivare a metà strada tra la **laringe** e l'**ingresso del torace** (circa alla **spina della scapola**)."
+     },
+     {
+      "t": "tf",
+      "q": "Un tubo endotracheale troppo lungo può finire in un bronco e causare ipossiemia.",
+      "a": true,
+      "why": "Ventila un solo polmone: va retratto fino alla posizione corretta."
+     },
+     {
+      "t": "mc",
+      "q": "Durante l'anestesia di un cane la SpO2 scende all'85%, onda buona, capnografo piatto. Cosa sospetti?",
+      "o": [
+       "Tubo scollegato, ostruito o in esofago",
+       "Anestesia troppo leggera",
+       "Normale"
+      ],
+      "a": 0,
+      "why": "Senza CO2 espirata il gas non arriva ai polmoni: controlla subito tubo e circuito."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Capnografo piatto",
+        "Tubo scollegato o in esofago"
+       ],
+       [
+        "Tubo troppo lungo",
+        "Intubazione bronchiale"
+       ],
+       [
+        "Sonda su lingua fredda",
+        "Falsa lettura"
+       ],
+       [
+        "Polmone collassato",
+        "Atelettasia"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ipercapnia e ipocapnia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "La CO2",
+      "b": "La **CO2** si elimina respirando. Si misura con il **capnografo** (EtCO2) o con l'emogas (PaCO2).\n\nIn anestesia il range desiderato di **EtCO2** è circa **35-45 mmHg**. L'EtCO2 è di solito qualche mmHg **più bassa** della PaCO2."
+     },
+     {
+      "t": "learn",
+      "h": "Ipercapnia",
+      "b": "**EtCO2 alta** (sopra 45-50): il paziente **ventila poco**. Causa più comune in anestesia: i **farmaci** che deprimono il respiro, l'anestesia **profonda**, il paziente in posizione che comprime il torace, l'obesità.\n\nTroppa CO2 causa **acidosi** e può aumentare la **pressione nel cervello**."
+     },
+     {
+      "t": "mc",
+      "q": "EtCO2 62 mmHg, respiro lento e superficiale. Cosa si fa?",
+      "o": [
+       "Ventilare il paziente (manualmente o con ventilatore) e valutare la profondità",
+       "Aumentare il gas",
+       "Nulla"
+      ],
+      "a": 0,
+      "why": "È ipoventilazione: si aiuta la ventilazione e si controlla se l'anestesia è troppo profonda."
+     },
+     {
+      "t": "learn",
+      "h": "Ipocapnia",
+      "b": "**EtCO2 bassa** (sotto 35): il paziente **ventila troppo** (dolore, anestesia leggera, ventilatore impostato male) oppure la CO2 **non arriva** ai polmoni.\n\nUn **calo improvviso** di EtCO2 con pressione bassa può voler dire **gittata cardiaca** che crolla o un'**embolia**."
+     },
+     {
+      "t": "learn",
+      "h": "Il segnale di allarme",
+      "b": "Se l'EtCO2 **cade improvvisamente** fino a quasi zero, le cause principali sono:\n\n**Scollegamento** del circuito o tubo uscito.\n\n**Arresto cardiaco**: il sangue non porta più CO2 ai polmoni.\n\nSi controlla **subito** il paziente."
+     },
+     {
+      "t": "tf",
+      "q": "Durante la rianimazione cardiopolmonare, un aumento improvviso dell'EtCO2 può indicare il ritorno della circolazione spontanea.",
+      "a": true,
+      "why": "Quando il cuore riparte, la CO2 arriva di nuovo ai polmoni e l'EtCO2 sale bruscamente."
+     },
+     {
+      "t": "mc",
+      "q": "EtCO2 che scende da 40 a 8 mmHg in pochi secondi, polso non palpabile. Sospetto?",
+      "o": [
+       "Arresto cardiaco",
+       "Iperventilazione per dolore",
+       "Calce sodata esaurita"
+      ],
+      "a": 0,
+      "why": "Crollo dell'EtCO2 con assenza di polso indica arresto: si inizia la RCP."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "EtCO2 60",
+        "Ipoventilazione"
+       ],
+       [
+        "EtCO2 28 in paziente stabile",
+        "Iperventilazione"
+       ],
+       [
+        "EtCO2 crollata a zero",
+        "Scollegamento o arresto"
+       ],
+       [
+        "EtCO2 che sale durante RCP",
+        "Ritorno della circolazione"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bradicardia in anestesia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Quando preoccupa",
+      "b": "La **frequenza bassa** è un problema quando riduce la **pressione** e la perfusione.\n\nOrientativamente si considerano basse frequenze **sotto 60** nei cani di media taglia (più alte nei piccoli), e **sotto 100** circa nel gatto anestetizzato. Il numero conta meno della **pressione**."
+     },
+     {
+      "t": "learn",
+      "h": "Le cause",
+      "b": "**Farmaci**: **oppioidi** (aumentano il tono vagale), **dexmedetomidina**.\n\n**Stimolo vagale**: trazione sugli organi, pressione sugli occhi, intubazione.\n\n**Ipotermia**, **anestesia profonda**, **potassio alto**, **ipossiemia** grave (segno di pericolo!)."
+     },
+     {
+      "t": "mc",
+      "q": "Cane anestetizzato con oppioide: FC 45, pressione media 55. Quale farmaco è indicato di solito?",
+      "o": [
+       "Un anticolinergico (atropina o glicopirrolato)",
+       "Furosemide",
+       "Più isoflurano"
+      ],
+      "a": 0,
+      "why": "La bradicardia vagale da oppioide con ipotensione risponde agli anticolinergici."
+     },
+     {
+      "t": "learn",
+      "h": "La bradicardia da dexmedetomidina",
+      "b": "La dexmedetomidina causa **vasocostrizione** e la frequenza scende per **riflesso**: la pressione all'inizio è spesso **normale o alta**.\n\nDare un anticolinergico in questa fase può causare **tachicardia** e **ipertensione** pericolose. Se serve, si **antagonizza** con l'**atipamezolo** o si riduce la dose."
+     },
+     {
+      "t": "tf",
+      "q": "Con la dexmedetomidina, la bradicardia con pressione normale va trattata sempre subito con atropina.",
+      "a": false,
+      "why": "È una bradicardia riflessa: l'atropina aumenta il lavoro del cuore contro vasi costretti."
+     },
+     {
+      "t": "learn",
+      "h": "Il segnale grave",
+      "b": "La **bradicardia nell'ipossiemia grave** o nell'**iperkaliemia** è un segnale che può precedere l'**arresto**.\n\nPrima di trattare la frequenza, si controlla subito **ossigeno**, **ventilazione** e **profondità**."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto con ostruzione uretrale anestetizzato: FC 90, onde T alte. Cosa sospetti?",
+      "o": [
+       "Iperkaliemia",
+       "Ipertiroidismo",
+       "Dolore"
+      ],
+      "a": 0,
+      "why": "Nel gatto ostruito la bradicardia con T alte suggerisce potassio alto."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Oppioide",
+        "Bradicardia vagale"
+       ],
+       [
+        "Dexmedetomidina",
+        "Bradicardia riflessa con pressione alta"
+       ],
+       [
+        "Potassio alto",
+        "Bradicardia con T alte"
+       ],
+       [
+        "Atipamezolo",
+        "Antagonista della dexmedetomidina"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ipertermia in anestesia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Più raro del freddo, ma da riconoscere",
+      "b": "In anestesia di solito il paziente **si raffredda**. A volte però la temperatura **sale** sopra circa **39,5°C**.\n\nLe cause più comuni: **troppo riscaldamento** (tappetini, coperte, aria calda), animali grandi e pelosi in interventi lunghi, **oppioidi** nel gatto."
+     },
+     {
+      "t": "learn",
+      "h": "Il gatto e gli oppioidi",
+      "b": "Nel **gatto**, dopo alcuni oppioidi (soprattutto l'**idromorfone**, ma anche altri) la temperatura può salire nel post-operatorio, a volte sopra **40-41°C**.\n\nDi solito si risolve in qualche ora; se è alta si raffredda il gatto e si può usare una piccola dose di un antagonista parziale."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto di 3 ore dopo la sterilizzazione, con idromorfone: 40,8°C, ansima, sta bene per il resto. Causa più probabile?",
+      "o": [
+       "Ipertermia da oppioide",
+       "Sepsi sicura",
+       "Ipotiroidismo"
+      ],
+      "a": 0,
+      "why": "È un effetto noto di alcuni oppioidi nel gatto; si raffredda e si monitora."
+     },
+     {
+      "t": "learn",
+      "h": "Il riscaldamento eccessivo",
+      "b": "I **riscaldatori ad aria** e i tappetini vanno **controllati**: si misura la temperatura spesso e si spengono quando il paziente arriva intorno a **37,5-38°C**.\n\nNon si mette **mai** una fonte calda direttamente sulla pelle di un paziente anestetizzato: rischio di **ustioni**, perché non si può spostare."
+     },
+     {
+      "t": "learn",
+      "h": "L'ipertermia maligna",
+      "b": "Molto **rara**: una reazione genetica dei muscoli ai gas anestetici. La **CO2** sale rapidamente nonostante la ventilazione, compare **rigidità** muscolare, la temperatura sale velocemente, tachicardia.\n\nSi **spegne il gas**, si cambia il circuito, si ventila con ossigeno puro e si raffredda. Il farmaco specifico è il **dantrolene**."
+     },
+     {
+      "t": "tf",
+      "q": "Una borsa d'acqua calda appoggiata direttamente sulla pelle di un cane anestetizzato è un modo sicuro per scaldarlo.",
+      "a": false,
+      "why": "Il paziente non può spostarsi: il contatto diretto e prolungato causa ustioni anche a temperature non altissime."
+     },
+     {
+      "t": "mc",
+      "q": "In anestesia con isoflurano l'EtCO2 sale a 90 mmHg nonostante la ventilazione, muscoli rigidi, temperatura in rapido aumento. Sospetto?",
+      "o": [
+       "Ipertermia maligna",
+       "Anestesia leggera",
+       "Calce sodata nuova"
+      ],
+      "a": 0,
+      "why": "Aumento rapido della CO2 non controllabile, rigidità e ipertermia sono il quadro dell'ipertermia maligna."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Idromorfone nel gatto",
+        "Ipertermia post-operatoria"
+       ],
+       [
+        "Dantrolene",
+        "Ipertermia maligna"
+       ],
+       [
+        "Tappetino riscaldante",
+        "Controllare e spegnere a 37,5-38°C"
+       ],
+       [
+        "Fonte calda sulla pelle",
+        "Rischio di ustione"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Risvegli difficili: disforia e ritardi",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "La fase delicata",
+      "b": "Molte complicazioni gravi in anestesia accadono **dopo** la fine dell'intervento, nelle prime ore di **risveglio**.\n\nIl paziente va **monitorato** finché è sveglio, caldo e respira bene."
+     },
+     {
+      "t": "learn",
+      "h": "Dolore o disforia?",
+      "b": "Un animale che al risveglio **vocalizza** e si agita può avere **dolore** oppure **disforia** (agitazione da farmaci, soprattutto **oppioidi** o un risveglio troppo rapido).\n\nSe **si calma** quando lo accarezzi e **risponde** all'ambiente, è più probabile la disforia; se reagisce toccando la ferita e ha frequenza alta, è più probabile il **dolore**."
+     },
+     {
+      "t": "mc",
+      "q": "Cane che al risveglio ulula, ha le pupille dilatate, non risponde alla voce e non reagisce toccando la ferita. Più probabile?",
+      "o": [
+       "Dolore",
+       "Disforia",
+       "Ipoglicemia sicura"
+      ],
+      "a": 1,
+      "why": "Assenza di reazione alla palpazione della ferita e mancata risposta all'ambiente fanno pensare a disforia."
+     },
+     {
+      "t": "learn",
+      "h": "Come gestirla",
+      "b": "**Disforia**: una piccola dose di **dexmedetomidina** o di un altro sedativo, ambiente tranquillo. In alcuni casi si riduce l'oppioide.\n\n**Dolore**: più **analgesia**. In dubbio, una dose di analgesico è più sicura che lasciare un animale che soffre."
+     },
+     {
+      "t": "learn",
+      "h": "Il risveglio lento",
+      "b": "Cause di un risveglio **ritardato**: **ipotermia** (la causa più comune), **ipoglicemia** (soprattutto nei piccoli e nei cuccioli), farmaci non eliminati (malattia epatica o renale), **ipotensione**, sovradosaggio.\n\nPrima di tutto: **temperatura** e **glicemia**."
+     },
+     {
+      "t": "tf",
+      "q": "L'ipotermia rallenta il metabolismo dei farmaci e può allungare il risveglio.",
+      "a": true,
+      "why": "Con il freddo i farmaci vengono eliminati più lentamente e il paziente resta più sedato."
+     },
+     {
+      "t": "mc",
+      "q": "Chihuahua di 3 mesi che dopo l'anestesia non si sveglia, temperatura 37,5°C. Cosa controlli subito?",
+      "o": [
+       "Glicemia",
+       "Colesterolo",
+       "Tiroide"
+      ],
+      "a": 0,
+      "why": "I cuccioli di piccola taglia hanno poche riserve: l'ipoglicemia è frequente."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Risveglio lento e freddo",
+        "Ipotermia"
+       ],
+       [
+        "Cucciolo che non si sveglia",
+        "Controllare la glicemia"
+       ],
+       [
+        "Agitazione senza dolore alla palpazione",
+        "Disforia"
+       ],
+       [
+        "Reazione alla ferita e tachicardia",
+        "Dolore"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Anestesia epidurale",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è",
+      "b": "Si inietta un farmaco nello **spazio epidurale**, intorno al midollo spinale, di solito tra l'ultima **vertebra lombare (L7)** e il **sacro**.\n\nDà **analgesia** alla parte **posteriore** del corpo: arti posteriori, bacino, perineo, addome caudale."
+     },
+     {
+      "t": "learn",
+      "h": "I farmaci",
+      "b": "**Anestetici locali** (lidocaina, **bupivacaina**, ropivacaina): bloccano sensibilità e anche **movimento**.\n\n**Morfina** senza conservanti: dà un'**analgesia lunga** (fino a 12-24 ore) senza bloccare il movimento.\n\nSpesso si combinano."
+     },
+     {
+      "t": "mc",
+      "q": "Per un'ortopedia dell'arto posteriore vuoi un'analgesia lunga senza paralizzare a lungo. Quale farmaco epidurale dà analgesia fino a 12-24 ore?",
+      "o": [
+       "Morfina senza conservanti",
+       "Ketamina in vena",
+       "Atropina"
+      ],
+      "a": 0,
+      "why": "La morfina epidurale agisce sui recettori del midollo con effetto lungo."
+     },
+     {
+      "t": "learn",
+      "h": "Come si trova lo spazio",
+      "b": "Si palpano le **ali dell'ileo** e la vertebra **L7**; dietro c'è un avvallamento: lo spazio **lombosacrale**.\n\nSi inserisce l'ago (spinale, con mandrino). Un segno di ingresso è la **goccia pendente**: una goccia nell'ago viene **aspirata** quando si entra nello spazio. Si sente anche un **\"pop\"** attraversando il legamento."
+     },
+     {
+      "t": "learn",
+      "h": "Controindicazioni",
+      "b": "**Infezione** della pelle nella zona, **disturbi della coagulazione**, **sepsi**, alcune malformazioni della colonna, **ipovolemia** non corretta (gli anestetici locali abbassano la pressione)."
+     },
+     {
+      "t": "tf",
+      "q": "Un cane con disturbi della coagulazione è un buon candidato per l'epidurale.",
+      "a": false,
+      "why": "C'è rischio di ematoma epidurale che comprime il midollo."
+     },
+     {
+      "t": "learn",
+      "h": "Effetti collaterali",
+      "b": "**Ritenzione urinaria** (soprattutto con la morfina): si controlla e se serve si svuota la **vescica**.\n\nRaramente **prurito** o lenta crescita del pelo nella zona tosata."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Spazio lombosacrale",
+        "Tra L7 e sacro"
+       ],
+       [
+        "Goccia pendente",
+        "Ingresso nello spazio epidurale"
+       ],
+       [
+        "Morfina epidurale",
+        "Analgesia lunga"
+       ],
+       [
+        "Ritenzione urinaria",
+        "Controllare la vescica dopo"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Il paziente con insufficienza renale",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Proteggere i reni",
+      "b": "I reni ricevono molto sangue e soffrono quando la **pressione** scende. In un paziente con **malattia renale** l'obiettivo principale è mantenere una buona **perfusione**: pressione media sopra **70 mmHg** circa."
+     },
+     {
+      "t": "learn",
+      "h": "Prima dell'anestesia",
+      "b": "Si correggono prima: **disidratazione** (con fluidi), **potassio** alto o basso, **anemia** grave, acidosi.\n\nSi misura la **pressione** a riposo: molti pazienti renali sono **ipertesi**."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto con malattia renale cronica, disidratato, deve fare un'estrazione dentale non urgente. Cosa fai prima?",
+      "o": [
+       "Anestesia subito",
+       "Reidrati e correggi gli elettroliti prima",
+       "Togli i fluidi"
+      ],
+      "a": 1,
+      "why": "Un paziente renale disidratato rischia un danno renale acuto con l'ipotensione dell'anestesia."
+     },
+     {
+      "t": "learn",
+      "h": "I farmaci",
+      "b": "Si evitano i **FANS** (riducono il sangue ai reni), soprattutto se c'è rischio di ipotensione.\n\nSi preferiscono farmaci che **non dipendono** dai reni o a dosi ridotte. La **ketamina** nel gatto è eliminata in parte dai reni: effetto più lungo.\n\nGli **oppioidi** in genere vanno bene."
+     },
+     {
+      "t": "learn",
+      "h": "Durante",
+      "b": "**Fluidi** a velocità adeguata, monitoraggio della **pressione** e trattamento rapido dell'ipotensione.\n\nSi misura, se possibile, la **produzione di urina** (normale circa **1-2 ml/kg/ora**)."
+     },
+     {
+      "t": "tf",
+      "q": "In un cane con malattia renale l'anestesia con un FANS prima dell'intervento è la scelta più sicura per il dolore.",
+      "a": false,
+      "why": "I FANS riducono il flusso renale e sono rischiosi in pazienti renali, soprattutto in anestesia."
+     },
+     {
+      "t": "mc",
+      "q": "Qual è la produzione di urina normale circa?",
+      "o": [
+       "1-2 ml/kg/ora",
+       "10 ml/kg/ora",
+       "0,1 ml/kg/ora"
+      ],
+      "a": 0,
+      "why": "Meno di circa 0,5-1 ml/kg/h dopo una buona idratazione è oliguria."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Pressione media sopra 70",
+        "Perfusione renale"
+       ],
+       [
+        "FANS",
+        "Da evitare"
+       ],
+       [
+        "Disidratazione",
+        "Correggere prima"
+       ],
+       [
+        "Urine sotto 0,5 ml/kg/h",
+        "Oliguria"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Il paziente con malattia del fegato",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cosa cambia",
+      "b": "Il fegato **metabolizza** molti farmaci e produce **albumina**, **glucosio** e **fattori della coagulazione**.\n\nSe funziona poco: i farmaci **durano di più**, il paziente può avere **ipoglicemia**, **sanguinamenti**, albumina bassa."
+     },
+     {
+      "t": "learn",
+      "h": "Prima dell'anestesia",
+      "b": "Si controllano **glicemia**, **albumina**, **tempi di coagulazione** (PT, aPTT).\n\nSe la coagulazione è alterata si dà **vitamina K** o **plasma** prima di una chirurgia o di una biopsia del fegato."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con shunt portosistemico che deve essere operato. Quale esame del sangue controlli spesso durante l'anestesia?",
+      "o": [
+       "Glicemia",
+       "Tiroide",
+       "Colesterolo"
+      ],
+      "a": 0,
+      "why": "Il fegato poco funzionante non mantiene la glicemia: l'ipoglicemia è frequente."
+     },
+     {
+      "t": "learn",
+      "h": "I farmaci",
+      "b": "Si preferiscono farmaci **brevi** o **antagonizzabili**: oppioidi (reversibili con naloxone), propofol o alfaxalone a effetto, gas inalatori (eliminati dai polmoni).\n\nSi evitano o riducono quelli con lungo metabolismo epatico, come l'**acepromazina** e il **diazepam**; attenzione anche alla **dexmedetomidina**."
+     },
+     {
+      "t": "learn",
+      "h": "L'encefalopatia",
+      "b": "Nei pazienti con **encefalopatia epatica** le **benzodiazepine** possono peggiorare la confusione.\n\nIl **digiuno** prolungato e il **sanguinamento** nell'intestino aumentano l'ammoniaca."
+     },
+     {
+      "t": "tf",
+      "q": "Il gas inalatorio è utile nei pazienti epatici perché viene eliminato soprattutto con il respiro.",
+      "a": true,
+      "why": "Isoflurano e sevoflurano sono eliminati soprattutto dai polmoni, con minimo metabolismo epatico."
+     },
+     {
+      "t": "mc",
+      "q": "In un paziente con malattia epatica grave, quale farmaco tende ad avere un effetto molto prolungato?",
+      "o": [
+       "Acepromazina",
+       "Sevoflurano",
+       "Naloxone"
+      ],
+      "a": 0,
+      "why": "L'acepromazina dipende dal metabolismo epatico e non si antagonizza."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "PT e aPTT",
+        "Coagulazione prima della chirurgia"
+       ],
+       [
+        "Vitamina K",
+        "Correggere la coagulazione"
+       ],
+       [
+        "Glicemia",
+        "Controllo frequente"
+       ],
+       [
+        "Benzodiazepine",
+        "Cautela nell'encefalopatia"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Il paziente diabetico",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Obiettivo",
+      "b": "Nel diabetico **stabile** l'obiettivo in anestesia è evitare sia l'**ipoglicemia** (più pericolosa) sia l'iperglicemia eccessiva.\n\nI pazienti in **chetoacidosi** si stabilizzano **prima** di un intervento non urgente."
+     },
+     {
+      "t": "learn",
+      "h": "Il mattino dell'intervento",
+      "b": "Si opera di solito **la mattina presto** per tornare presto alla routine.\n\nUno schema comune: si dà un **pasto ridotto** o niente, e **metà della dose** abituale di insulina, poi si controlla la **glicemia**. Lo schema va deciso caso per caso."
+     },
+     {
+      "t": "mc",
+      "q": "Perché di solito si dà metà dose di insulina la mattina dell'intervento?",
+      "o": [
+       "Perché il paziente mangia meno o niente e rischia l'ipoglicemia",
+       "Perché l'insulina interferisce con il gas",
+       "Perché costa meno"
+      ],
+      "a": 0,
+      "why": "Con meno cibo la dose piena rischierebbe di far scendere troppo la glicemia."
+     },
+     {
+      "t": "learn",
+      "h": "Durante",
+      "b": "Si misura la **glicemia** prima, **ogni 30-60 minuti** durante e dopo.\n\nSe scende troppo si aggiunge **glucosio** ai fluidi (per esempio al **2,5-5%**). Se sale molto, si può dare insulina regolare."
+     },
+     {
+      "t": "learn",
+      "h": "I segni nascosti",
+      "b": "In anestesia **non si vedono** i segni dell'ipoglicemia (tremori, convulsioni): l'unico modo per accorgersene è **misurarla**.\n\nAnche al risveglio un paziente confuso o lento può essere ipoglicemico."
+     },
+     {
+      "t": "tf",
+      "q": "In anestesia un diabetico ipoglicemico mostra sempre tremori che avvisano il veterinario.",
+      "a": false,
+      "why": "Gli anestetici nascondono i segni: si misura la glicemia regolarmente."
+     },
+     {
+      "t": "mc",
+      "q": "Durante l'intervento un cane diabetico ha glicemia 55 mg/dl. Cosa fai?",
+      "o": [
+       "Aggiungi glucosio ai fluidi e ricontrolli",
+       "Dai insulina",
+       "Nulla"
+      ],
+      "a": 0,
+      "why": "È ipoglicemia: si integra glucosio e si ricontrolla presto."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Chetoacidosi",
+        "Stabilizzare prima"
+       ],
+       [
+        "Glucosio al 2,5-5% nei fluidi",
+        "Prevenire l'ipoglicemia"
+       ],
+       [
+        "Glicemia ogni 30-60 minuti",
+        "Monitoraggio"
+       ],
+       [
+        "Primo intervento della mattina",
+        "Tornare presto alla routine"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Il paziente instabile in emergenza",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Stabilizzare prima",
+      "b": "Un paziente in **shock** reagisce in modo esagerato agli anestetici: anche dosi piccole possono far **crollare la pressione**.\n\nPrima dell'induzione si fa il più possibile: **fluidi**, **ossigeno**, correzione di potassio e glicemia, **analgesia**, decompressione dello stomaco nella torsione."
+     },
+     {
+      "t": "learn",
+      "h": "Dosi ridotte",
+      "b": "Nel paziente critico si usano **dosi molto più basse**, date lentamente e **a effetto**.\n\nI farmaci preferiti sono quelli con **pochi effetti sul cuore** e **reversibili**: **oppioidi puri** (per esempio **fentanyl** o metadone), **benzodiazepine**. Si evitano **acepromazina** e **dexmedetomidina**."
+     },
+     {
+      "t": "mc",
+      "q": "Pastore tedesco con torsione gastrica in shock, da operare. Quale premedicazione è più adatta?",
+      "o": [
+       "Oppioide puro + eventualmente benzodiazepina",
+       "Acepromazina + dexmedetomidina",
+       "Nessuna analgesia"
+      ],
+      "a": 0,
+      "why": "Oppioidi e benzodiazepine hanno pochi effetti cardiovascolari; acepromazina e dexmedetomidina sono rischiose in shock."
+     },
+     {
+      "t": "learn",
+      "h": "Preossigenare",
+      "b": "Prima di indurre si dà **ossigeno** con una maschera per qualche minuto (**preossigenazione**), se il paziente la tollera.\n\nCosì, se l'intubazione è difficile o c'è apnea, si ha più tempo prima che l'ossigeno scenda."
+     },
+     {
+      "t": "learn",
+      "h": "Torsione gastrica: le aritmie",
+      "b": "Nella **torsione gastrica** le **aritmie ventricolari** sono frequenti, anche **12-36 ore** dopo l'intervento.\n\nSi monitora l'**ECG** e si trattano se abbassano la pressione o sono molto rapide (spesso con **lidocaina**). Si controlla anche il **lattato**."
+     },
+     {
+      "t": "tf",
+      "q": "Nella torsione gastrica le aritmie ventricolari possono comparire anche il giorno dopo l'intervento.",
+      "a": true,
+      "why": "Ischemia, infiammazione e squilibri elettrolitici le favoriscono: l'ECG si monitora per 24-48 ore."
+     },
+     {
+      "t": "mc",
+      "q": "Perché si preossigena un paziente critico prima dell'induzione?",
+      "o": [
+       "Per avere più tempo prima della desaturazione in caso di apnea o intubazione difficile",
+       "Per farlo dormire",
+       "Per abbassare la pressione"
+      ],
+      "a": 0,
+      "why": "La preossigenazione riempie i polmoni di ossigeno, una riserva utile durante l'apnea."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Shock",
+        "Dosi ridotte e a effetto"
+       ],
+       [
+        "Fentanyl",
+        "Oppioide con pochi effetti cardiovascolari"
+       ],
+       [
+        "Preossigenazione",
+        "Riserva di ossigeno"
+       ],
+       [
+        "Torsione gastrica",
+        "Aritmie ventricolari anche dopo"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Rigurgito ed esofagite",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Il reflusso in anestesia",
+      "b": "In anestesia lo **sfintere** tra stomaco ed esofago si rilassa. Il contenuto dello stomaco può risalire nell'**esofago** (**reflusso**) e a volte arrivare in bocca (**rigurgito**).\n\nIl reflusso spesso è **silenzioso** e non si vede."
+     },
+     {
+      "t": "learn",
+      "h": "I rischi",
+      "b": "L'acido dello stomaco danneggia l'esofago: **esofagite**. Nei casi gravi, dopo qualche settimana, l'esofago si restringe: **stenosi esofagea**.\n\nSe il rigurgito arriva nella trachea: **polmonite ab ingestis**."
+     },
+     {
+      "t": "mc",
+      "q": "Un cane, 2-3 settimane dopo un'anestesia, rigurgita il cibo solido subito dopo averlo mangiato. Cosa sospetti?",
+      "o": [
+       "Stenosi esofagea",
+       "Pancreatite",
+       "Allergia"
+      ],
+      "a": 0,
+      "why": "La stenosi da esofagite post-anestesia compare tipicamente dopo alcune settimane."
+     },
+     {
+      "t": "learn",
+      "h": "Prevenzione",
+      "b": "**Digiuno** adeguato (né troppo corto né troppo lungo).\n\nFarmaci: il **maropitant** riduce il vomito; gli **inibitori di pompa protonica** (omeprazolo) dati prima riducono l'acidità.\n\nPaziente con la **testa leggermente sollevata** se possibile, cuffia del tubo gonfiata correttamente."
+     },
+     {
+      "t": "learn",
+      "h": "Se succede",
+      "b": "Se si vede **liquido in bocca** durante l'anestesia: si tiene la **testa in basso**, si **aspira** il liquido dalla bocca e dall'esofago, si **lava l'esofago** con acqua o soluzione fisiologica e si aspira.\n\nSi lascia il tubo con la **cuffia gonfia** fino al recupero dei riflessi."
+     },
+     {
+      "t": "tf",
+      "q": "Se durante l'anestesia c'è un rigurgito, è utile lavare e aspirare l'esofago.",
+      "a": true,
+      "why": "Si riduce il tempo di contatto dell'acido con la mucosa e il rischio di esofagite."
+     },
+     {
+      "t": "mc",
+      "q": "Perché si estuba il paziente con la cuffia ancora un po' gonfia dopo un rigurgito?",
+      "o": [
+       "Per trascinare fuori il materiale e proteggere la trachea",
+       "Per fare prima",
+       "Non ha importanza"
+      ],
+      "a": 0,
+      "why": "Con la cuffia parzialmente gonfia il tubo trascina fuori i residui invece di lasciarli cadere in trachea."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Reflusso",
+        "Spesso silenzioso"
+       ],
+       [
+        "Esofagite",
+        "Danno da acido"
+       ],
+       [
+        "Stenosi esofagea",
+        "Settimane dopo"
+       ],
+       [
+        "Polmonite ab ingestis",
+        "Materiale nei polmoni"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Sicurezza: checklist e rischio",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Quanto è rischiosa",
+      "b": "Lo studio **CEPSAF** (Regno Unito) ha stimato una mortalità legata all'anestesia di circa **0,17%** nel cane e **0,24%** nel gatto: più alta che nelle persone.\n\nIl rischio aumenta molto nei pazienti **malati** (ASA alto)."
+     },
+     {
+      "t": "learn",
+      "h": "Quando avvengono le morti",
+      "b": "Una parte importante dei decessi avviene nelle **prime 3 ore dopo** la fine dell'anestesia, quando il paziente è **meno monitorato**.\n\nPer questo il monitoraggio deve **continuare** nel risveglio."
+     },
+     {
+      "t": "mc",
+      "q": "In quale fase avviene una parte importante dei decessi anestesiologici secondo gli studi?",
+      "o": [
+       "Nelle prime ore dopo l'anestesia",
+       "Durante la premedicazione",
+       "Il giorno dopo la dimissione"
+      ],
+      "a": 0,
+      "why": "Il risveglio è la fase meno sorvegliata: lì avviene una quota rilevante delle morti."
+     },
+     {
+      "t": "learn",
+      "h": "La checklist",
+      "b": "Una **checklist chirurgica** (come quella dell'**OMS**, adattata ai veterinari) si legge in **tre momenti**: prima dell'induzione, prima dell'incisione, prima che il paziente lasci la sala.\n\nControlla **identità**, **procedura**, **lato**, **allergie**, **attrezzatura**, **conta delle garze**."
+     },
+     {
+      "t": "learn",
+      "h": "Chi monitora",
+      "b": "Le linee guida **AAHA** raccomandano una **persona dedicata** a monitorare l'anestesia, diversa dal chirurgo.\n\nSi registrano i parametri almeno ogni **5 minuti** su una **scheda anestesiologica**."
+     },
+     {
+      "t": "tf",
+      "q": "Il gatto ha, secondo gli studi, una mortalità anestesiologica più alta del cane.",
+      "a": true,
+      "why": "Lo studio CEPSAF ha mostrato un rischio maggiore nel gatto, legato anche a dimensioni, ipotermia e intubazione."
+     },
+     {
+      "t": "mc",
+      "q": "Qual è lo scopo della conta delle garze prima della chiusura?",
+      "o": [
+       "Evitare di lasciarne una nel paziente",
+       "Risparmiare garze",
+       "Misurare la temperatura"
+      ],
+      "a": 0,
+      "why": "Una garza dimenticata causa infiammazione grave e richiede un nuovo intervento."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "CEPSAF",
+        "Studio sulla mortalità anestesiologica"
+       ],
+       [
+        "Checklist OMS",
+        "Tre momenti di controllo"
+       ],
+       [
+        "Scheda anestesiologica",
+        "Parametri ogni 5 minuti"
+       ],
+       [
+        "Risveglio",
+        "Fase delle prime ore a rischio"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Miorilassanti: il blocco neuromuscolare",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cosa fanno",
+      "b": "I **bloccanti neuromuscolari** (per esempio **atracurio**, **rocuronio**, **vecuronio**) **paralizzano i muscoli** bloccando il segnale tra nervo e muscolo.\n\nNon danno **né sonno né analgesia**: il paziente deve essere già ben anestetizzato."
+     },
+     {
+      "t": "learn",
+      "h": "Quando si usano",
+      "b": "Chirurgia dell'**occhio** (l'occhio resta centrale e fermo), alcune chirurgie del torace o dell'addome, per facilitare la **ventilazione** o riposizionare una frattura con muscoli molto contratti."
+     },
+     {
+      "t": "mc",
+      "q": "Perché un bloccante neuromuscolare è utile nella chirurgia della cornea o del cristallino?",
+      "o": [
+       "Fa restare l'occhio centrale e immobile",
+       "Dà analgesia",
+       "Riduce la pressione arteriosa"
+      ],
+      "a": 0,
+      "why": "Con il gas l'occhio ruota in basso; il blocco lo riporta al centro e lo ferma."
+     },
+     {
+      "t": "learn",
+      "h": "Serve ventilare",
+      "b": "Il blocco paralizza anche il **diaframma** e i muscoli del respiro: il paziente **non respira**. Serve **sempre** la ventilazione meccanica o manuale.\n\nPoiché il paziente non può muoversi, i segni di anestesia leggera sono difficili da vedere: si guardano **frequenza**, **pressione** e lacrimazione."
+     },
+     {
+      "t": "learn",
+      "h": "Misurare il blocco",
+      "b": "Si stimola un nervo (spesso il **peroneo**) con uno stimolatore e si contano le contrazioni del piede: il **treno di quattro** (TOF).\n\nSe le quattro risposte sono uguali, il blocco è finito. Se l'ultima è più debole della prima, c'è ancora blocco residuo."
+     },
+     {
+      "t": "tf",
+      "q": "Un bloccante neuromuscolare dà anche analgesia, quindi si possono ridurre gli oppioidi.",
+      "a": false,
+      "why": "Paralizza solamente: il paziente può sentire dolore senza poterlo mostrare."
+     },
+     {
+      "t": "learn",
+      "h": "Antagonizzare",
+      "b": "Alla fine si può **antagonizzare** il blocco con **neostigmina** (insieme a un anticolinergico per evitare la bradicardia) o, per il rocuronio, con il **sugammadex**.\n\nNon si estuba finché il paziente non **respira bene da solo** e il TOF è recuperato."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Atracurio",
+        "Bloccante neuromuscolare"
+       ],
+       [
+        "Treno di quattro",
+        "Misurare il blocco"
+       ],
+       [
+        "Neostigmina",
+        "Antagonizzare il blocco"
+       ],
+       [
+        "Paziente paralizzato",
+        "Serve ventilarlo"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ventilazione meccanica: impostare il ventilatore",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Quando serve",
+      "b": "Si ventila con una macchina quando il paziente **non respira abbastanza**: EtCO2 alta, **torace aperto**, **blocco neuromuscolare**, anestesie lunghe, pazienti molto deboli."
+     },
+     {
+      "t": "learn",
+      "h": "Le impostazioni di base",
+      "b": "**Volume corrente**: circa **10-15 ml/kg** (alcuni usano 8-10 per proteggere i polmoni).\n\n**Frequenza**: circa **8-15** atti al minuto, regolata sull'**EtCO2**.\n\n**Pressione di picco**: di solito sotto **15-20 cmH2O** in un torace chiuso con polmoni sani.\n\n**Rapporto inspirazione:espirazione** circa **1:2**."
+     },
+     {
+      "t": "mc",
+      "q": "Cane di 20 kg: quale volume corrente iniziale è ragionevole?",
+      "o": [
+       "50 ml",
+       "200-300 ml",
+       "1 litro"
+      ],
+      "a": 1,
+      "why": "10-15 ml/kg × 20 kg = 200-300 ml."
+     },
+     {
+      "t": "learn",
+      "h": "La PEEP",
+      "b": "La **PEEP** (pressione positiva di fine espirazione) mantiene un po' di pressione nei polmoni alla fine del respiro: aiuta a tenere aperti gli **alveoli** e ridurre l'**atelettasia**.\n\nValori comuni: **3-5 cmH2O**. Troppa PEEP può ridurre il ritorno del sangue al cuore."
+     },
+     {
+      "t": "learn",
+      "h": "L'effetto sulla pressione",
+      "b": "La ventilazione a **pressione positiva** aumenta la pressione nel torace e **riduce il ritorno del sangue** al cuore. Nei pazienti **ipovolemici** la pressione arteriosa può calare.\n\nSe la pressione cala dopo aver iniziato la ventilazione, si valutano **volume** e **fluidi**."
+     },
+     {
+      "t": "tf",
+      "q": "Se la pressione di picco sale improvvisamente durante la ventilazione, una causa può essere un tubo piegato o ostruito.",
+      "a": true,
+      "why": "Ostruzione, broncospasmo, pneumotorace o paziente che 'combatte' il ventilatore fanno salire la pressione."
+     },
+     {
+      "t": "mc",
+      "q": "Durante la ventilazione la pressione di picco sale da 12 a 30 cmH2O e la SpO2 scende. Cosa controlli per primo?",
+      "o": [
+       "Tubo endotracheale e circuito",
+       "Il colore della calce",
+       "La temperatura della stanza"
+      ],
+      "a": 0,
+      "why": "Un tubo piegato, ostruito o in un bronco è la causa più rapida da trovare e risolvere."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "10-15 ml/kg",
+        "Volume corrente"
+       ],
+       [
+        "PEEP 3-5 cmH2O",
+        "Ridurre l'atelettasia"
+       ],
+       [
+        "1:2",
+        "Rapporto inspirazione/espirazione"
+       ],
+       [
+        "Picco alto improvviso",
+        "Tubo ostruito o pneumotorace"
+       ]
+      ]
+     }
+    ]
    }
   ]
  },
@@ -4854,6 +9335,18 @@ window.SEED_COURSES = [
    {
     "label": "ABCD – European Advisory Board on Cat Diseases (FIV, FeLV, FIP)",
     "url": "https://www.abcdcatsvets.org/"
+   },
+   {
+    "label": "ACVIM Consensus Statements",
+    "url": "https://onlinelibrary.wiley.com/doi/toc/10.1111/(ISSN)1939-1676.ACVIMconsensus"
+   },
+   {
+    "label": "ALIVE – Consensus sulla diagnosi di iperadrenocorticismo (ESVE)",
+    "url": "https://www.esve.org/alive/intro.aspx"
+   },
+   {
+    "label": "Surviving Sepsis / Silverstein & Hopper – Small Animal Critical Care Medicine",
+    "url": "https://www.elsevier.com/books/small-animal-critical-care-medicine/silverstein/978-0-323-76469-8"
    }
   ],
   "lessons": [
@@ -6413,6 +10906,1493 @@ window.SEED_COURSES = [
       ]
      }
     ]
+   },
+   {
+    "name": "Shock: i quattro tipi",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è lo shock",
+      "b": "Lo **shock** è quando i tessuti **non ricevono abbastanza ossigeno** per lavorare. Non è una malattia, ma una **situazione** che può nascere da cause diverse.\n\nRiconoscere il **tipo** aiuta a scegliere la terapia."
+     },
+     {
+      "t": "learn",
+      "h": "I quattro tipi",
+      "b": "**Ipovolemico**: manca volume (emorragia, disidratazione grave). Il più comune.\n\n**Distributivo**: i vasi si dilatano troppo (**sepsi**, **anafilassi**).\n\n**Cardiogeno**: il cuore non pompa (insufficienza cardiaca, aritmie gravi).\n\n**Ostruttivo**: qualcosa blocca il flusso (**torsione gastrica**, **tamponamento cardiaco**, pneumotorace tensivo)."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con versamento nel pericardio che comprime il cuore, in shock. Che tipo di shock è?",
+      "o": [
+       "Ostruttivo",
+       "Ipovolemico",
+       "Distributivo"
+      ],
+      "a": 0,
+      "why": "Il tamponamento impedisce al cuore di riempirsi: è un ostacolo meccanico al flusso."
+     },
+     {
+      "t": "learn",
+      "h": "I segni",
+      "b": "**Tachicardia**, **mucose pallide**, **tempo di riempimento capillare lento** (oltre 2 secondi), **polso debole**, estremità fredde, abbattimento, **lattato alto**.\n\nNello shock **distributivo iniziale** le mucose possono essere **rosso mattone** con riempimento rapido."
+     },
+     {
+      "t": "learn",
+      "h": "Il gatto è diverso",
+      "b": "Nel **gatto** lo shock spesso si presenta con **bradicardia**, **ipotermia** e **ipotensione**: la \"triade letale\".\n\nSi riscalda gradualmente insieme ai fluidi: un gatto freddo risponde male ai vasopressori e ai fluidi."
+     },
+     {
+      "t": "tf",
+      "q": "In un cane con shock cardiogeno da insufficienza cardiaca si danno grandi boli di fluidi.",
+      "a": false,
+      "why": "Il cuore è già sovraccarico: i fluidi possono peggiorare l'edema polmonare. Serve trattare il cuore."
+     },
+     {
+      "t": "mc",
+      "q": "Il lattato è utile nello shock perché...",
+      "o": [
+       "Aumenta quando i tessuti lavorano senza abbastanza ossigeno, e il suo calo dopo la terapia è un buon segno",
+       "Misura il fegato",
+       "Indica il potassio"
+      ],
+      "a": 0,
+      "why": "Il lattato sale con il metabolismo anaerobico; la clearance del lattato aiuta a valutare la risposta."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Emorragia",
+        "Shock ipovolemico"
+       ],
+       [
+        "Sepsi",
+        "Shock distributivo"
+       ],
+       [
+        "Cardiomiopatia dilatativa",
+        "Shock cardiogeno"
+       ],
+       [
+        "Torsione gastrica",
+        "Shock ostruttivo"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Dispnea: localizzare il problema",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Il respiro dice dove guardare",
+      "b": "Osservando **come** respira un animale si capisce spesso **dove** è il problema, prima ancora di toccarlo.\n\nUn animale in difficoltà respiratoria va **manipolato il meno possibile**: si dà **ossigeno** subito."
+     },
+     {
+      "t": "learn",
+      "h": "Vie aeree superiori",
+      "b": "Naso, faringe, laringe, trachea nel collo: **rumori** forti (**stridore**, **russare**) e difficoltà soprattutto **nell'inspirazione**, che è lunga e faticosa.\n\nEsempi: **paralisi laringea**, BOAS dei brachicefali, collasso tracheale nel collo."
+     },
+     {
+      "t": "mc",
+      "q": "Labrador anziano con respiro rumoroso in inspirazione, voce cambiata, peggiora con il caldo e l'esercizio. Sospetto?",
+      "o": [
+       "Paralisi laringea",
+       "Versamento pleurico",
+       "Asma"
+      ],
+      "a": 0,
+      "why": "Stridore inspiratorio e cambio della voce in un cane grande anziano sono tipici della paralisi laringea."
+     },
+     {
+      "t": "learn",
+      "h": "Vie aeree inferiori",
+      "b": "Bronchi piccoli: difficoltà soprattutto **nell'espirazione**, con **spinta addominale** alla fine dell'espirazione, a volte **sibili**.\n\nEsempio tipico: **asma felina**, bronchite cronica."
+     },
+     {
+      "t": "learn",
+      "h": "Parenchima e spazio pleurico",
+      "b": "**Polmoni** (edema, polmonite, emorragia): respiro veloce, spesso rumori umidi (**crepitii**) all'auscultazione.\n\n**Spazio pleurico** (versamento, pneumotorace): respiro **rapido e superficiale**, suoni polmonari **ridotti**. Spesso torace e addome si muovono in modo **non coordinato** (respiro paradosso)."
+     },
+     {
+      "t": "tf",
+      "q": "Un gatto con respiro rapido e superficiale e suoni polmonari ridotti in basso nel torace potrebbe avere un versamento pleurico.",
+      "a": true,
+      "why": "Il liquido si raccoglie in basso e attutisce i suoni: è indicata un'ecografia rapida e la toracocentesi."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto con difficoltà soprattutto ad espirare, spinta addominale e sibili. Dove è il problema?",
+      "o": [
+       "Vie aeree inferiori",
+       "Laringe",
+       "Spazio pleurico"
+      ],
+      "a": 0,
+      "why": "La difficoltà espiratoria con sibili indica bronchi ristretti, come nell'asma felina."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Stridore in inspirazione",
+        "Vie aeree superiori"
+       ],
+       [
+        "Spinta addominale in espirazione",
+        "Vie aeree inferiori"
+       ],
+       [
+        "Crepitii",
+        "Parenchima polmonare"
+       ],
+       [
+        "Suoni ridotti e respiro superficiale",
+        "Spazio pleurico"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Convulsioni: cause per età",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Dentro o fuori dal cervello",
+      "b": "Le cause delle convulsioni si dividono in:\n\n**Extracraniche** (fuori dal cervello): **ipoglicemia**, **tossici**, malattie del **fegato** (shunt), calcio basso.\n\n**Intracraniche strutturali**: tumori, infiammazioni, malformazioni, traumi.\n\n**Epilessia idiopatica**: nessuna causa trovata, probabilmente genetica."
+     },
+     {
+      "t": "learn",
+      "h": "L'età aiuta",
+      "b": "**Sotto 1 anno**: malformazioni, **shunt**, ipoglicemia, infezioni (cimurro), tossici.\n\n**1-6 anni** con visita neurologica normale tra le crisi: soprattutto **epilessia idiopatica**.\n\n**Sopra 6-7 anni**: crescono molto le **cause strutturali**, soprattutto **tumori** cerebrali, e quelle metaboliche."
+     },
+     {
+      "t": "mc",
+      "q": "Cane di 3 anni con convulsioni, normale tra una crisi e l'altra, esami del sangue normali. Diagnosi più probabile?",
+      "o": [
+       "Epilessia idiopatica",
+       "Tumore cerebrale",
+       "Shunt portosistemico"
+      ],
+      "a": 0,
+      "why": "Età e normalità tra le crisi con esami normali rendono l'epilessia idiopatica la più probabile."
+     },
+     {
+      "t": "learn",
+      "h": "Gli esami minimi",
+      "b": "Si fanno sempre: **emocromo**, **biochimica** con **glicemia**, elettroliti, **acidi biliari** se si sospetta il fegato, esame delle urine e misura della **pressione**.\n\nSe l'età è insolita, ci sono **deficit neurologici tra le crisi** o la risposta ai farmaci è scarsa: **risonanza magnetica** ed eventualmente liquor."
+     },
+     {
+      "t": "learn",
+      "h": "Quando iniziare la terapia",
+      "b": "Secondo il consenso **IVETF** si inizia la terapia, per esempio, con: **stato epilettico** o crisi a grappolo, **due o più crisi in 6 mesi**, crisi che diventano più frequenti o gravi, post-ictale molto pesante."
+     },
+     {
+      "t": "tf",
+      "q": "Un cane di 10 anni con la prima convulsione della sua vita ha probabilmente un'epilessia idiopatica.",
+      "a": false,
+      "why": "L'esordio dopo i 6-7 anni fa pensare soprattutto a cause strutturali o metaboliche."
+     },
+     {
+      "t": "mc",
+      "q": "Il gatto ha più spesso epilessia idiopatica o cause strutturali rispetto al cane?",
+      "o": [
+       "Più spesso cause strutturali o reattive",
+       "Sempre idiopatica",
+       "Il gatto non ha mai convulsioni"
+      ],
+      "a": 0,
+      "why": "Nel gatto le convulsioni hanno più spesso una causa identificabile rispetto al cane."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Cucciolo con crisi dopo i pasti",
+        "Shunt portosistemico"
+       ],
+       [
+        "Cane di 3 anni normale tra le crisi",
+        "Epilessia idiopatica"
+       ],
+       [
+        "Cane di 11 anni con prima crisi",
+        "Sospetta causa strutturale"
+       ],
+       [
+        "Glicemia 30 mg/dl",
+        "Causa metabolica"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Collasso e sincope",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Svenimento o crisi?",
+      "b": "Un animale che **cade a terra** all'improvviso può avere una **sincope** (il cervello resta senza sangue per un momento) o una **convulsione**.\n\nDistinguerle è importante: le cause sono molto diverse."
+     },
+     {
+      "t": "learn",
+      "h": "La sincope",
+      "b": "Spesso durante **esercizio** o **eccitazione**, l'animale diventa **flaccido**, cade, e si riprende in **pochi secondi**, **subito normale**.\n\nNon ci sono di solito movimenti di pedalata prolungati né confusione dopo."
+     },
+     {
+      "t": "learn",
+      "h": "La convulsione",
+      "b": "Spesso a **riposo** o durante il sonno, con **rigidità**, **pedalata**, salivazione, perdita di urina o feci.\n\nDopo c'è una fase **post-ictale**: confusione, cecità temporanea, fame, che può durare minuti o ore."
+     },
+     {
+      "t": "mc",
+      "q": "Boxer che durante la corsa cade flaccido e dopo 10 secondi si rialza normale. Più probabile?",
+      "o": [
+       "Sincope, probabilmente da aritmia",
+       "Convulsione",
+       "Ipotiroidismo"
+      ],
+      "a": 0,
+      "why": "Collasso flaccido sotto sforzo con ripresa rapida è tipico della sincope; il Boxer è predisposto alla cardiomiopatia aritmogena."
+     },
+     {
+      "t": "learn",
+      "h": "Le cause della sincope",
+      "b": "**Aritmie**: blocchi AV di alto grado, sindrome del **seno malato** (West Highland, Schnauzer nano), tachicardie ventricolari (**Boxer**, **Dobermann**).\n\n**Malattie strutturali**: stenosi aortica, ipertensione polmonare.\n\n**Vasovagale**: durante tosse forte o minzione."
+     },
+     {
+      "t": "learn",
+      "h": "Gli esami",
+      "b": "**ECG**, e spesso un **Holter** (ECG portatile per 24 ore), perché le aritmie possono non comparire in visita. **Ecocardiografia**, pressione, esami del sangue (glicemia, elettroliti, anemia)."
+     },
+     {
+      "t": "tf",
+      "q": "Se l'ECG fatto in visita è normale, si può escludere che le sincopi siano dovute ad aritmie.",
+      "a": false,
+      "why": "Le aritmie possono essere intermittenti: serve un Holter o un registratore di eventi."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Sincope",
+        "Flaccido, ripresa rapida"
+       ],
+       [
+        "Convulsione",
+        "Rigido, post-ictale"
+       ],
+       [
+        "Holter",
+        "ECG per 24 ore"
+       ],
+       [
+        "Schnauzer nano con pause",
+        "Sindrome del seno malato"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Insufficienza renale acuta",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Acuta, non cronica",
+      "b": "L'**insufficienza renale acuta** (danno renale acuto) è un calo **improvviso** della funzione dei reni, in ore o giorni. A differenza di quella cronica, può essere **reversibile** se si interviene in tempo."
+     },
+     {
+      "t": "learn",
+      "h": "Le cause",
+      "b": "**Tossici**: **glicole etilenico** (antigelo), **uva e uvetta** nel cane, **gigli** nel gatto (anche il polline!), **FANS**, alcuni antibiotici (aminoglicosidi).\n\n**Infezioni**: **leptospirosi** nel cane, pielonefrite.\n\n**Ischemia**: shock, anestesia con ipotensione lunga.\n\n**Ostruzioni** delle vie urinarie."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto che ha masticato le foglie di un giglio in casa. Qual è il rischio principale?",
+      "o": [
+       "Danno renale acuto",
+       "Allergia lieve",
+       "Nessuno"
+      ],
+      "a": 0,
+      "why": "Tutte le parti dei gigli (Lilium e Hemerocallis) possono causare danno renale acuto grave nel gatto."
+     },
+     {
+      "t": "learn",
+      "h": "Acuta o cronica? Gli indizi",
+      "b": "**Cronica**: storia di sete e dimagrimento da mesi, **reni piccoli** e irregolari, **anemia non rigenerativa**, animale magro.\n\n**Acuta**: animale prima sano, **reni normali o grandi** e dolenti, potassio a volte molto alto, sedimento con **cilindri**."
+     },
+     {
+      "t": "learn",
+      "h": "La leptospirosi",
+      "b": "Nel cane la **leptospirosi** si prende dall'**acqua** contaminata dall'urina di **ratti** e altri animali. Dà danno renale e spesso epatico (ittero), a volte emorragie polmonari.\n\nÈ una **zoonosi**: chi maneggia il cane usa **guanti** e attenzione alle urine."
+     },
+     {
+      "t": "tf",
+      "q": "Nel cane anche piccole quantità di uva o uvetta possono causare danno renale acuto in alcuni soggetti.",
+      "a": true,
+      "why": "La sensibilità varia molto tra individui: qualsiasi ingestione si considera potenzialmente pericolosa."
+     },
+     {
+      "t": "mc",
+      "q": "Cane che fa il bagno nei fossi, ora vomita, beve poco, creatinina alta e bilirubina alta. Cosa sospetti tra le infezioni?",
+      "o": [
+       "Leptospirosi",
+       "Parvovirosi",
+       "Tosse dei canili"
+      ],
+      "a": 0,
+      "why": "Danno renale ed epatico in un cane esposto ad acque stagnanti fanno pensare alla leptospirosi."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Glicole etilenico",
+        "Antigelo"
+       ],
+       [
+        "Gigli",
+        "Danno renale nel gatto"
+       ],
+       [
+        "Leptospira",
+        "Acqua contaminata da urina di ratti"
+       ],
+       [
+        "Reni piccoli e anemia",
+        "Più probabilmente cronica"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Pancreatite",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è",
+      "b": "La **pancreatite** è un'infiammazione del **pancreas**. Gli enzimi digestivi si attivano dentro il pancreas e lo danneggiano.\n\nPuò essere **acuta** (anche grave e mortale) o **cronica**."
+     },
+     {
+      "t": "learn",
+      "h": "Nel cane",
+      "b": "Segni tipici: **vomito**, **dolore addominale** (posizione di preghiera), inappetenza, diarrea, abbattimento.\n\nFattori di rischio: **pasti molto grassi** (resti della grigliata), **obesità**, alcune razze (**Schnauzer nano**), trigliceridi alti, alcuni farmaci."
+     },
+     {
+      "t": "mc",
+      "q": "Schnauzer nano che il giorno dopo una festa con avanzi di carne grassa vomita molto e ha dolore addominale. Sospetto?",
+      "o": [
+       "Pancreatite acuta",
+       "Otite",
+       "Ipotiroidismo"
+      ],
+      "a": 0,
+      "why": "Razza predisposta e pasto grasso sono un classico per la pancreatite."
+     },
+     {
+      "t": "learn",
+      "h": "Nel gatto",
+      "b": "Il gatto spesso ha segni **vaghi**: **non mangia**, è **abbattuto**, a volte disidratato. Il vomito e il dolore sono **meno evidenti**.\n\nSpesso è associata a malattia intestinale e del fegato: la **triadite**."
+     },
+     {
+      "t": "learn",
+      "h": "La diagnosi",
+      "b": "La **lipasi pancreatica specifica** (cPLI nel cane, fPLI nel gatto, o test simili) è l'esame del sangue più utile. Un test rapido **negativo** rende la pancreatite poco probabile.\n\nL'**ecografia** può mostrare un pancreas ingrossato e scuro con grasso attorno chiaro e reattivo.\n\nNessun test da solo è perfetto: si mette insieme tutto."
+     },
+     {
+      "t": "learn",
+      "h": "La terapia",
+      "b": "Non c'è un farmaco che \"spegne\" il pancreas: si fa **terapia di supporto**. **Fluidi**, **analgesia** (spesso oppioidi), **antiemetici** (maropitant), e **nutrizione precoce**.\n\nOggi si sa che è meglio **alimentare presto**, anche con un sondino, invece di lasciare il paziente a digiuno per giorni."
+     },
+     {
+      "t": "tf",
+      "q": "Nella pancreatite si consiglia oggi il digiuno prolungato per diversi giorni.",
+      "a": false,
+      "why": "La nutrizione precoce, entro 48 ore se possibile, migliora il recupero dell'intestino e del paziente."
+     },
+     {
+      "t": "mc",
+      "q": "Nel cane è stato registrato in alcuni paesi un farmaco che riduce l'infiammazione nella pancreatite acuta. Quale?",
+      "o": [
+       "Fuzapladib",
+       "Amoxicillina",
+       "Furosemide"
+      ],
+      "a": 0,
+      "why": "Il fuzapladib, inibitore dell'attivazione dei neutrofili, ha ottenuto un'autorizzazione condizionata negli USA."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Lipasi pancreatica specifica",
+        "Esame del sangue più utile"
+       ],
+       [
+        "Triadite",
+        "Pancreas, intestino e fegato nel gatto"
+       ],
+       [
+        "Pasto grasso",
+        "Fattore scatenante nel cane"
+       ],
+       [
+        "Nutrizione precoce",
+        "Migliora il recupero"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Diabete mellito: diagnosi e controllo",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "I segni",
+      "b": "Le \"4 P\": **poliuria** (urina tanto), **polidipsia** (beve tanto), **polifagia** (mangia tanto) e **perdita di peso**.\n\nNel cane una complicazione frequente è la **cataratta**, che può comparire in poche settimane. Nel gatto può comparire la **neuropatia**: cammina appoggiando i garretti a terra."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto diabetico che cammina con i garretti appoggiati a terra. Cosa significa?",
+      "o": [
+       "Neuropatia diabetica",
+       "Frattura",
+       "Artrosi"
+      ],
+      "a": 0,
+      "why": "La neuropatia periferica diabetica nel gatto dà la tipica postura plantigrada."
+     },
+     {
+      "t": "learn",
+      "h": "La diagnosi",
+      "b": "Glicemia **alta** in modo persistente + **glucosio nelle urine**.\n\nNel **gatto** lo **stress** della visita può alzare molto la glicemia. Si usa la **fruttosamina**, che riflette la glicemia media delle **ultime 1-2 settimane** e non sale con lo stress acuto."
+     },
+     {
+      "t": "learn",
+      "h": "Il controllo",
+      "b": "Si valutano prima di tutto i **segni clinici** (sete, peso, appetito) e poi le misure: **curve glicemiche** (a casa sono più affidabili), **sensori continui** del glucosio applicati sulla pelle, fruttosamina.\n\nNon si cambia la dose di insulina basandosi su un **solo** valore."
+     },
+     {
+      "t": "learn",
+      "h": "L'effetto Somogyi",
+      "b": "Se l'insulina è **troppa**, la glicemia scende troppo; il corpo reagisce con ormoni che la fanno **risalire** molto. Si chiama **effetto Somogyi**.\n\nIl paziente sembra \"non controllato\" ma il problema è **troppa** insulina, non troppo poca: aumentarla peggiora le cose."
+     },
+     {
+      "t": "tf",
+      "q": "Se un gatto diabetico ha la glicemia alta in visita, si aumenta subito la dose di insulina.",
+      "a": false,
+      "why": "Lo stress alza la glicemia nel gatto e l'iperglicemia può essere da Somogyi: si valutano segni clinici, curva o sensore."
+     },
+     {
+      "t": "learn",
+      "h": "La remissione nel gatto",
+      "b": "Nel **gatto** il diabete assomiglia a quello di **tipo 2** umano. Con insulina, **dieta povera di carboidrati** e perdita di peso, molti gatti vanno in **remissione** e non hanno più bisogno di insulina.\n\nLe probabilità sono più alte se il controllo è **rapido** dopo la diagnosi."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Fruttosamina",
+        "Glicemia media delle ultime settimane"
+       ],
+       [
+        "Cataratta",
+        "Complicazione del cane diabetico"
+       ],
+       [
+        "Effetto Somogyi",
+        "Troppa insulina"
+       ],
+       [
+        "Dieta povera di carboidrati",
+        "Aiuta la remissione nel gatto"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Cushing: iperadrenocorticismo",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è",
+      "b": "Nell'**iperadrenocorticismo** (sindrome di Cushing) il corpo produce **troppo cortisolo** per molto tempo.\n\nNel cane la causa più comune (circa **80-85%**) è un piccolo tumore dell'**ipofisi**; il resto è un tumore del **surrene**. Esiste anche il Cushing **iatrogeno**, da troppo cortisone come farmaco."
+     },
+     {
+      "t": "learn",
+      "h": "I segni",
+      "b": "Cane di **mezza età o anziano**, con **sete e urine abbondanti**, **fame** esagerata, **pancia gonfia** (\"a pera\"), **ansimare** a riposo, **pelo sottile** e perdita di pelo simmetrica, pelle sottile.\n\nNegli esami: **ALP alta**, colesterolo alto, urine diluite."
+     },
+     {
+      "t": "mc",
+      "q": "Barboncino di 10 anni che beve molto, ha la pancia gonfia, ansima e perde pelo sui fianchi. ALP molto alta. Sospetto?",
+      "o": [
+       "Cushing",
+       "Ipotiroidismo",
+       "Diabete insipido"
+      ],
+      "a": 0,
+      "why": "Il quadro clinico e la ALP alta sono tipici dell'iperadrenocorticismo."
+     },
+     {
+      "t": "learn",
+      "h": "I test",
+      "b": "**Test di soppressione con desametasone a basso dosaggio** (LDDST): nel cane sano il cortisolo **scende** dopo il desametasone; nel Cushing **resta alto**.\n\n**Test di stimolazione con ACTH**: meno sensibile, ma utile per il Cushing **iatrogeno** e per **monitorare** la terapia.\n\nSi testa **solo se i segni clinici** sono compatibili."
+     },
+     {
+      "t": "tf",
+      "q": "Si può fare il test per il Cushing a un cane che sta male per un'altra malattia grave, senza segni tipici.",
+      "a": false,
+      "why": "Le malattie e lo stress alterano il cortisolo e danno falsi positivi: si testa solo con segni compatibili."
+     },
+     {
+      "t": "learn",
+      "h": "Ipofisario o surrenale",
+      "b": "L'**ecografia** dei surreni: **entrambi grandi** fanno pensare a forma **ipofisaria**; **uno grande e l'altro piccolo** a un **tumore surrenale**.\n\nLa terapia più usata è il **trilostano**, che riduce la produzione di cortisolo. Si controlla con esami regolari per evitare di scendere troppo (rischio di **Addison** da farmaco)."
+     },
+     {
+      "t": "mc",
+      "q": "Cane in terapia con trilostano che diventa abbattuto, vomita e non mangia. Cosa sospetti?",
+      "o": [
+       "Ipocortisolismo da eccesso di trilostano",
+       "Peggioramento del Cushing",
+       "Normale"
+      ],
+      "a": 0,
+      "why": "Troppo trilostano può portare a cortisolo troppo basso: si sospende e si fanno esami."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "LDDST",
+        "Test principale per la diagnosi"
+       ],
+       [
+        "Test con ACTH",
+        "Monitorare la terapia"
+       ],
+       [
+        "Surreni entrambi grandi",
+        "Forma ipofisaria"
+       ],
+       [
+        "Trilostano",
+        "Riduce la produzione di cortisolo"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Epistassi e scolo nasale",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Da un lato o da due",
+      "b": "Lo **scolo nasale** e l'**epistassi** (sangue dal naso) si valutano prima per il **lato**.\n\n**Da un solo lato**: spesso causa **locale** nel naso (corpo estraneo, tumore, fungo, dente).\n\n**Da entrambi i lati**: può essere locale ma anche **sistemica** (coagulazione, ipertensione)."
+     },
+     {
+      "t": "learn",
+      "h": "Le cause di epistassi",
+      "b": "**Locali**: **tumori nasali** (soprattutto nei cani anziani dolicocefali), **aspergillosi**, corpi estranei (spighe), traumi.\n\n**Sistemiche**: **piastrine basse** o malfunzionanti, rodenticidi anticoagulanti, **ipertensione**, **leishmaniosi** ed **ehrlichiosi**."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con epistassi da entrambe le narici e petecchie sull'addome. Primo esame?",
+      "o": [
+       "Conta delle piastrine e coagulazione",
+       "TC del naso",
+       "Raschiato cutaneo"
+      ],
+      "a": 0,
+      "why": "Petecchie ed epistassi bilaterale fanno sospettare un problema delle piastrine."
+     },
+     {
+      "t": "learn",
+      "h": "L'aspergillosi nasale",
+      "b": "Fungo che colpisce soprattutto **cani dolicocefali** giovani-adulti. Segni: scolo **purulento** e sangue, **dolore** al naso, **narice depigmentata** e ulcerata dallo stesso lato.\n\nLa TC mostra distruzione dei **turbinati**."
+     },
+     {
+      "t": "learn",
+      "h": "Il forasacco",
+      "b": "Un cane che inizia all'improvviso a **starnutire violentemente**, si sfrega il muso, dopo una passeggiata nei prati in **estate**: sospetto **forasacco** (spiga) nel naso.\n\nSi cerca con la **rinoscopia** in anestesia."
+     },
+     {
+      "t": "tf",
+      "q": "Nel gatto con scolo nasale cronico le cause più frequenti sono la rinite cronica e i tumori, ma va considerato anche il Cryptococcus.",
+      "a": true,
+      "why": "Il Cryptococcus causa rinite e a volte un rigonfiamento del naso nel gatto."
+     },
+     {
+      "t": "mc",
+      "q": "Pastore tedesco di 10 anni con epistassi da un lato da 2 mesi, coagulazione normale, gonfiore sopra il naso. Sospetto principale?",
+      "o": [
+       "Tumore nasale",
+       "Allergia stagionale",
+       "Piastrine basse"
+      ],
+      "a": 0,
+      "why": "Epistassi unilaterale cronica in un cane anziano con deformazione del muso fa pensare a un tumore nasale."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Starnuti improvvisi in estate",
+        "Forasacco"
+       ],
+       [
+        "Narice depigmentata e dolore",
+        "Aspergillosi"
+       ],
+       [
+        "Epistassi con petecchie",
+        "Problema delle piastrine"
+       ],
+       [
+        "Epistassi in cane con pressione 220",
+        "Ipertensione"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Paresi e paralisi: gradi e prognosi",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "La scala di gravità",
+      "b": "Nelle lesioni del midollo (per esempio **ernia del disco** toracolombare) si usa una scala:\n\n**1**: solo dolore.\n\n**2**: cammina ma è debole e scoordinato.\n\n**3**: non cammina, ma muove le zampe.\n\n**4**: paralisi, ma **sente il dolore profondo**.\n\n**5**: paralisi **senza dolore profondo**."
+     },
+     {
+      "t": "learn",
+      "h": "Il dolore profondo",
+      "b": "Si **stringe forte** un dito del piede con una pinza: se il cane **gira la testa**, guaisce o cerca di mordere, il dolore profondo **c'è**.\n\nRitirare la zampa **non basta**: è solo un riflesso spinale, che può esserci anche se il cane non sente niente."
+     },
+     {
+      "t": "mc",
+      "q": "Pinzando un dito, il cane ritira la zampa ma non gira la testa e non reagisce. Il dolore profondo è...",
+      "o": [
+       "Presente",
+       "Assente",
+       "Non si può dire mai"
+      ],
+      "a": 1,
+      "why": "Il ritiro è un riflesso locale; serve una reazione cosciente (testa, vocalizzo) per dire che il cane sente."
+     },
+     {
+      "t": "learn",
+      "h": "La prognosi",
+      "b": "Nell'**ernia del disco toracolombare** operata:\n\nCon **dolore profondo presente** (gradi 1-4): la grande maggioranza dei cani torna a camminare (oltre l'**85-90%**).\n\n**Senza dolore profondo** (grado 5): le probabilità calano a circa **50-60%**, e il tempo conta."
+     },
+     {
+      "t": "learn",
+      "h": "La mielomalacia",
+      "b": "In una parte dei cani con grado 5 si sviluppa la **mielomalacia progressiva**: il midollo si \"scioglie\" verso l'alto e verso il basso.\n\nSegni: la paralisi **sale** verso gli anteriori, si perdono i riflessi, il cane va in insufficienza respiratoria. È **mortale**."
+     },
+     {
+      "t": "tf",
+      "q": "Un cane con ernia del disco che ritira la zampa al pizzico ha sicuramente il dolore profondo.",
+      "a": false,
+      "why": "Il ritiro è un riflesso spinale; il dolore profondo richiede una risposta cosciente."
+     },
+     {
+      "t": "mc",
+      "q": "Bassotto paralizzato dietro da 2 ore, senza dolore profondo. Cosa consigli?",
+      "o": [
+       "Valutazione e chirurgia il prima possibile",
+       "Aspettare una settimana",
+       "Solo antidolorifici a casa"
+      ],
+      "a": 0,
+      "why": "Nel grado 5 il tempo conta: si fa diagnostica per immagini e chirurgia d'urgenza se indicata."
+     },
+     {
+      "t": "match",
+      "q": "Abbina il grado",
+      "p": [
+       [
+        "Solo dolore",
+        "Grado 1"
+       ],
+       [
+        "Cammina scoordinato",
+        "Grado 2"
+       ],
+       [
+        "Paralisi con dolore profondo",
+        "Grado 4"
+       ],
+       [
+        "Paralisi senza dolore profondo",
+        "Grado 5"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ematuria: da dove viene il sangue",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "È davvero sangue?",
+      "b": "Urina **rossa** può essere:\n\n**Ematuria**: globuli rossi interi; dopo la centrifuga il rosso va **in fondo** e l'urina sopra è chiara.\n\n**Emoglobinuria**: emoglobina libera (globuli rossi rotti nel sangue, per esempio emolisi); l'urina resta **rossa** anche dopo la centrifuga.\n\n**Mioglobinuria**: da muscoli danneggiati."
+     },
+     {
+      "t": "mc",
+      "q": "Urina rossa che dopo la centrifuga resta rossa e il plasma del cane è rosa. Cosa pensi?",
+      "o": [
+       "Emoglobinuria da emolisi",
+       "Ematuria da cistite",
+       "Normale"
+      ],
+      "a": 0,
+      "why": "Plasma rosa e urina che resta rossa indicano emoglobina libera nel sangue (emolisi)."
+     },
+     {
+      "t": "learn",
+      "h": "Quando compare il sangue",
+      "b": "**All'inizio** della minzione: uretra, prostata, vagina, pene.\n\n**Alla fine**: vescica (il sangue si deposita sul fondo).\n\n**Per tutta la minzione**: reni, ureteri, vescica, o problemi di coagulazione."
+     },
+     {
+      "t": "learn",
+      "h": "Le cause più comuni",
+      "b": "**Cistite** (batterica nel cane, idiopatica nel gatto), **calcoli**, **tumori** (il **carcinoma uroteliale**, spesso al trigono della vescica, frequente nello **Scottish Terrier**), traumi, problemi della **prostata**, coagulazione."
+     },
+     {
+      "t": "learn",
+      "h": "Il carcinoma uroteliale",
+      "b": "Cane anziano con **sangue nelle urine**, **sforzo** e cistiti che \"non guariscono\" con gli antibiotici: va cercato il **carcinoma uroteliale** (carcinoma a cellule di transizione).\n\nSi vede con l'**ecografia**. Esiste un test sulle urine per la mutazione **BRAF**. Non si fa la cistocentesi su una massa sospetta: le cellule possono **diffondersi** lungo l'ago."
+     },
+     {
+      "t": "tf",
+      "q": "In un cane con una massa nella vescica sospetta di carcinoma uroteliale, la cistocentesi attraverso la massa è sicura.",
+      "a": false,
+      "why": "Può causare la semina del tumore lungo il tragitto dell'ago."
+     },
+     {
+      "t": "mc",
+      "q": "Cane maschio intero con sangue soprattutto all'inizio della minzione e gocce di sangue dal prepuzio anche senza urinare. Dove guardi?",
+      "o": [
+       "Prostata e uretra",
+       "Reni",
+       "Fegato"
+      ],
+      "a": 0,
+      "why": "Sangue all'inizio o indipendente dalla minzione fa pensare alla prostata o all'uretra."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Sangue a inizio minzione",
+        "Uretra o prostata"
+       ],
+       [
+        "Sangue a fine minzione",
+        "Vescica"
+       ],
+       [
+        "Urina rossa che resta rossa dopo centrifuga",
+        "Emoglobinuria"
+       ],
+       [
+        "Scottish Terrier anziano con sforzo",
+        "Carcinoma uroteliale"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Febbre di origine sconosciuta",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Febbre o ipertermia?",
+      "b": "**Febbre**: il cervello alza il \"termostato\", di solito per **infiammazione** o infezione. L'animale cerca il caldo.\n\n**Ipertermia**: il corpo produce o riceve **troppo calore** (colpo di calore, convulsioni, esercizio) con il termostato normale. L'animale cerca il fresco.\n\nGli antipiretici funzionano sulla febbre, non sull'ipertermia."
+     },
+     {
+      "t": "learn",
+      "h": "La FUO",
+      "b": "Si parla di **febbre di origine sconosciuta** (FUO) quando la febbre **persiste** e la causa non emerge dalla visita e dagli esami di base.\n\nLe cause principali in quattro gruppi: **infettive**, **immunomediate**, **tumorali**, e una parte resta **senza diagnosi**."
+     },
+     {
+      "t": "mc",
+      "q": "Quale gruppo NON è tra le categorie principali di cause di febbre di origine sconosciuta?",
+      "o": [
+       "Infettive",
+       "Immunomediate",
+       "Fratture recenti guarite"
+      ],
+      "a": 2,
+      "why": "Le grandi categorie sono infettive, immunomediate, tumorali e idiopatiche."
+     },
+     {
+      "t": "learn",
+      "h": "Le cause da cercare",
+      "b": "**Infettive**: endocardite, **discospondilite**, piotorace, prostatite, ascessi nascosti, malattie da vettori (**leishmania**, **ehrlichia**, **anaplasma**).\n\n**Immunomediate**: **poliartrite** (il cane zoppica cambiando zampa, articolazioni gonfie), meningite-arterite.\n\n**Tumori**: soprattutto **linfoma**."
+     },
+     {
+      "t": "learn",
+      "h": "Un percorso ordinato",
+      "b": "Visita completa ripetuta (articolazioni, colonna, linfonodi, occhi, cuore), emocromo, biochimica, **urine con coltura**, test per malattie da vettori.\n\nPoi immagini (**radiografie** e **ecografia**), **artrocentesi** se si sospetta poliartrite, **emocolture** se si sospetta endocardite."
+     },
+     {
+      "t": "tf",
+      "q": "Nella poliartrite immunomediata le articolazioni possono non apparire gonfie, e il cane può mostrare solo rigidità e febbre.",
+      "a": true,
+      "why": "Per questo si fa l'artrocentesi anche quando le articolazioni sembrano normali."
+     },
+     {
+      "t": "mc",
+      "q": "Giovane Beagle con febbre ricorrente, collo dolente, rigido. Sospetto?",
+      "o": [
+       "Meningite-arterite responsiva agli steroidi",
+       "Diabete",
+       "Otite"
+      ],
+      "a": 0,
+      "why": "La meningite-arterite colpisce cani giovani, con razze predisposte come Beagle, Boxer e Bovaro del Bernese."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Artrocentesi",
+        "Poliartrite"
+       ],
+       [
+        "Emocoltura",
+        "Endocardite"
+       ],
+       [
+        "Lastra della colonna",
+        "Discospondilite"
+       ],
+       [
+        "Test per vettori",
+        "Leishmania ed ehrlichia"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Perdita di peso cronica",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Mangia o no?",
+      "b": "La prima domanda: l'animale **mangia normalmente o di più**, oppure **mangia meno**?\n\nCambia completamente l'elenco delle cause."
+     },
+     {
+      "t": "learn",
+      "h": "Dimagrisce mangiando",
+      "b": "Se dimagrisce **pur mangiando bene**:\n\n**Non assorbe**: malattie intestinali, **insufficienza pancreatica esocrina**.\n\n**Perde calorie**: **diabete** (zucchero nelle urine).\n\n**Consuma di più**: **ipertiroidismo** nel gatto, lavoro, allattamento, freddo."
+     },
+     {
+      "t": "mc",
+      "q": "Pastore tedesco giovane, fame enorme, feci abbondanti, grasse e chiare, dimagrisce. Sospetto?",
+      "o": [
+       "Insufficienza pancreatica esocrina",
+       "Ipertiroidismo",
+       "Insufficienza renale"
+      ],
+      "a": 0,
+      "why": "Feci voluminose e grasse con polifagia in un pastore tedesco giovane sono tipiche della EPI. Si conferma con il TLI."
+     },
+     {
+      "t": "learn",
+      "h": "Dimagrisce senza appetito",
+      "b": "Se **mangia poco**: quasi ogni malattia cronica può causarlo, per esempio **malattia renale**, tumori, malattie del fegato, **dolore dentale**, nausea, problemi a deglutire.\n\nSi distingue chi **vuole** mangiare ma **non riesce** (denti, bocca, esofago) da chi **non ha fame**."
+     },
+     {
+      "t": "learn",
+      "h": "Misurare",
+      "b": "Pesare ogni volta e annotare. Usare anche il **punteggio della massa muscolare** (MCS), non solo il BCS: nelle malattie croniche si perde **muscolo** anche in animali con grasso.\n\nUna perdita **oltre il 10%** del peso senza motivo va sempre indagata."
+     },
+     {
+      "t": "tf",
+      "q": "Un gatto anziano che dimagrisce ma mangia molto può avere ipertiroidismo.",
+      "a": true,
+      "why": "È il quadro classico; altre cause possibili sono diabete e malattia intestinale."
+     },
+     {
+      "t": "mc",
+      "q": "Il TLI (immunoreattività tripsina-simile) basso a digiuno conferma...",
+      "o": [
+       "Insufficienza pancreatica esocrina",
+       "Pancreatite acuta",
+       "Diabete"
+      ],
+      "a": 0,
+      "why": "Il TLI basso indica che il pancreas esocrino produce pochi enzimi."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Polifagia con feci grasse",
+        "Insufficienza pancreatica esocrina"
+       ],
+       [
+        "Polifagia con sete",
+        "Diabete"
+       ],
+       [
+        "Vuole mangiare ma lascia cadere il cibo",
+        "Problema in bocca"
+       ],
+       [
+        "Perde muscolo ma resta grasso",
+        "Usare il MCS"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Masse della milza",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Un reperto frequente",
+      "b": "Nei cani anziani si trovano spesso **masse della milza** all'ecografia, a volte per caso, a volte dopo un **collasso** con emorragia.\n\nNon tutte sono maligne: ci sono **iperplasia nodulare** ed **ematomi** benigni, ma anche l'**emangiosarcoma**, molto aggressivo."
+     },
+     {
+      "t": "learn",
+      "h": "L'emangiosarcoma",
+      "b": "È un tumore dei **vasi**. Colpisce soprattutto cani **grandi e anziani** (Pastore tedesco, Golden e Labrador retriever).\n\nForma masse piene di sangue che si **rompono**: emorragia interna con **collasso**, mucose pallide, addome gonfio. Spesso ha già dato **metastasi** (fegato, polmoni, cuore destro)."
+     },
+     {
+      "t": "mc",
+      "q": "Golden retriever di 10 anni che collassa all'improvviso, mucose pallide, addome con liquido che è sangue. Sospetto?",
+      "o": [
+       "Rottura di una massa splenica, possibile emangiosarcoma",
+       "Pancreatite",
+       "Allergia"
+      ],
+      "a": 0,
+      "why": "Emoaddome spontaneo in un cane grande anziano: prima ipotesi una massa splenica rotta."
+     },
+     {
+      "t": "learn",
+      "h": "La regola dei due terzi",
+      "b": "Una vecchia regola dice: nei cani con **emoaddome non traumatico**, circa **due terzi** hanno un **tumore**, e di questi circa **due terzi** sono **emangiosarcoma**.\n\nStudi più recenti mostrano che **molte masse trovate per caso**, senza rottura, sono **benigne**."
+     },
+     {
+      "t": "learn",
+      "h": "Cosa fare",
+      "b": "Prima della chirurgia si cercano le **metastasi**: **radiografie** o **TC del torace**, **ecografia** dell'addome, a volte **ecocardiografia** (atrio destro).\n\nDi solito si toglie **tutta la milza** (**splenectomia**) e si fa l'**istologia**. La citologia con ago è poco utile e rischiosa per queste masse piene di sangue."
+     },
+     {
+      "t": "tf",
+      "q": "Tutte le masse della milza trovate per caso in un cane anziano sono maligne.",
+      "a": false,
+      "why": "Molte masse trovate per caso sono benigne, come iperplasia nodulare ed ematomi; serve l'istologia."
+     },
+     {
+      "t": "mc",
+      "q": "Prima di togliere una milza con una massa in un cane, cosa si fa?",
+      "o": [
+       "Stadiazione: immagini di torace e addome, e a volte del cuore",
+       "Niente",
+       "Solo un esame delle urine"
+      ],
+      "a": 0,
+      "why": "Trovare metastasi cambia la prognosi e la scelta del proprietario."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Emangiosarcoma",
+        "Tumore dei vasi"
+       ],
+       [
+        "Iperplasia nodulare",
+        "Massa benigna comune"
+       ],
+       [
+        "Atrio destro",
+        "Sede possibile di emangiosarcoma"
+       ],
+       [
+        "Splenectomia",
+        "Rimozione della milza"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Asma felina",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è",
+      "b": "L'**asma felina** è un'**infiammazione cronica** dei bronchi, spesso di tipo **allergico** (polveri, pollini, lettiere profumate, fumo).\n\nI bronchi si **restringono** (broncocostrizione) e producono muco."
+     },
+     {
+      "t": "learn",
+      "h": "I segni",
+      "b": "**Tosse** (il gatto si accovaccia e allunga il collo, spesso scambiata per un tentativo di vomitare una palla di pelo), **sibili**, **difficoltà a espirare**.\n\nNelle crisi: respiro a **bocca aperta**, spinta addominale."
+     },
+     {
+      "t": "mc",
+      "q": "Un proprietario dice che il gatto \"cerca di vomitare palle di pelo\" più volte alla settimana, accucciato col collo allungato, senza mai buttare fuori niente. A cosa pensi?",
+      "o": [
+       "Tosse da asma felina",
+       "Vomito di pelo normale",
+       "Dolore dentale"
+      ],
+      "a": 0,
+      "why": "Molti gatti che tossiscono vengono scambiati per gatti che cercano di vomitare."
+     },
+     {
+      "t": "learn",
+      "h": "La diagnosi",
+      "b": "**Radiografie** del torace: **pattern bronchiale** (\"ciambelle\" e \"binari\"), a volte polmoni **iperinsufflati** e diaframma appiattito.\n\nIl **lavaggio broncoalveolare** mostra molti **eosinofili**.\n\nSi escludono i **parassiti polmonari** (Aelurostrongylus) e la filariosi, che danno quadri simili."
+     },
+     {
+      "t": "tf",
+      "q": "Nel gatto con tosse e pattern bronchiale vanno esclusi i parassiti polmonari.",
+      "a": true,
+      "why": "Aelurostrongylus abstrusus e altri vermi polmonari possono imitare l'asma."
+     },
+     {
+      "t": "learn",
+      "h": "La terapia",
+      "b": "**Cortisone** (per bocca all'inizio, poi spesso **inalato**: fluticasone) per l'infiammazione.\n\n**Broncodilatatori** (salbutamolo) per le crisi.\n\n**Ridurre gli allergeni**: lettiera senza polvere né profumo, niente fumo in casa, controllo del peso."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto in crisi d'asma a bocca aperta in ambulatorio. Prima cosa?",
+      "o": [
+       "Ossigeno, poca manipolazione e broncodilatatore",
+       "Radiografia subito tenendolo fermo",
+       "Bagno"
+      ],
+      "a": 0,
+      "why": "Lo stress può peggiorare la crisi: prima si stabilizza con ossigeno e broncodilatatore."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Pattern bronchiale",
+        "Lastra del gatto asmatico"
+       ],
+       [
+        "Eosinofili nel lavaggio",
+        "Infiammazione allergica"
+       ],
+       [
+        "Fluticasone",
+        "Terapia a lungo termine"
+       ],
+       [
+        "Lettiera senza polvere",
+        "Ridurre gli allergeni"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Diarrea cronica",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Intestino tenue o crasso?",
+      "b": "Una diarrea che dura **più di 2-3 settimane** è **cronica**. La prima domanda: viene dall'**intestino tenue** o dal **crasso**?\n\n**Tenue**: feci **abbondanti**, frequenza poco aumentata, **perdita di peso**, a volte vomito.\n\n**Crasso**: feci **piccole e frequenti**, **muco**, sangue rosso vivo, **sforzo**, urgenza; di solito non dimagrisce."
+     },
+     {
+      "t": "mc",
+      "q": "Cane che fa 8 volte al giorno piccole quantità di feci con muco e sangue rosso, si sforza, peso stabile. Da dove viene?",
+      "o": [
+       "Intestino crasso",
+       "Intestino tenue",
+       "Stomaco"
+      ],
+      "a": 0,
+      "why": "Frequenza alta, muco, sangue fresco e tenesmo sono tipici del colon."
+     },
+     {
+      "t": "learn",
+      "h": "Il percorso",
+      "b": "1. **Parassiti**: esame delle feci e **sverminazione** di prova (anche Giardia).\n\n2. **Esami del sangue**: per escludere malattie di altri organi (fegato, reni, Addison, pancreas).\n\n3. **Prova con la dieta**: idrolizzata o a nuova proteina per 2-3 settimane.\n\n4. Se non basta: **ecografia** e **biopsie** (endoscopia)."
+     },
+     {
+      "t": "learn",
+      "h": "Le enteropatie croniche",
+      "b": "Si classificano in base alla risposta:\n\n**Responsiva alla dieta**: la più frequente.\n\n**Responsiva agli immunosoppressori**.\n\n**Non responsiva**.\n\n**Proteino-disperdente**: con albumina bassa, prognosi più seria."
+     },
+     {
+      "t": "learn",
+      "h": "Il cortisolo e l'Addison atipico",
+      "b": "Il **morbo di Addison** può dare solo **vomito e diarrea** cronici, anche con elettroliti normali.\n\nUn **cortisolo basale** sopra circa **2 µg/dl** rende l'Addison molto improbabile. Si misura prima di iniziare il cortisone."
+     },
+     {
+      "t": "tf",
+      "q": "Nel cane con diarrea cronica, prima di dare cortisone è utile escludere il morbo di Addison.",
+      "a": true,
+      "why": "Il cortisone renderebbe poi difficile la diagnosi, e l'Addison può imitare un'enteropatia."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto anziano con diarrea cronica da tenue e anse ispessite all'ecografia. Due diagnosi principali da distinguere con le biopsie?",
+      "o": [
+       "Enteropatia infiammatoria e linfoma intestinale a piccole cellule",
+       "Otite e rinite",
+       "Calcoli e cistite"
+      ],
+      "a": 0,
+      "why": "Nel gatto i due quadri sono simili e si distinguono solo con l'istologia (spesso con test aggiuntivi)."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Feci abbondanti e dimagrimento",
+        "Intestino tenue"
+       ],
+       [
+        "Muco e sforzo",
+        "Intestino crasso"
+       ],
+       [
+        "Albumina bassa",
+        "Enteropatia proteino-disperdente"
+       ],
+       [
+        "Cortisolo basale sopra 2",
+        "Addison improbabile"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Sepsi",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è",
+      "b": "La **sepsi** è una risposta **sproporzionata** del corpo a un'infezione, che danneggia gli **organi**. Se la pressione crolla nonostante i fluidi si parla di **shock settico**.\n\nÈ una delle principali cause di morte nei pazienti in terapia intensiva."
+     },
+     {
+      "t": "learn",
+      "h": "La SIRS",
+      "b": "Per sospettarla si usano i criteri **SIRS**: anomalie di **temperatura** (alta o bassa), **frequenza cardiaca**, **frequenza respiratoria**, **globuli bianchi** (alti, bassi o con molti immaturi).\n\nSIRS + sospetta infezione = sospetta **sepsi**."
+     },
+     {
+      "t": "mc",
+      "q": "Cane 3 giorni dopo un'enterotomia: febbre, tachicardia, respiro veloce, globuli bianchi bassi con forme immature, addome dolente. Cosa sospetti?",
+      "o": [
+       "Sepsi da peritonite per deiscenza",
+       "Ansia",
+       "Normale decorso"
+      ],
+      "a": 0,
+      "why": "Segni di SIRS con fonte probabile (deiscenza intestinale) indicano sepsi."
+     },
+     {
+      "t": "learn",
+      "h": "Trovare la fonte",
+      "b": "Le fonti più comuni: **peritonite** (deiscenza, perforazione), **piometra**, **piotorace**, **polmonite**, pielonefrite, ferite.\n\nSe c'è una fonte che si può togliere o drenare (**controllo della fonte**), si fa il prima possibile: gli antibiotici da soli non bastano."
+     },
+     {
+      "t": "learn",
+      "h": "Le prime ore",
+      "b": "**Antibiotici** ad ampio spettro in vena **presto** (entro la prima ora se possibile), dopo aver preso i campioni per la coltura.\n\n**Fluidi** per ripristinare il volume, poi **vasopressori** (noradrenalina) se la pressione resta bassa.\n\nMonitorare **lattato**, glicemia (spesso bassa), urine."
+     },
+     {
+      "t": "tf",
+      "q": "Nella peritonite settica gli antibiotici da soli di solito bastano, senza chirurgia.",
+      "a": false,
+      "why": "Serve il controllo della fonte: chirurgia per riparare la perdita e lavare l'addome."
+     },
+     {
+      "t": "learn",
+      "h": "Il liquido addominale",
+      "b": "Nel liquido addominale settico: molti **neutrofili degenerati** e **batteri dentro le cellule**.\n\nUn **glucosio** nel liquido molto più **basso** di quello nel sangue (differenza sopra circa **20 mg/dl**) e un **lattato** più alto supportano la peritonite settica."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "SIRS",
+        "Risposta infiammatoria sistemica"
+       ],
+       [
+        "Controllo della fonte",
+        "Togliere o drenare l'infezione"
+       ],
+       [
+        "Noradrenalina",
+        "Vasopressore nello shock settico"
+       ],
+       [
+        "Batteri intracellulari nel liquido",
+        "Peritonite settica"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Megaesofago e rigurgito",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Rigurgito, non vomito",
+      "b": "Il **rigurgito** è **passivo**: il cibo torna su **senza sforzo addominale**, spesso **non digerito**, a forma di tubo, a volte poco dopo il pasto.\n\nViene dall'**esofago**. Il vomito invece è attivo, con contrazioni dell'addome, e viene da stomaco o intestino."
+     },
+     {
+      "t": "learn",
+      "h": "Il megaesofago",
+      "b": "L'esofago si **dilata** e perde la capacità di spingere il cibo. Il cibo si ferma e torna su.\n\n**Congenito**: cuccioli allo svezzamento (razze predisposte: Pastore tedesco, Alano, Schnauzer nano).\n\n**Acquisito** nell'adulto: la causa più importante è la **miastenia gravis**; altre: Addison, ipotiroidismo, tossici, esofagite."
+     },
+     {
+      "t": "mc",
+      "q": "Cane adulto con megaesofago nuovo. Quale esame del sangue è il più importante per trovare la causa?",
+      "o": [
+       "Anticorpi contro il recettore dell'acetilcolina (miastenia)",
+       "Colesterolo",
+       "Fosfatasi alcalina"
+      ],
+      "a": 0,
+      "why": "La miastenia gravis è la causa più comune di megaesofago acquisito nel cane."
+     },
+     {
+      "t": "learn",
+      "h": "L'anello vascolare",
+      "b": "In un cucciolo che rigurgita allo **svezzamento**, quando inizia il cibo solido, si pensa anche a un'**anomalia dell'anello vascolare** (di solito **arco aortico destro persistente**).\n\nUn vaso strozza l'esofago sopra il cuore: l'esofago si dilata **solo davanti** al cuore. Si **opera**."
+     },
+     {
+      "t": "learn",
+      "h": "Il rischio maggiore",
+      "b": "La complicazione più grave del megaesofago è la **polmonite ab ingestis**: cibo e liquidi finiscono nei polmoni.\n\nTosse, febbre, respiro veloce in un cane che rigurgita: si fa una **lastra del torace**."
+     },
+     {
+      "t": "tf",
+      "q": "Nel megaesofago si consiglia di alimentare il cane in posizione verticale, per esempio con la sedia di Bailey.",
+      "a": true,
+      "why": "La gravità aiuta il cibo a scendere nello stomaco; il cane resta verticale per 10-20 minuti dopo il pasto."
+     },
+     {
+      "t": "mc",
+      "q": "Cucciolo di 8 settimane che rigurgita da quando mangia cibo solido; alla lastra l'esofago è dilatato solo davanti al cuore. Sospetto?",
+      "o": [
+       "Arco aortico destro persistente",
+       "Miastenia gravis",
+       "Pancreatite"
+      ],
+      "a": 0,
+      "why": "Dilatazione craniale al cuore in un cucciolo allo svezzamento è tipica dell'anomalia dell'anello vascolare."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Rigurgito",
+        "Passivo, dall'esofago"
+       ],
+       [
+        "Miastenia gravis",
+        "Megaesofago acquisito"
+       ],
+       [
+        "Arco aortico destro",
+        "Strozza l'esofago nel cucciolo"
+       ],
+       [
+        "Sedia di Bailey",
+        "Alimentazione verticale"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Vomito cronico",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Non solo stomaco",
+      "b": "Il **vomito cronico** (settimane, più volte) può venire da **stomaco** e **intestino**, ma anche da malattie **fuori** dall'apparato digerente: **reni**, **fegato**, **pancreas**, **Addison**, **ipertiroidismo** nel gatto, farmaci, tossici.\n\nPer questo gli **esami del sangue** si fanno presto."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto anziano che vomita spesso, beve molto, creatinina alta, urine diluite. Causa probabile del vomito?",
+      "o": [
+       "Malattia renale cronica",
+       "Palle di pelo",
+       "Allergia alla plastica"
+      ],
+      "a": 0,
+      "why": "Le tossine uremiche causano nausea e vomito; il quadro indica malattia renale."
+     },
+     {
+      "t": "learn",
+      "h": "Nel gatto: il vomito non è normale",
+      "b": "Molti proprietari pensano che un gatto che vomita **una volta a settimana** sia normale per via del pelo. In realtà il **vomito frequente** nel gatto è spesso segno di **malattia intestinale cronica** o **linfoma**.\n\nVa indagato."
+     },
+     {
+      "t": "learn",
+      "h": "Gli esami",
+      "b": "**Esami del sangue** e urine, **T4** nel gatto anziano, test per il **pancreas**, **ecografia** (spessore e strati delle pareti dello stomaco e intestino, linfonodi, masse).\n\nPoi, se serve, **endoscopia** con biopsie."
+     },
+     {
+      "t": "learn",
+      "h": "Svuotamento lento",
+      "b": "Vomito di **cibo non digerito molte ore** dopo il pasto (anche **8-10 ore** dopo) fa pensare a un **ritardo dello svuotamento dello stomaco**: ostruzione del **piloro** (ipertrofia nei brachicefali, tumori, corpi estranei) o motilità ridotta."
+     },
+     {
+      "t": "tf",
+      "q": "Un gatto che vomita una o due volte alla settimana da mesi è sempre normale a causa del pelo.",
+      "a": false,
+      "why": "Il vomito ricorrente è un segno clinico da indagare: spesso c'è una malattia intestinale cronica."
+     },
+     {
+      "t": "mc",
+      "q": "Cane che vomita il pasto della sera la mattina dopo, ancora riconoscibile. Cosa sospetti?",
+      "o": [
+       "Ritardo dello svuotamento gastrico",
+       "Vomito da reni",
+       "Normale digestione"
+      ],
+      "a": 0,
+      "why": "Lo stomaco normalmente si svuota in poche ore: cibo ancora presente dopo 10-12 ore indica un problema di svuotamento."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Vomito con creatinina alta",
+        "Malattia renale"
+       ],
+       [
+        "Gatto anziano che vomita e dimagrisce mangiando",
+        "Pensare anche all'ipertiroidismo"
+       ],
+       [
+        "Cibo non digerito dopo 10 ore",
+        "Svuotamento gastrico ritardato"
+       ],
+       [
+        "Pareti intestinali ispessite nel gatto",
+        "Biopsie"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Polmonite",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "I tipi",
+      "b": "**Ab ingestis**: da materiale inalato (rigurgito, vomito, anestesia, megaesofago). La più comune nel cane.\n\n**Batterica** secondaria: dopo infezioni virali (complesso della tosse dei canili), corpi estranei.\n\n**Virale**, **parassitaria**, **fungina**."
+     },
+     {
+      "t": "learn",
+      "h": "I segni",
+      "b": "**Tosse** (spesso umida), **febbre**, respiro veloce o difficile, abbattimento, inappetenza.\n\nAll'auscultazione: **crepitii** e respiro rumoroso nelle zone colpite."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con megaesofago che diventa febbrile e tossisce. Cosa sospetti?",
+      "o": [
+       "Polmonite ab ingestis",
+       "Otite",
+       "Cistite"
+      ],
+      "a": 0,
+      "why": "Il materiale rigurgitato viene inalato: la polmonite ab ingestis è la complicazione tipica."
+     },
+     {
+      "t": "learn",
+      "h": "La lastra",
+      "b": "Nella **polmonite ab ingestis** si vede un **pattern alveolare** nelle **zone in basso** dei polmoni (ventrali), spesso il **lobo medio destro**, perché il materiale scende per gravità.\n\nLa **broncopolmonite** batterica è spesso **ventrale** e cranioventrale."
+     },
+     {
+      "t": "learn",
+      "h": "La terapia",
+      "b": "**Ossigeno** se necessario, **fluidi** per tenere idratate le vie aeree, **nebulizzazione** e **coupage** (picchiettare il torace) per aiutare a espellere il muco.\n\n**Antibiotici** quando c'è una componente batterica: guidati dalla **coltura** del lavaggio tracheale se possibile. Non si bloccano la tosse."
+     },
+     {
+      "t": "tf",
+      "q": "La polmonite ab ingestis colpisce più spesso i lobi ventrali, come il lobo medio destro.",
+      "a": true,
+      "why": "Il bronco del lobo medio destro è orientato in modo da ricevere facilmente il materiale aspirato."
+     },
+     {
+      "t": "mc",
+      "q": "Quale campione è più utile per scegliere l'antibiotico in una polmonite batterica?",
+      "o": [
+       "Lavaggio tracheale o broncoalveolare per coltura",
+       "Tampone della bocca",
+       "Urine"
+      ],
+      "a": 0,
+      "why": "La bocca è piena di batteri normali: il campione deve venire dalle vie aeree profonde."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Ab ingestis",
+        "Materiale inalato"
+       ],
+       [
+        "Lobo medio destro",
+        "Sede frequente"
+       ],
+       [
+        "Coupage",
+        "Aiutare a espellere il muco"
+       ],
+       [
+        "Lavaggio tracheale",
+        "Campione per la coltura"
+       ]
+      ]
+     }
+    ]
    }
   ]
  },
@@ -6441,6 +12421,18 @@ window.SEED_COURSES = [
    {
     "label": "Wikimedia Commons – Veterinary radiology (lastre con licenza libera, crediti sotto ogni immagine)",
     "url": "https://commons.wikimedia.org/wiki/Category:Veterinary_radiology"
+   },
+   {
+    "label": "Thrall – Textbook of Veterinary Diagnostic Radiology",
+    "url": "https://www.elsevier.com/books/textbook-of-veterinary-diagnostic-radiology/thrall/978-0-323-48247-9"
+   },
+   {
+    "label": "Lisciandro – Point-of-Care Ultrasound Techniques for the Small Animal Practitioner (AFAST, TFAST, Vet BLUE)",
+    "url": "https://www.wiley.com/en-us/Point+of+Care+Ultrasound+Techniques+for+the+Small+Animal+Practitioner%2C+2nd+Edition-p-9781119461029"
+   },
+   {
+    "label": "OFA – Elbow dysplasia",
+    "url": "https://ofa.org/diseases/elbow-dysplasia/"
    }
   ],
   "lessons": [
@@ -8203,6 +14195,1511 @@ window.SEED_COURSES = [
       }
      }
     ]
+   },
+   {
+    "name": "Le cinque opacità",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Bianco, nero e grigi",
+      "b": "Sulla lastra i raggi passano più o meno attraverso i tessuti. Ci sono **cinque opacità**, dalla più scura alla più chiara:\n\n1. **Gas** (nero)\n\n2. **Grasso** (grigio scuro)\n\n3. **Tessuti molli e liquidi** (grigio)\n\n4. **Osso** (bianco)\n\n5. **Metallo** (bianco brillante)"
+     },
+     {
+      "t": "learn",
+      "h": "Liquido e muscolo sono uguali",
+      "b": "**Sangue**, **urina**, **muscolo** e **organi** hanno la **stessa opacità**: sulla lastra non si distinguono tra loro.\n\nUna vescica piena e un tumore della stessa dimensione possono sembrare uguali: per distinguerli si usano il **contrasto** o l'**ecografia**."
+     },
+     {
+      "t": "mc",
+      "q": "Quale coppia NON si distingue sulla lastra per opacità?",
+      "o": [
+       "Gas e osso",
+       "Urina e muscolo",
+       "Grasso e metallo"
+      ],
+      "a": 1,
+      "why": "Liquidi e tessuti molli hanno la stessa opacità radiografica."
+     },
+     {
+      "t": "learn",
+      "h": "Il grasso fa da contorno",
+      "b": "Gli organi dell'addome si vedono perché sono **circondati di grasso**, che è un po' più scuro. Il grasso **disegna i bordi**.\n\nNei **cuccioli** e negli animali **magrissimi** c'è poco grasso: i bordi si vedono male anche se tutto è normale."
+     },
+     {
+      "t": "learn",
+      "h": "Mineralizzazioni",
+      "b": "Opacità **minerale** (simile all'osso) dove non dovrebbe esserci: **calcoli**, mineralizzazione di **tumori**, di **tendini**, della pelle nel Cushing (**calcinosi cutanea**), di vasi, di dischi intervertebrali."
+     },
+     {
+      "t": "tf",
+      "q": "Il metallo appare più bianco dell'osso sulla lastra.",
+      "a": true,
+      "why": "Il metallo blocca quasi tutti i raggi: è l'opacità più chiara."
+     },
+     {
+      "t": "mc",
+      "q": "Vedi una zona nera di forma irregolare sotto la pelle del collo, dopo un morso. Cosa rappresenta?",
+      "o": [
+       "Gas nei tessuti (enfisema)",
+       "Osso",
+       "Liquido"
+      ],
+      "a": 0,
+      "why": "Il nero indica gas: dopo un morso può entrare aria o esserci un'infezione con gas."
+     },
+     {
+      "t": "match",
+      "q": "Abbina dall'opacità al colore",
+      "p": [
+       [
+        "Gas",
+        "Nero"
+       ],
+       [
+        "Grasso",
+        "Grigio scuro"
+       ],
+       [
+        "Tessuti molli",
+        "Grigio"
+       ],
+       [
+        "Osso",
+        "Bianco"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Il segno della silhouette",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Il principio",
+      "b": "Due strutture della **stessa opacità** che si **toccano** perdono il **bordo** tra loro: sembrano un'unica forma. È il **segno della silhouette**.\n\nSe invece c'è qualcosa di diverso in mezzo (aria, grasso), il bordo si vede."
+     },
+     {
+      "t": "learn",
+      "h": "Nel torace",
+      "b": "Il **cuore** è circondato da **polmone pieno d'aria**: i suoi bordi sono netti.\n\nSe il polmone vicino al cuore si riempie di **liquido** (polmonite, edema) o se c'è **versamento** pleurico, il **bordo del cuore sparisce**."
+     },
+     {
+      "t": "mc",
+      "q": "In una lastra laterale il bordo craniale del cuore non si vede più, mentre il resto è netto. Cosa pensi?",
+      "o": [
+       "Il polmone vicino o lo spazio pleurico in quella zona ha opacità di liquido o tessuto",
+       "Il cuore è sparito",
+       "Normale sempre"
+      ],
+      "a": 0,
+      "why": "Il bordo si perde quando tessuto della stessa opacità tocca il cuore, per esempio polmonite del lobo craniale."
+     },
+     {
+      "t": "learn",
+      "h": "Nell'addome",
+      "b": "La **perdita del dettaglio** (gli organi che non si distinguono più) fa pensare a **liquido libero** nell'addome, peritonite, o a poco grasso (cucciolo, animale magro).\n\nUn aspetto \"a vetro smerigliato\" fa pensare a **liquido**."
+     },
+     {
+      "t": "learn",
+      "h": "Usare il segno",
+      "b": "Il segno aiuta a **localizzare**: se una massa nel torace cancella il bordo del cuore, è **vicino** al cuore. Se non lo cancella, è più lontano (più a destra o a sinistra) anche se si sovrappone nell'immagine."
+     },
+     {
+      "t": "tf",
+      "q": "Una massa polmonare che si sovrappone al cuore ma lascia vedere il bordo del cuore non lo tocca direttamente.",
+      "a": true,
+      "why": "Se il bordo resta, tra la massa e il cuore c'è ancora aria."
+     },
+     {
+      "t": "mc",
+      "q": "Addome di un cane adulto ben nutrito in cui non si vedono più i bordi degli organi. Sospetto principale?",
+      "o": [
+       "Liquido libero o peritonite",
+       "Normale",
+       "Troppo grasso"
+      ],
+      "a": 0,
+      "why": "In un adulto con grasso normale la perdita del dettaglio indica liquido o infiammazione."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Bordo del cuore cancellato",
+        "Liquido o tessuto a contatto"
+       ],
+       [
+        "Addome senza dettaglio in un cucciolo",
+        "Può essere normale"
+       ],
+       [
+        "Vetro smerigliato nell'addome",
+        "Liquido libero"
+       ],
+       [
+        "Bordo netto",
+        "Aria o grasso di mezzo"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Edema polmonare: cardiogeno o no",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Due origini",
+      "b": "L'**edema polmonare** è liquido nei polmoni.\n\n**Cardiogeno**: il cuore sinistro non pompa bene, la pressione nelle vene polmonari sale.\n\n**Non cardiogeno**: i vasi diventano \"bucati\" o c'è un'altra causa: **ostruzione delle vie aeree** (soffocamento, paralisi laringea), **folgorazione** (morso di un cavo), **convulsioni**, trauma cranico."
+     },
+     {
+      "t": "learn",
+      "h": "Dove si vede nel cane",
+      "b": "**Cardiogeno**: nel cane inizia di solito nelle zone **intorno all'ilo** (dietro il cuore, in alto) ed è spesso **simmetrico**. Si vedono **atrio sinistro grande** e **vene polmonari** dilatate.\n\n**Non cardiogeno**: tipicamente nelle zone **caudodorsali** (in alto e in fondo), con cuore di dimensioni normali."
+     },
+     {
+      "t": "mc",
+      "q": "Cucciolo che ha morso un filo elettrico, ora respira male. Alla lastra opacità alveolari caudodorsali, cuore normale. Diagnosi?",
+      "o": [
+       "Edema non cardiogeno",
+       "Edema cardiogeno",
+       "Polmonite ab ingestis"
+      ],
+      "a": 0,
+      "why": "La folgorazione causa edema non cardiogeno, tipicamente caudodorsale con cuore normale."
+     },
+     {
+      "t": "learn",
+      "h": "Il gatto è irregolare",
+      "b": "Nel **gatto** l'edema cardiogeno può essere **disomogeneo** e distribuito ovunque, non solo intorno all'ilo. Spesso c'è anche **versamento pleurico**.\n\nNel gatto conta molto l'**atrio sinistro** grande all'ecografia."
+     },
+     {
+      "t": "learn",
+      "h": "La sequenza",
+      "b": "L'edema inizia come pattern **interstiziale** (polmone più grigio e \"sporco\") e, se peggiora, diventa **alveolare** (zone bianche con **broncogrammi aerei**: i bronchi neri dentro il polmone bianco)."
+     },
+     {
+      "t": "tf",
+      "q": "In un cane con edema cardiogeno ci si aspetta di vedere l'atrio sinistro ingrandito.",
+      "a": true,
+      "why": "L'aumento di pressione nel cuore sinistro dilata l'atrio sinistro prima che compaia l'edema."
+     },
+     {
+      "t": "mc",
+      "q": "Cosa sono i broncogrammi aerei?",
+      "o": [
+       "Bronchi neri visibili dentro polmone diventato bianco",
+       "Costole rotte",
+       "Gas nello stomaco"
+      ],
+      "a": 0,
+      "why": "Quando gli alveoli si riempiono, i bronchi ancora pieni d'aria risaltano come rami neri."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Edema perilare con atrio sinistro grande",
+        "Cardiogeno nel cane"
+       ],
+       [
+        "Edema caudodorsale con cuore normale",
+        "Non cardiogeno"
+       ],
+       [
+        "Edema irregolare con versamento",
+        "Cardiogeno nel gatto"
+       ],
+       [
+        "Broncogramma aereo",
+        "Pattern alveolare"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Mediastino e masse toraciche",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è il mediastino",
+      "b": "Il **mediastino** è lo spazio al centro del torace, tra i due polmoni. Contiene **cuore**, **trachea**, **esofago**, grandi vasi, **linfonodi** e, nei giovani, il **timo**."
+     },
+     {
+      "t": "learn",
+      "h": "Massa nel mediastino craniale",
+      "b": "Davanti al cuore. Le cause più comuni: **linfoma** (soprattutto nel gatto giovane FeLV positivo), **timoma** (nei cani e gatti anziani), ingrossamento dei linfonodi.\n\nSegni sulla lastra: la **trachea** viene spostata **in alto** (dorsalmente) e una zona opaca riempie il davanti del torace."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto giovane con difficoltà a respirare; lastra con grande massa davanti al cuore che solleva la trachea, versamento pleurico. Sospetto?",
+      "o": [
+       "Linfoma mediastinico",
+       "Asma",
+       "Ernia diaframmatica"
+      ],
+      "a": 0,
+      "why": "Massa mediastinica craniale in un gatto giovane: il linfoma è la causa più frequente."
+     },
+     {
+      "t": "learn",
+      "h": "Il timoma e la miastenia",
+      "b": "Il **timoma** può causare **miastenia gravis** (debolezza, **megaesofago**) e a volte **ipercalcemia**.\n\nIn un cane con massa mediastinica e rigurgito, si pensa al timoma."
+     },
+     {
+      "t": "learn",
+      "h": "Il pneumomediastino",
+      "b": "Aria nel mediastino: si vedono **troppo bene** strutture che di solito non si distinguono (pareti della trachea, esofago, vasi).\n\nCause: rottura della **trachea** (spesso nel gatto dopo intubazione), traumi del collo, ferite. L'aria può passare sotto la pelle."
+     },
+     {
+      "t": "tf",
+      "q": "Nel pneumomediastino si vedono meglio del normale le pareti dei grandi vasi e dell'esofago.",
+      "a": true,
+      "why": "L'aria intorno a queste strutture crea contrasto e ne disegna i contorni."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con massa mediastinica craniale e megaesofago. Quale tumore è particolarmente associato?",
+      "o": [
+       "Timoma",
+       "Osteosarcoma",
+       "Lipoma"
+      ],
+      "a": 0,
+      "why": "Il timoma si associa a miastenia gravis, che causa megaesofago."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Trachea sollevata",
+        "Massa mediastinica craniale"
+       ],
+       [
+        "Linfoma",
+        "Gatto giovane"
+       ],
+       [
+        "Timoma",
+        "Miastenia gravis"
+       ],
+       [
+        "Pareti dei vasi molto visibili",
+        "Pneumomediastino"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Trachea e collasso tracheale",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "La trachea normale",
+      "b": "Sulla lastra laterale la trachea è un **tubo nero** dritto o leggermente inclinato, di **diametro costante**.\n\nNei cani normali il rapporto tra il diametro della trachea e l'ingresso del torace è circa **0,2** o più; nei **bulldog** spesso è più piccolo (**ipoplasia tracheale**)."
+     },
+     {
+      "t": "learn",
+      "h": "Il collasso tracheale",
+      "b": "Gli anelli di cartilagine si **indeboliscono** e la trachea si **appiattisce**. Tipico di cani **piccoli** e **di mezza età** (Yorkshire, Chihuahua, Barboncino toy, Pomerania).\n\nSegno classico: **tosse \"a clacson\"** (come un'oca), peggiore con eccitazione, tirando il guinzaglio, bevendo."
+     },
+     {
+      "t": "mc",
+      "q": "Yorkshire di 8 anni con tosse forte \"a clacson\" quando tira il guinzaglio. Sospetto?",
+      "o": [
+       "Collasso tracheale",
+       "Polmonite",
+       "Megaesofago"
+      ],
+      "a": 0,
+      "why": "Tosse da oca in un cane toy di mezza età con pressione sul collo è tipica."
+     },
+     {
+      "t": "learn",
+      "h": "Dipende dal respiro",
+      "b": "Il collasso è **dinamico**: il tratto **nel collo** collassa in **inspirazione**, quello **nel torace** in **espirazione**.\n\nUna sola lastra può essere **normale**. Si fanno lastre in **inspirazione ed espirazione**, o meglio la **fluoroscopia** che mostra il movimento."
+     },
+     {
+      "t": "tf",
+      "q": "Una sola lastra laterale normale esclude il collasso tracheale.",
+      "a": false,
+      "why": "Il collasso cambia con il respiro: può non vedersi in una sola fase."
+     },
+     {
+      "t": "learn",
+      "h": "La falsa immagine",
+      "b": "Nella lastra laterale l'**esofago** o il **muscolo longus colli** sovrapposti alla trachea possono simulare un **collasso** (pseudocollasso).\n\nAnche flettere troppo il collo del cane fa sembrare la trachea più stretta."
+     },
+     {
+      "t": "mc",
+      "q": "Quale esame mostra meglio il collasso tracheale dinamico durante il respiro?",
+      "o": [
+       "Fluoroscopia",
+       "Una sola lastra in inspirazione",
+       "Esame delle urine"
+      ],
+      "a": 0,
+      "why": "La fluoroscopia è una radiografia in movimento e mostra il collasso nelle varie fasi."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Tosse a clacson",
+        "Collasso tracheale"
+       ],
+       [
+        "Tratto cervicale",
+        "Collassa in inspirazione"
+       ],
+       [
+        "Tratto toracico",
+        "Collassa in espirazione"
+       ],
+       [
+        "Trachea piccola nel bulldog",
+        "Ipoplasia tracheale"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Diaframma: ernie e rotture",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Il diaframma sulla lastra",
+      "b": "Il **diaframma** separa torace e addome. Sulla lastra si vede come una **linea curva** liscia tra i polmoni (neri) e il fegato (grigio).\n\nIl suo contorno si vede perché da un lato c'è **aria**."
+     },
+     {
+      "t": "learn",
+      "h": "L'ernia traumatica",
+      "b": "Dopo un **trauma** (investimento, caduta), il diaframma può **rompersi** e gli organi dell'addome passano nel torace: **fegato**, **stomaco**, **intestino**, milza.\n\nSegni sulla lastra: il **contorno del diaframma** si perde in un punto, si vedono **anse** con gas o lo **stomaco** nel torace, il cuore è spostato."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto investito, respira male. Alla lastra vedi anse intestinali con gas nel torace e il contorno del diaframma interrotto. Diagnosi?",
+      "o": [
+       "Ernia diaframmatica traumatica",
+       "Pneumotorace semplice",
+       "Asma"
+      ],
+      "a": 0,
+      "why": "Organi addominali nel torace con interruzione del diaframma indicano ernia diaframmatica."
+     },
+     {
+      "t": "learn",
+      "h": "Quando lo stomaco entra",
+      "b": "Se lo **stomaco** è nel torace e si **gonfia** di gas, comprime i polmoni e il cuore: è un'**urgenza chirurgica**.\n\nNegli altri casi si stabilizza il paziente prima della chirurgia."
+     },
+     {
+      "t": "learn",
+      "h": "L'ernia peritoneo-pericardica",
+      "b": "Difetto **congenito**: gli organi dell'addome entrano nel **sacco del pericardio** intorno al cuore.\n\nSulla lastra la **silhouette del cuore** è **enorme e arrotondata**, a volte con gas o opacità diverse dentro. Comune nel **gatto** (Persiano) e spesso trovata per caso."
+     },
+     {
+      "t": "tf",
+      "q": "Un'ernia peritoneo-pericardica può far sembrare il cuore molto grande sulla lastra.",
+      "a": true,
+      "why": "Gli organi addominali dentro il pericardio allargano la silhouette cardiaca."
+     },
+     {
+      "t": "mc",
+      "q": "Se la lastra non è chiara per un'ernia diaframmatica, quale esame aiuta?",
+      "o": [
+       "Ecografia o contrasto (bario per bocca)",
+       "Esame delle urine",
+       "Raschiato"
+      ],
+      "a": 0,
+      "why": "L'ecografia mostra fegato o anse oltre il diaframma; il bario mostra intestino o stomaco nel torace."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Trauma e anse nel torace",
+        "Ernia diaframmatica"
+       ],
+       [
+        "Cuore enorme e rotondo nel gatto",
+        "Ernia peritoneo-pericardica"
+       ],
+       [
+        "Stomaco gonfio nel torace",
+        "Urgenza chirurgica"
+       ],
+       [
+        "Contorno del diaframma interrotto",
+        "Rottura"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Intestino: ostruzione o ileo?",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Due problemi diversi",
+      "b": "**Ostruzione meccanica**: qualcosa blocca l'intestino (corpo estraneo, invaginazione, tumore). Serve spesso la **chirurgia**.\n\n**Ileo funzionale**: l'intestino è **fermo** ma non bloccato (peritonite, parvovirosi, dolore, squilibri elettrolitici, dopo chirurgia). Si tratta la **causa**."
+     },
+     {
+      "t": "learn",
+      "h": "Le due popolazioni",
+      "b": "Nell'**ostruzione meccanica** spesso si vedono **due popolazioni** di anse: alcune **molto dilatate** (prima del blocco) e altre **normali o vuote** (dopo).\n\nNell'**ileo funzionale** tutte le anse sono dilatate in modo **simile**, in modo **uniforme**."
+     },
+     {
+      "t": "mc",
+      "q": "Lastra con alcune anse del tenue molto dilatate e altre normali. Cosa suggerisce?",
+      "o": [
+       "Ostruzione meccanica",
+       "Ileo funzionale",
+       "Normale"
+      ],
+      "a": 0,
+      "why": "Due popolazioni di anse indicano un punto di blocco."
+     },
+     {
+      "t": "learn",
+      "h": "I segni di gravità",
+      "b": "Anse a forma di **forcina** o \"impilate\", anse con **livelli** di liquido e gas, **gas nella parete** dell'intestino, **gas libero** nell'addome (perforazione).\n\nIl **gas libero** si vede meglio con una lastra con il raggio **orizzontale** e l'animale sul fianco sinistro: il gas sale sotto la parete."
+     },
+     {
+      "t": "learn",
+      "h": "Il corpo estraneo lineare",
+      "b": "Un **filo**, una corda o un pezzo di tessuto si blocca (spesso sotto la **lingua** nel gatto, o nel piloro nel cane) e l'intestino si **arriccia** su sé stesso.\n\nSulla lastra: anse **pieghettate** (\"a fisarmonica\") con piccole bolle di gas a forma di virgola. Va **sempre** guardato sotto la lingua del gatto."
+     },
+     {
+      "t": "tf",
+      "q": "Nel gatto con sospetto corpo estraneo lineare, si controlla sotto la lingua.",
+      "a": true,
+      "why": "Il filo spesso è ancorato alla base della lingua."
+     },
+     {
+      "t": "mc",
+      "q": "Gas libero nell'addome di un cane non operato di recente. Cosa significa?",
+      "o": [
+       "Probabile perforazione dell'apparato digerente: urgenza",
+       "Normale dopo i pasti",
+       "Effetto dell'ecografia"
+      ],
+      "a": 0,
+      "why": "Senza chirurgia recente, il gas libero indica una perforazione e peritonite."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Due popolazioni di anse",
+        "Ostruzione meccanica"
+       ],
+       [
+        "Tutte le anse dilatate uguali",
+        "Ileo funzionale"
+       ],
+       [
+        "Anse a fisarmonica",
+        "Corpo estraneo lineare"
+       ],
+       [
+        "Gas libero",
+        "Perforazione"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Fegato e milza: dimensioni e forma",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Il fegato",
+      "b": "Sulla lastra laterale il margine del fegato in basso dovrebbe arrivare circa all'**arco costale** (le ultime costole), con un **bordo appuntito**.\n\n**Fegato grande**: il margine supera l'arco costale, i bordi diventano **arrotondati**, lo stomaco viene spinto indietro."
+     },
+     {
+      "t": "learn",
+      "h": "Le cause di epatomegalia",
+      "b": "**Cushing** e trattamento con **cortisone**, **diabete**, **lipidosi** nel gatto, **congestione** (insufficienza cardiaca destra), **tumori** (linfoma, carcinoma), infiammazione."
+     },
+     {
+      "t": "mc",
+      "q": "Lastra con margine del fegato oltre le costole e bordi arrotondati, stomaco spostato indietro. Cosa vedi?",
+      "o": [
+       "Epatomegalia",
+       "Microepatia",
+       "Normale"
+      ],
+      "a": 0,
+      "why": "Fegato grande con bordi rotondi che sposta lo stomaco."
+     },
+     {
+      "t": "learn",
+      "h": "Il fegato piccolo",
+      "b": "**Microepatia**: lo stomaco è **più vicino** al diaframma del normale, l'asse dello stomaco è più verticale.\n\nCause: **shunt portosistemico** (nel giovane) e **cirrosi** (nell'adulto)."
+     },
+     {
+      "t": "learn",
+      "h": "La milza",
+      "b": "Nel cane la **milza** si vede spesso nella lastra ventrodorsale a sinistra e, nella laterale, come un **triangolo** in basso nell'addome.\n\nLa milza cambia molto di dimensione: con i **sedativi** (acepromazina, barbiturici) diventa **più grande**. Una massa della milza appare come una **opacità rotonda** a metà addome."
+     },
+     {
+      "t": "tf",
+      "q": "Dopo l'acepromazina la milza può sembrare più grande sulla lastra.",
+      "a": true,
+      "why": "L'acepromazina fa rilassare la capsula della milza, che si riempie di sangue."
+     },
+     {
+      "t": "mc",
+      "q": "Yorkshire di 6 mesi con stomaco molto vicino al diaframma alla lastra. Cosa sospetti?",
+      "o": [
+       "Microepatia da shunt portosistemico",
+       "Epatomegalia da Cushing",
+       "Normale"
+      ],
+      "a": 0,
+      "why": "Fegato piccolo in un cane giovane di piccola taglia fa pensare allo shunt."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Bordi del fegato arrotondati",
+        "Epatomegalia"
+       ],
+       [
+        "Stomaco vicino al diaframma",
+        "Microepatia"
+       ],
+       [
+        "Acepromazina",
+        "Milza più grande"
+       ],
+       [
+        "Opacità rotonda a metà addome",
+        "Possibile massa splenica"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Reni e ureteri",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Misurare i reni",
+      "b": "I reni si misurano rispetto alla **seconda vertebra lombare** (L2) sulla lastra ventrodorsale.\n\nNel **cane**: circa **2,5-3,5 volte** la lunghezza di L2.\n\nNel **gatto**: circa **2-3 volte** (nei gatti anziani spesso più piccoli)."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto con reni lunghi 1,5 volte L2, irregolari. Cosa suggerisce?",
+      "o": [
+       "Reni piccoli: malattia renale cronica",
+       "Reni grandi: linfoma",
+       "Normale"
+      ],
+      "a": 0,
+      "why": "Reni piccoli e irregolari nel gatto sono tipici della malattia renale cronica."
+     },
+     {
+      "t": "learn",
+      "h": "Reni grandi",
+      "b": "**Reni grandi** nel gatto: **linfoma renale**, **reni policistici** (Persiano), **FIP**, idronefrosi, rene compensatorio quando l'altro è piccolo (\"**big kidney – little kidney**\").\n\nNel cane: tumori, idronefrosi, infiammazione acuta."
+     },
+     {
+      "t": "learn",
+      "h": "I calcoli negli ureteri",
+      "b": "Nel **gatto** le **ostruzioni degli ureteri** (soprattutto da piccoli calcoli di **ossalato di calcio**) sono frequenti e spesso **non si vedono** bene.\n\nSulla lastra si cercano piccoli punti bianchi lungo il percorso degli ureteri; l'**ecografia** mostra il **rene dilatato** e l'uretere dilatato fino al punto del blocco."
+     },
+     {
+      "t": "learn",
+      "h": "Big kidney – little kidney",
+      "b": "Un rene **grande** e uno **piccolo** nel gatto: spesso il piccolo si è **atrofizzato** per un'ostruzione vecchia, e il grande lavora per due e magari si è appena **ostruito**.\n\nSe l'unico rene funzionante si blocca, il gatto va in **insufficienza renale acuta**."
+     },
+     {
+      "t": "tf",
+      "q": "I calcoli di ossalato di calcio sono radiopachi e spesso si vedono sulla lastra, se abbastanza grandi.",
+      "a": true,
+      "why": "L'ossalato è radiopaco; gli urati e alcuni cistina invece si vedono poco o niente."
+     },
+     {
+      "t": "mc",
+      "q": "Quale tipo di calcolo è tipicamente poco visibile (radiotrasparente) sulla lastra?",
+      "o": [
+       "Urato",
+       "Ossalato di calcio",
+       "Struvite"
+      ],
+      "a": 0,
+      "why": "Gli urati (es. Dalmata o cani con shunt) sono spesso radiotrasparenti: servono ecografia o contrasto."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Reni lunghi 3 volte L2 nel cane",
+        "Normale"
+       ],
+       [
+        "Reni grandi nel gatto",
+        "Possibile linfoma"
+       ],
+       [
+        "Un rene grande e uno piccolo",
+        "Big kidney – little kidney"
+       ],
+       [
+        "Calcolo di urato",
+        "Poco visibile"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Prostata e utero",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "La prostata",
+      "b": "Nel cane la **prostata** si trova dietro la vescica, all'ingresso del bacino. Normalmente si vede poco.\n\nUna prostata **grande** spinge la **vescica avanti** e il **colon in alto**. Come riferimento si confronta con l'ingresso del bacino."
+     },
+     {
+      "t": "learn",
+      "h": "Il segnale di allarme",
+      "b": "**Mineralizzazioni** (puntini bianchi) nella prostata di un **cane castrato** sono molto sospette per **tumore**.\n\nSe il tumore si diffonde, si possono vedere **reazioni ossee** sulle vertebre lombari e sul bacino (nuovo osso irregolare)."
+     },
+     {
+      "t": "mc",
+      "q": "Cane castrato con prostata grande e mineralizzata e nuovo osso sulle ultime vertebre lombari. Sospetto?",
+      "o": [
+       "Carcinoma prostatico con metastasi",
+       "Iperplasia benigna",
+       "Normale"
+      ],
+      "a": 0,
+      "why": "Nel castrato una prostata grande e mineralizzata con lesioni ossee vicine è molto sospetta di tumore."
+     },
+     {
+      "t": "learn",
+      "h": "L'utero",
+      "b": "L'**utero normale** non si vede sulla lastra.\n\nUn **utero grande** appare come una **struttura tubulare** di tessuti molli tra la vescica e il colon, che sposta l'intestino in avanti e in alto. Cause: **piometra**, gravidanza precoce (prima che si vedano le ossa), mucometra."
+     },
+     {
+      "t": "learn",
+      "h": "Gravidanza",
+      "b": "Gli scheletri dei feti diventano visibili sulla lastra dopo circa **42-45 giorni** di gravidanza.\n\nPer **contare i feti** si conta il numero di **crani** e **colonne**: è più affidabile dell'ecografia per il conteggio. Per sapere se i feti sono **vivi** serve l'**ecografia**."
+     },
+     {
+      "t": "tf",
+      "q": "La lastra permette di vedere i feti già 20 giorni dopo l'accoppiamento.",
+      "a": false,
+      "why": "Lo scheletro si mineralizza dopo circa 42-45 giorni; prima serve l'ecografia."
+     },
+     {
+      "t": "mc",
+      "q": "Cagna intera con struttura tubulare grande tra vescica e colon, beve tanto, calore 5 settimane fa. Sospetto?",
+      "o": [
+       "Piometra",
+       "Gravidanza a termine",
+       "Calcoli"
+      ],
+      "a": 0,
+      "why": "Utero dilatato in una cagna con poliuria-polidipsia dopo il calore fa pensare alla piometra (da confermare con ecografia)."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Prostata mineralizzata nel castrato",
+        "Sospetto tumore"
+       ],
+       [
+        "Utero tubulare grande",
+        "Piometra o gravidanza precoce"
+       ],
+       [
+        "42-45 giorni",
+        "Feti visibili sulla lastra"
+       ],
+       [
+        "Ecografia in gravidanza",
+        "Vitalità dei feti"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Lesioni ossee: aggressive o no",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "La domanda chiave",
+      "b": "Davanti a una lesione dell'osso ci si chiede: è **aggressiva** (tumore maligno, infezione) o **non aggressiva** (benigna, lenta)?\n\nSi guardano: i **margini**, il **tipo di distruzione**, la **reazione del periostio**, la **zona di transizione** con l'osso sano."
+     },
+     {
+      "t": "learn",
+      "h": "Segni di aggressività",
+      "b": "**Lisi \"a tarlo\"** o **permeativa** (tanti piccoli buchi) invece di un unico buco netto.\n\n**Zona di transizione lunga**: non si capisce dove finisce la lesione.\n\n**Reazione periostale** irregolare, a **raggi di sole**, o il **triangolo di Codman** (osso sollevato al bordo).\n\n**Corticale distrutta**."
+     },
+     {
+      "t": "mc",
+      "q": "Quale di questi segni indica una lesione ossea aggressiva?",
+      "o": [
+       "Margini netti e sclerotici",
+       "Lisi permeativa con zona di transizione lunga",
+       "Periostio liscio e continuo"
+      ],
+      "a": 1,
+      "why": "La lisi permeativa e la transizione sfumata indicano una crescita rapida e invasiva."
+     },
+     {
+      "t": "learn",
+      "h": "Dove si trova",
+      "b": "L'**osteosarcoma** nel cane grande colpisce le **metafisi** delle ossa lunghe: \"**lontano dal gomito, vicino al ginocchio**\" (omero prossimale, radio distale, femore distale, tibia prossimale).\n\nI tumori di solito **non attraversano** l'articolazione; le infezioni e alcuni tumori dei tessuti molli (sarcoma sinoviale) possono colpire **entrambi i lati**."
+     },
+     {
+      "t": "learn",
+      "h": "Tumore o infezione?",
+      "b": "Anche l'**osteomielite** (infezione dell'osso), soprattutto da **funghi**, può sembrare aggressiva. Per distinguere servono la storia (ferite, chirurgie, viaggi), la **biopsia** ossea e a volte la coltura."
+     },
+     {
+      "t": "tf",
+      "q": "Una lesione aggressiva sulla lastra è sempre un tumore.",
+      "a": false,
+      "why": "Anche infezioni come l'osteomielite fungina o batterica possono avere aspetto aggressivo: serve la biopsia."
+     },
+     {
+      "t": "mc",
+      "q": "Rottweiler di 8 anni con lesione aggressiva al radio distale. Prima di decidere la terapia, quale esame fai per primo per la stadiazione?",
+      "o": [
+       "Radiografie o TC del torace",
+       "Esame delle feci",
+       "Test della tiroide"
+      ],
+      "a": 0,
+      "why": "L'osteosarcoma spesso dà metastasi polmonari: si cercano prima di decidere."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Margini netti e sclerotici",
+        "Lesione non aggressiva"
+       ],
+       [
+        "Raggi di sole",
+        "Reazione periostale aggressiva"
+       ],
+       [
+        "Triangolo di Codman",
+        "Periostio sollevato"
+       ],
+       [
+        "Lontano dal gomito, vicino al ginocchio",
+        "Sedi dell'osteosarcoma"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Articolazioni: artrosi e lussazioni",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "L'artrosi sulla lastra",
+      "b": "L'**artrosi** (osteoartrosi) si riconosce da:\n\n**Osteofiti**: piccole \"spine\" di osso ai bordi dell'articolazione.\n\n**Entesiofiti**: nuovo osso dove si attaccano tendini e legamenti.\n\n**Sclerosi** sotto la cartilagine e **spazio articolare** ridotto (non sempre affidabile nel cane)."
+     },
+     {
+      "t": "learn",
+      "h": "La lastra e il dolore",
+      "b": "La **gravità** dell'artrosi sulla lastra **non corrisponde** sempre al **dolore**. Un cane con tanti osteofiti può zoppicare poco, e un gatto con poche lesioni può soffrire molto.\n\nNel **gatto** l'artrosi è **molto comune** ma spesso trascurata: si nasconde come \"è vecchio, salta meno\"."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto di 14 anni che non salta più sul letto e non usa la lettiera con i bordi alti. A cosa pensi?",
+      "o": [
+       "Artrosi e dolore cronico",
+       "È normale invecchiare",
+       "Problemi di vista"
+      ],
+      "a": 0,
+      "why": "Cambiamenti di comportamento come non saltare sono spesso segni di dolore articolare nel gatto."
+     },
+     {
+      "t": "learn",
+      "h": "Il versamento articolare",
+      "b": "Nel **ginocchio** del cane, il **cuscinetto di grasso** dietro il tendine rotuleo si vede come un **triangolo scuro**. Se c'è **versamento** (liquido nell'articolazione) il triangolo si **riduce** e si sposta.\n\nÈ un segno indiretto utile, per esempio nella **rottura del crociato**."
+     },
+     {
+      "t": "learn",
+      "h": "Le lussazioni",
+      "b": "Una **lussazione** è quando le superfici articolari **non si toccano più**. Servono **due proiezioni**: in una sola a volte sembra normale.\n\nLussazione dell'**anca**: nel cane il femore esce più spesso **in alto e in avanti** (craniodorsale)."
+     },
+     {
+      "t": "tf",
+      "q": "Nella rottura del crociato la lastra mostra il legamento rotto direttamente.",
+      "a": false,
+      "why": "I legamenti non si vedono sulla lastra: si vedono segni indiretti come versamento e artrosi."
+     },
+     {
+      "t": "mc",
+      "q": "Nella lastra del ginocchio, il triangolo scuro di grasso dietro il tendine rotuleo è ridotto. Cosa suggerisce?",
+      "o": [
+       "Versamento articolare",
+       "Frattura",
+       "Normale"
+      ],
+      "a": 0,
+      "why": "Il liquido nell'articolazione comprime e nasconde il cuscinetto di grasso."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Osteofiti",
+        "Artrosi"
+       ],
+       [
+        "Triangolo di grasso ridotto",
+        "Versamento del ginocchio"
+       ],
+       [
+        "Femore fuori in alto e in avanti",
+        "Lussazione craniodorsale dell'anca"
+       ],
+       [
+        "Gatto che non salta più",
+        "Pensare al dolore articolare"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Gomito: displasia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è",
+      "b": "La **displasia del gomito** è un gruppo di malattie dello **sviluppo** del gomito nei cani di taglia **media-grande** in crescita (Labrador, Golden, Pastore tedesco, Rottweiler, Bovaro del Bernese).\n\nCausa **zoppia** degli anteriori spesso tra i **4 e i 10 mesi**."
+     },
+     {
+      "t": "learn",
+      "h": "Le forme",
+      "b": "**Frammentazione del processo coronoideo mediale**: la più comune. Un pezzetto dell'ulna si stacca.\n\n**Processo anconeo non unito**: un pezzo dell'ulna non si salda (tipico del **Pastore tedesco**).\n\n**Osteocondrosi** del condilo omerale.\n\n**Incongruenza** del gomito: radio e ulna crescono a velocità diverse."
+     },
+     {
+      "t": "mc",
+      "q": "Quale forma di displasia del gomito è la più comune?",
+      "o": [
+       "Frammentazione del processo coronoideo mediale",
+       "Processo anconeo non unito",
+       "Lussazione congenita"
+      ],
+      "a": 0,
+      "why": "La frammentazione del coronoideo mediale è la forma più frequente."
+     },
+     {
+      "t": "learn",
+      "h": "Cosa si vede sulla lastra",
+      "b": "Il **coronoideo** frammentato spesso **non si vede** direttamente sulla lastra: si vedono segni **indiretti**, come la **sclerosi** dell'ulna vicino alla cavità e gli **osteofiti**.\n\nIl **processo anconeo non unito** si vede bene sulla lastra laterale con il gomito **flesso**, come una **linea scura** che lo separa dall'ulna (dopo circa **5 mesi** di età)."
+     },
+     {
+      "t": "learn",
+      "h": "La TC e l'artroscopia",
+      "b": "Per vedere bene il **coronoideo** si usa la **TC**. L'**artroscopia** permette di vedere e trattare insieme.\n\nCome per l'anca, esistono **programmi di screening** ufficiali per la riproduzione."
+     },
+     {
+      "t": "tf",
+      "q": "Il frammento del processo coronoideo mediale si vede sempre chiaramente sulla lastra.",
+      "a": false,
+      "why": "Spesso è nascosto dalla sovrapposizione delle ossa: si vedono segni indiretti e si conferma con TC."
+     },
+     {
+      "t": "mc",
+      "q": "Pastore tedesco di 7 mesi con zoppia anteriore; sulla lastra flessa linea scura tra il processo anconeo e l'ulna. Diagnosi?",
+      "o": [
+       "Processo anconeo non unito",
+       "Frattura del radio",
+       "Normale per l'età"
+      ],
+      "a": 0,
+      "why": "Dopo circa 5 mesi l'anconeo deve essere saldato: la linea indica non unione."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Coronoideo frammentato",
+        "Forma più comune"
+       ],
+       [
+        "Anconeo non unito",
+        "Pastore tedesco"
+       ],
+       [
+        "TC",
+        "Vedere il coronoideo"
+       ],
+       [
+        "Artroscopia",
+        "Vedere e trattare"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Cuccioli: placche di crescita e Salter-Harris",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Le placche di crescita",
+      "b": "Nei **cuccioli** le ossa lunghe crescono grazie alle **placche di crescita** (fisi): linee **scure** vicino alle estremità delle ossa.\n\nSono **normali** e non vanno confuse con fratture. Si chiudono di solito tra i **6 e i 12-14 mesi** a seconda dell'osso e della razza."
+     },
+     {
+      "t": "learn",
+      "h": "Il punto debole",
+      "b": "Nei giovani la placca di crescita è **più debole** di legamenti e osso: un trauma spesso causa una **frattura della placca**.\n\nSi classificano con il sistema **Salter-Harris**, da **I a V**."
+     },
+     {
+      "t": "learn",
+      "h": "Salter-Harris in breve",
+      "b": "**I**: la frattura passa **solo** attraverso la placca.\n\n**II**: placca + un pezzo di **metafisi**. La più comune.\n\n**III**: placca + **epifisi** (entra nell'articolazione).\n\n**IV**: attraversa metafisi, placca ed epifisi.\n\n**V**: **schiacciamento** della placca; spesso non si vede all'inizio, si scopre quando l'osso smette di crescere."
+     },
+     {
+      "t": "mc",
+      "q": "Quale tipo di Salter-Harris spesso non si vede subito sulla lastra e si scopre dopo, quando l'osso cresce storto?",
+      "o": [
+       "Tipo V",
+       "Tipo II",
+       "Tipo I"
+      ],
+      "a": 0,
+      "why": "Lo schiacciamento della placca non sposta i frammenti ma blocca la crescita."
+     },
+     {
+      "t": "learn",
+      "h": "Il radio e l'ulna",
+      "b": "Se una delle due ossa dell'avambraccio smette di crescere (per un trauma alla placca **distale dell'ulna**, a forma di **cono**, molto sensibile), l'altra continua: l'arto si **storce**, il piede ruota verso l'esterno e il gomito può diventare incongruente."
+     },
+     {
+      "t": "tf",
+      "q": "Per capire se una linea scura in un cucciolo è una placca normale o una frattura, è utile fare la lastra dell'arto opposto.",
+      "a": true,
+      "why": "Il confronto con l'arto sano mostra come sono le placche normali alla stessa età."
+     },
+     {
+      "t": "mc",
+      "q": "Cucciolo dopo un trauma: la frattura passa per la placca e stacca un triangolo di metafisi. Che tipo?",
+      "o": [
+       "Salter-Harris II",
+       "Salter-Harris V",
+       "Salter-Harris III"
+      ],
+      "a": 0,
+      "why": "Placca più frammento metafisario è il tipo II, il più comune."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Tipo I",
+        "Solo attraverso la placca"
+       ],
+       [
+        "Tipo III",
+        "Entra nell'articolazione dall'epifisi"
+       ],
+       [
+        "Tipo V",
+        "Schiacciamento"
+       ],
+       [
+        "Placca distale dell'ulna",
+        "Forma a cono, vulnerabile"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Il torace del gatto",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Diverso dal cane",
+      "b": "Il torace del gatto ha particolarità:\n\nIl **cuore** è più **piccolo** e più **inclinato** (quasi orizzontale negli anziani: è normale).\n\nIl **VHS** normale è circa **7,5 ± 0,3** (fino a circa 8)."
+     },
+     {
+      "t": "learn",
+      "h": "Il cuore a San Valentino",
+      "b": "Nella proiezione **ventrodorsale**, quando entrambi gli **atri** sono grandi, il cuore prende la forma di un **cuore di San Valentino**.\n\nÈ tipico delle **cardiomiopatie** del gatto, soprattutto l'**ipertrofica**. Ma un cuore normale sulla lastra **non esclude** la cardiomiopatia: serve l'ecografia."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto con cuore a forma di San Valentino in proiezione ventrodorsale. A cosa pensi?",
+      "o": [
+       "Ingrandimento degli atri, cardiomiopatia",
+       "Normale",
+       "Polmonite"
+      ],
+      "a": 0,
+      "why": "La forma a San Valentino riflette atri sinistro e destro dilatati."
+     },
+     {
+      "t": "learn",
+      "h": "L'aorta ondulata",
+      "b": "Nei **gatti anziani** l'**aorta** può apparire **ondulata** o con una curva marcata sulla lastra. Si associa spesso all'**ipertensione** e all'età, non sempre a malattia grave."
+     },
+     {
+      "t": "learn",
+      "h": "Versamenti e asma",
+      "b": "Nel gatto i **versamenti pleurici** sono frequenti: cardiomiopatia, linfoma, **piotorace**, **FIP**, chilotorace.\n\nL'**asma** dà pattern **bronchiale** e polmoni grandi (diaframma appiattito). A volte il **lobo medio destro** collassa per un tappo di muco."
+     },
+     {
+      "t": "tf",
+      "q": "Un gatto con la lastra del torace normale può avere comunque una cardiomiopatia ipertrofica.",
+      "a": true,
+      "why": "L'ispessimento delle pareti non cambia la silhouette: si vede all'ecocardiografia."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto asmatico con un lobo polmonare piccolo e opaco a destra. Cosa può essere?",
+      "o": [
+       "Collasso del lobo medio destro per muco",
+       "Tumore sicuro",
+       "Frattura costale"
+      ],
+      "a": 0,
+      "why": "Nell'asma un tappo di muco può chiudere il bronco del lobo medio destro e farlo collassare."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Cuore a San Valentino",
+        "Atri grandi"
+       ],
+       [
+        "VHS circa 7,5",
+        "Gatto normale"
+       ],
+       [
+        "Aorta ondulata",
+        "Gatto anziano, spesso iperteso"
+       ],
+       [
+        "Diaframma appiattito",
+        "Polmoni iperinsufflati"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ecografia addominale: gli organi normali",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Il vocabolario",
+      "b": "In ecografia si parla di **ecogenicità**: quanto un tessuto appare chiaro.\n\n**Anecogeno**: nero (liquido, come l'urina).\n\n**Ipoecogeno**: più scuro del vicino.\n\n**Iperecogeno**: più chiaro del vicino (grasso, minerale, gas)."
+     },
+     {
+      "t": "learn",
+      "h": "Il confronto tra organi",
+      "b": "Nel cane normale, dal più scuro al più chiaro:\n\n**Corticale renale** ≤ **fegato** < **milza**.\n\nCioè la milza è più chiara del fegato. Nel **gatto** la corticale renale può essere **più chiara** per il grasso, normale."
+     },
+     {
+      "t": "mc",
+      "q": "Nel cane normale, quale organo è più chiaro (iperecogeno) tra fegato e milza?",
+      "o": [
+       "Milza",
+       "Fegato",
+       "Sono uguali sempre"
+      ],
+      "a": 0,
+      "why": "La milza normale è più ecogena del fegato."
+     },
+     {
+      "t": "learn",
+      "h": "Gli strati dell'intestino",
+      "b": "La parete intestinale ha **5 strati** visibili, alternati chiari e scuri.\n\nSi misura lo **spessore**: perdere la **stratificazione** è un segnale importante, spesso legato a **tumori** (linfoma, carcinoma) o infiammazione grave."
+     },
+     {
+      "t": "learn",
+      "h": "L'ombra acustica",
+      "b": "Dietro a un **calcolo** o all'**osso** si vede una **zona nera** dietro: l'**ombra acustica**. Il suono non passa.\n\nDietro al **gas** c'è un'ombra \"sporca\" con riverberi. Per questo l'ecografia vede male oltre l'intestino pieno di gas."
+     },
+     {
+      "t": "tf",
+      "q": "Un calcolo in vescica in ecografia appare bianco con un'ombra nera dietro.",
+      "a": true,
+      "why": "Il minerale riflette tutto il suono: si vede bianco con ombra acustica pulita."
+     },
+     {
+      "t": "mc",
+      "q": "In ecografia l'intestino di un cane ha perso i suoi strati ed è molto ispessito in un tratto. Cosa preoccupa?",
+      "o": [
+       "Possibile tumore come linfoma o carcinoma",
+       "Normale",
+       "Feci"
+      ],
+      "a": 0,
+      "why": "La perdita della stratificazione è spesso associata a infiltrazione tumorale."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Anecogeno",
+        "Nero, liquido"
+       ],
+       [
+        "Iperecogeno",
+        "Chiaro"
+       ],
+       [
+        "Ombra acustica",
+        "Dietro calcoli e osso"
+       ],
+       [
+        "Perdita degli strati intestinali",
+        "Sospetto tumore"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "FAST: l'ecografia in emergenza",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è",
+      "b": "La **FAST** è un'ecografia **rapida** e **mirata** fatta in **pochi minuti** al letto del paziente, spesso senza tosare e con il paziente nella posizione più comoda.\n\nCerca una cosa sola: **c'è liquido libero dove non dovrebbe?**"
+     },
+     {
+      "t": "learn",
+      "h": "AFAST: addome",
+      "b": "Si guardano **4 punti**:\n\n1. Sotto lo **sterno** (diaframma e fegato).\n\n2. Fianco **sinistro** (milza e rene).\n\n3. Sopra la **vescica**.\n\n4. Fianco **destro** (intestino e rene).\n\nIl liquido appare come **triangoli neri** tra gli organi."
+     },
+     {
+      "t": "mc",
+      "q": "Cane investito, AFAST con liquido nero intorno alla vescica e tra le anse. Cosa fai dopo?",
+      "o": [
+       "Prelevi il liquido per capire se è sangue, urina o altro",
+       "Lo rimandi a casa",
+       "Nulla, è normale"
+      ],
+      "a": 0,
+      "why": "La FAST trova il liquido; l'analisi (ematocrito, creatinina, potassio) dice cos'è."
+     },
+     {
+      "t": "learn",
+      "h": "TFAST: torace",
+      "b": "Nel **torace** si cerca: **versamento pleurico**, **versamento pericardico**, e il **pneumotorace**.\n\nNel polmone normale si vede il **\"glide sign\"**: la superficie del polmone **scivola** avanti e indietro con il respiro. Se manca, può esserci **aria** tra polmone e parete: **pneumotorace**."
+     },
+     {
+      "t": "learn",
+      "h": "Le linee B",
+      "b": "Le **linee B** sono strisce chiare verticali che partono dalla superficie del polmone e scendono come un **raggio laser**.\n\nPoche sono normali; **tante** indicano polmone con **liquido** (edema, polmonite, contusione). Il **Vet BLUE** è un protocollo per cercarle."
+     },
+     {
+      "t": "tf",
+      "q": "Se nel torace si vede il glide sign nel punto esaminato, lì non c'è pneumotorace.",
+      "a": true,
+      "why": "Lo scivolamento del polmone sulla parete significa che il polmone tocca la parete in quel punto."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con difficoltà respiratoria e tantissime linee B in entrambi i lati, atrio sinistro grande. Sospetto?",
+      "o": [
+       "Edema polmonare cardiogeno",
+       "Pneumotorace",
+       "Normale"
+      ],
+      "a": 0,
+      "why": "Linee B diffuse con atrio sinistro grande suggeriscono edema da insufficienza cardiaca."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "AFAST",
+        "Liquido in addome"
+       ],
+       [
+        "Glide sign assente",
+        "Possibile pneumotorace"
+       ],
+       [
+        "Molte linee B",
+        "Liquido nel polmone"
+       ],
+       [
+        "Triangoli neri tra gli organi",
+        "Liquido libero"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ecocardiografia: cosa misura",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Vedere il cuore che lavora",
+      "b": "L'**ecocardiografia** mostra il cuore in movimento: **pareti**, **camere**, **valvole**, e con il **Doppler** il **flusso** del sangue.\n\nÈ l'esame principale per le **cardiopatie**, soprattutto nel gatto."
+     },
+     {
+      "t": "learn",
+      "h": "L'atrio sinistro",
+      "b": "Una misura chiave è il **rapporto atrio sinistro/aorta** (LA/Ao). Nel cane e nel gatto normali è di solito **sotto circa 1,5-1,6**.\n\nUn atrio sinistro **grande** indica che la pressione nel cuore sinistro è alta e c'è **rischio di edema** (e nel gatto di **trombi**)."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con malattia della mitrale: LA/Ao 2,1. Cosa significa?",
+      "o": [
+       "Atrio sinistro dilatato",
+       "Normale",
+       "Atrio troppo piccolo"
+      ],
+      "a": 0,
+      "why": "Un rapporto sopra circa 1,6 indica dilatazione dell'atrio sinistro."
+     },
+     {
+      "t": "learn",
+      "h": "Malattia della mitrale: lo stadio B2",
+      "b": "Secondo le linee guida **ACVIM**, un cane con malattia della mitrale **senza sintomi** ma con **cuore ingrandito** (LA/Ao ≥ 1,6 e ventricolo sinistro dilatato, VHS sopra 10,5) è in **stadio B2**.\n\nIn questo stadio il **pimobendan** ritarda la comparsa dell'insufficienza cardiaca (studio **EPIC**)."
+     },
+     {
+      "t": "learn",
+      "h": "Nel gatto",
+      "b": "Nella **cardiomiopatia ipertrofica** le pareti del ventricolo sinistro sono **spesse** (di solito oltre circa **6 mm** in diastole).\n\nSi cerca anche il **\"fumo\"** nell'atrio (sangue che ristagna) e i **trombi**: aumentano il rischio di **tromboembolismo aortico**. In quel caso si danno **antiaggreganti** (clopidogrel)."
+     },
+     {
+      "t": "tf",
+      "q": "Nel cane con malattia della mitrale senza sintomi ma con cuore ingrandito (stadio B2), le linee guida consigliano il pimobendan.",
+      "a": true,
+      "why": "Lo studio EPIC ha mostrato che ritarda l'insorgenza di insufficienza cardiaca."
+     },
+     {
+      "t": "mc",
+      "q": "Gatto con \"fumo\" nell'atrio sinistro dilatato all'ecografia. Quale complicazione temi?",
+      "o": [
+       "Tromboembolismo aortico",
+       "Calcoli renali",
+       "Otite"
+      ],
+      "a": 0,
+      "why": "Il sangue che ristagna forma trombi che possono andare all'aorta."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "LA/Ao",
+        "Dimensione dell'atrio sinistro"
+       ],
+       [
+        "Stadio B2",
+        "Mitrale senza sintomi ma cuore grande"
+       ],
+       [
+        "Pareti oltre 6 mm nel gatto",
+        "Ipertrofia"
+       ],
+       [
+        "Fumo nell'atrio",
+        "Rischio di trombi"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "TC e risonanza: quando servono",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "La TC",
+      "b": "La **tomografia computerizzata (TC)** usa i raggi X per fare **sezioni** del corpo. È **veloce**, ottima per **ossa**, **polmoni** e per pianificare le chirurgie.\n\nSi usa spesso con il **mezzo di contrasto** in vena per vedere vasi e masse."
+     },
+     {
+      "t": "learn",
+      "h": "Quando la TC",
+      "b": "**Metastasi polmonari**: trova noduli molto più piccoli delle radiografie.\n\n**Naso e orecchio medio**, **gomito** (coronoideo), **fratture complesse**, **shunt** portosistemici, masse prima della chirurgia, **ernie del disco** (soprattutto nei condrodistrofici)."
+     },
+     {
+      "t": "mc",
+      "q": "Vuoi cercare metastasi polmonari molto piccole in un cane con osteosarcoma. Quale esame è più sensibile?",
+      "o": [
+       "TC del torace",
+       "Radiografia in una sola proiezione",
+       "Ecografia addominale"
+      ],
+      "a": 0,
+      "why": "La TC trova noduli di pochi millimetri che le radiografie non mostrano."
+     },
+     {
+      "t": "learn",
+      "h": "La risonanza magnetica",
+      "b": "La **risonanza magnetica (RM)** usa campi magnetici, non raggi X. È la migliore per i **tessuti molli**, soprattutto **cervello** e **midollo spinale**.\n\nÈ più **lenta** e richiede un'anestesia più lunga."
+     },
+     {
+      "t": "learn",
+      "h": "Quando la RM",
+      "b": "**Convulsioni** con sospetta causa strutturale, **encefaliti**, **tumori cerebrali**, malattie del **midollo** (ernie, mielopatie), **Chiari-like** nel Cavalier King Charles, alcune lesioni dei tessuti molli e dei legamenti."
+     },
+     {
+      "t": "tf",
+      "q": "La risonanza magnetica usa radiazioni ionizzanti come la TC.",
+      "a": false,
+      "why": "La RM usa campi magnetici e onde radio, non raggi X."
+     },
+     {
+      "t": "mc",
+      "q": "Cane di 9 anni con prima convulsione e deficit neurologici tra le crisi. Quale esame d'immagine è più indicato?",
+      "o": [
+       "Risonanza magnetica del cervello",
+       "Radiografia del cranio",
+       "Ecografia addominale"
+      ],
+      "a": 0,
+      "why": "La RM è la migliore per vedere il tessuto cerebrale e trovare masse o infiammazioni."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "TC",
+        "Ossa, polmoni, rapida"
+       ],
+       [
+        "RM",
+        "Cervello e midollo"
+       ],
+       [
+        "Contrasto in vena",
+        "Vasi e masse"
+       ],
+       [
+        "Chiari-like nel Cavalier",
+        "Diagnosi con RM"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Errori e artefatti comuni",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "La lastra può ingannare",
+      "b": "Molti errori di interpretazione non vengono dalla malattia, ma da come è fatta la **lastra**: posizione, esposizione, fase del respiro, oggetti sopra il paziente."
+     },
+     {
+      "t": "learn",
+      "h": "Il respiro",
+      "b": "Una lastra del torace in **espirazione** fa sembrare i polmoni più **opachi** (falso pattern interstiziale) e il cuore più grande.\n\nSi scatta alla **fine dell'inspirazione**, quando i polmoni sono più pieni d'aria."
+     },
+     {
+      "t": "mc",
+      "q": "Una lastra del torace fatta in espirazione può far sembrare...",
+      "o": [
+       "I polmoni più grigi e il cuore più grande",
+       "I polmoni più neri",
+       "Nessuna differenza"
+      ],
+      "a": 0,
+      "why": "Meno aria nei polmoni li rende più opachi e il cuore occupa più spazio."
+     },
+     {
+      "t": "learn",
+      "h": "La rotazione",
+      "b": "Se il paziente è **ruotato**, il cuore può sembrare **spostato** o deformato, e le costole non sono sovrapposte. Nella ventrodorsale lo **sterno** deve essere sovrapposto alla **colonna**.\n\nIn caso di dubbio si **ripete** la lastra."
+     },
+     {
+      "t": "learn",
+      "h": "Oggetti e capezzoli",
+      "b": "**Capezzoli**, **zecche**, pelo bagnato, sporco, **elettrodi** dell'ECG, **cerotti** possono sembrare **noduli** nel polmone o nell'addome.\n\nSe un \"nodulo\" si vede in una sola proiezione e corrisponde a un capezzolo, probabilmente lo è: si può mettere un **marcatore** metallico sul capezzolo."
+     },
+     {
+      "t": "tf",
+      "q": "Un capezzolo sovrapposto al torace può sembrare un nodulo polmonare.",
+      "a": true,
+      "why": "È un falso nodulo comune; si verifica con un'altra proiezione o con un marcatore."
+     },
+     {
+      "t": "learn",
+      "h": "Il lato in basso",
+      "b": "Il polmone che sta **in basso** (dal lato su cui è sdraiato il paziente) si **sgonfia** un po' e si vede peggio. Una piccola **metastasi** può nascondersi lì.\n\nPer cercare le metastasi si fanno **tre proiezioni**: laterale **destra**, laterale **sinistra** e ventrodorsale (o dorsoventrale)."
+     },
+     {
+      "t": "mc",
+      "q": "Perché per cercare metastasi polmonari si fanno sia la laterale destra sia la sinistra?",
+      "o": [
+       "Perché il polmone in basso si sgonfia e nasconde i noduli",
+       "Per fare più foto",
+       "Non serve"
+      ],
+      "a": 0,
+      "why": "Ogni laterale mostra meglio il polmone che sta in alto, ben aerato."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Lastra in espirazione",
+        "Falso pattern interstiziale"
+       ],
+       [
+        "Paziente ruotato",
+        "Cuore deformato"
+       ],
+       [
+        "Capezzolo",
+        "Falso nodulo"
+       ],
+       [
+        "Tre proiezioni",
+        "Ricerca delle metastasi"
+       ]
+      ]
+     }
+    ]
    }
   ]
  },
@@ -8219,6 +15716,18 @@ window.SEED_COURSES = [
    {
     "label": "OMS – Linee guida per la prevenzione delle infezioni del sito chirurgico",
     "url": "https://www.who.int/publications/i/item/9789241550475"
+   },
+   {
+    "label": "Tobias & Johnston – Veterinary Surgery: Small Animal",
+    "url": "https://www.elsevier.com/books/veterinary-surgery-small-animal/johnston/978-0-323-82050-5"
+   },
+   {
+    "label": "Fossum – Small Animal Surgery",
+    "url": "https://www.elsevier.com/books/small-animal-surgery/fossum/978-0-323-44344-9"
+   },
+   {
+    "label": "AVDC – Nomenclatura e procedure dentali",
+    "url": "https://avdc.org/avdc-nomenclature/"
    }
   ],
   "lessons": [
@@ -9674,6 +17183,1498 @@ window.SEED_COURSES = [
        [
         "Ferita molto contaminata",
         "Drenaggio, non chiudere subito"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Sterilizzazione della femmina",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Due tecniche",
+      "b": "**Ovariectomia (OVE)**: si tolgono **solo le ovaie**.\n\n**Ovarioisterectomia (OVH)**: si tolgono **ovaie e utero**.\n\nNelle femmine **sane e giovani** gli studi non mostrano vantaggi dell'OVH sull'OVE: senza ovaie, l'utero non si ammala di piometra. L'OVH si fa se l'**utero è malato**."
+     },
+     {
+      "t": "mc",
+      "q": "In una cagna giovane e sana, l'ovariectomia aumenta il rischio di piometra rispetto all'ovarioisterectomia?",
+      "o": [
+       "Sì, molto",
+       "No, se le ovaie sono tolte completamente",
+       "Solo nelle razze grandi"
+      ],
+      "a": 1,
+      "why": "Senza ormoni ovarici l'utero non sviluppa la piometra; il rischio nasce da tessuto ovarico residuo."
+     },
+     {
+      "t": "learn",
+      "h": "Il legamento sospensore",
+      "b": "L'ovaio è tenuto in alto dal **legamento sospensore**, che va **strappato** o tagliato per portare l'ovaio fuori dall'addome.\n\nPoi si legano i vasi del **peduncolo ovarico** con legature sicure, spesso **due** per peduncolo."
+     },
+     {
+      "t": "learn",
+      "h": "Le complicazioni principali",
+      "b": "**Emorragia** dal peduncolo ovarico o dall'utero (la più grave, nelle prime ore).\n\n**Ovaio residuo**: un pezzetto lasciato produce ormoni, la cagna torna \"in calore\".\n\n**Legatura dell'uretere** per errore.\n\n**Incontinenza** da sfintere negli anni successivi, soprattutto nelle cagne grandi."
+     },
+     {
+      "t": "learn",
+      "h": "Il peduncolo che scivola",
+      "b": "Un peduncolo legato male può **scivolare** quando si lascia andare: l'arteria ovarica si ritrae in profondità vicino al rene e sanguina.\n\nPrima di lasciarlo, si **controlla** che non sanguini tenendolo con una pinza."
+     },
+     {
+      "t": "tf",
+      "q": "Una cagna sterilizzata che mostra calore mesi dopo può avere un ovaio residuo.",
+      "a": true,
+      "why": "È la sindrome dell'ovaio residuo: si conferma con esami ormonali e si rimuove il tessuto."
+     },
+     {
+      "t": "mc",
+      "q": "Cagna sterilizzata 3 ore fa: mucose pallide, tachicardia, addome che si gonfia. Cosa sospetti?",
+      "o": [
+       "Emorragia da un peduncolo",
+       "Dolore normale",
+       "Reazione al cibo"
+      ],
+      "a": 0,
+      "why": "Segni di shock con addome che si distende dopo la sterilizzazione indicano emorragia interna."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Ovariectomia",
+        "Solo ovaie"
+       ],
+       [
+        "Ovarioisterectomia",
+        "Ovaie e utero"
+       ],
+       [
+        "Legamento sospensore",
+        "Tiene l'ovaio in alto"
+       ],
+       [
+        "Calore dopo la sterilizzazione",
+        "Ovaio residuo"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Castrazione del cane e del gatto",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Nel cane",
+      "b": "Nel cane si fa di solito un'incisione **davanti allo scroto** (prescrotale). Si spinge il testicolo in avanti e lo si estrae.\n\n**Tecnica chiusa**: la tunica vaginale non si apre. **Tecnica aperta**: si apre la tunica e si legano separatamente vasi e dotto. Si legano **funicolo** e vasi con legature sicure."
+     },
+     {
+      "t": "learn",
+      "h": "Nel gatto",
+      "b": "Nel gatto si incide **direttamente sullo scroto**, una piccola incisione per testicolo, che si lascia **aperta** a guarire da sola.\n\nIl funicolo spesso si lega **annodando il dotto con i vasi** o con un nodo su sé stesso, senza filo."
+     },
+     {
+      "t": "mc",
+      "q": "Nel gatto le incisioni dello scroto dopo la castrazione di solito...",
+      "o": [
+       "Si lasciano aperte a guarire da sole",
+       "Si suturano con punti intradermici",
+       "Si chiudono con colla sempre"
+      ],
+      "a": 0,
+      "why": "Sono piccole e guariscono bene per seconda intenzione, permettendo il drenaggio."
+     },
+     {
+      "t": "learn",
+      "h": "Complicazioni",
+      "b": "**Ematoma scrotale** nel cane: lo scroto si riempie di sangue, gonfio e viola. Si riduce con freddo e riposo; nei casi gravi si toglie lo scroto.\n\n**Emorragia** dal funicolo (rara, ma grave).\n\n**Leccamento** della ferita: si usa il **collare** o una maglietta."
+     },
+     {
+      "t": "learn",
+      "h": "Quando castrare?",
+      "b": "Il momento migliore è **discusso**: in alcune razze grandi la castrazione molto precoce è stata associata a più problemi **articolari** (crociato, displasia) e ad alcuni **tumori**.\n\nLa decisione si fa **caso per caso**, considerando razza, sesso, stile di vita."
+     },
+     {
+      "t": "tf",
+      "q": "Nel cane la castrazione si fa sempre incidendo direttamente sullo scroto come nel gatto.",
+      "a": false,
+      "why": "Nel cane l'incisione è di solito prescrotale: lo scroto del cane è sensibile e si infiamma facilmente."
+     },
+     {
+      "t": "mc",
+      "q": "Cane castrato ieri con scroto viola e gonfio, ma in buone condizioni generali. Cosa è più probabile?",
+      "o": [
+       "Ematoma scrotale",
+       "Ernia inguinale",
+       "Tumore"
+      ],
+      "a": 0,
+      "why": "L'ematoma scrotale è la complicazione più comune; si gestisce spesso con riposo e freddo."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Incisione prescrotale",
+        "Cane"
+       ],
+       [
+        "Incisioni scrotali lasciate aperte",
+        "Gatto"
+       ],
+       [
+        "Tecnica chiusa",
+        "Tunica vaginale non aperta"
+       ],
+       [
+        "Scroto viola e gonfio",
+        "Ematoma scrotale"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Piometra: la chirurgia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Un'urgenza",
+      "b": "La **piometra** è un utero pieno di **pus**, di solito nella cagna intera anziana, **qualche settimana dopo il calore**.\n\nIl trattamento di scelta è la **ovarioisterectomia** dopo una rapida **stabilizzazione**: fluidi, antibiotici, correzione di glicemia ed elettroliti."
+     },
+     {
+      "t": "learn",
+      "h": "Aperta o chiusa",
+      "b": "**Aperta**: la cervice è aperta, esce pus dalla vulva. Di solito la cagna sta un po' meglio.\n\n**Chiusa**: niente perdite, l'utero si **riempie** e può **rompersi**. Più pericolosa, con più rischio di sepsi."
+     },
+     {
+      "t": "mc",
+      "q": "Quale forma di piometra è più pericolosa?",
+      "o": [
+       "Chiusa",
+       "Aperta",
+       "Sono uguali"
+      ],
+      "a": 0,
+      "why": "Nella forma chiusa il pus non esce: l'utero si distende e rischia di rompersi, con sepsi."
+     },
+     {
+      "t": "learn",
+      "h": "La chirurgia con delicatezza",
+      "b": "L'utero con la piometra è **grande e fragile**: si maneggia con molta delicatezza, si **solleva** invece di tirare, si isola con **garze** umide per non contaminare l'addome.\n\nSe l'utero si rompe, si **lava abbondantemente** l'addome."
+     },
+     {
+      "t": "learn",
+      "h": "Il moncone",
+      "b": "Il **corpo dell'utero** si lega **vicino alla cervice**, rimuovendo quanto più tessuto infetto possibile. Si evita di far uscire pus nell'addome."
+     },
+     {
+      "t": "tf",
+      "q": "Nella piometra chiusa la terapia medica è sempre preferibile alla chirurgia.",
+      "a": false,
+      "why": "La chirurgia resta la scelta più sicura; la terapia medica si valuta in casi selezionati di piometra aperta in cagne da riproduzione."
+     },
+     {
+      "t": "learn",
+      "h": "Dopo",
+      "b": "Si monitorano **sepsi**, funzione **renale** (la piometra può causare danno ai reni), **glicemia**, **pressione** e produzione di urina.\n\nLe tossine dei batteri (**E. coli**) riducono la capacità dei reni di concentrare: per questo la cagna beve tanto."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Piometra aperta",
+        "Pus dalla vulva"
+       ],
+       [
+        "Piometra chiusa",
+        "Rischio di rottura"
+       ],
+       [
+        "E. coli",
+        "Batterio più comune"
+       ],
+       [
+        "Garze umide",
+        "Isolare l'utero"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Cistotomia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Quando si fa",
+      "b": "La **cistotomia** è l'apertura della **vescica**. Si fa per togliere **calcoli** che non si sciolgono con la dieta (ossalati), biopsie, e in alcuni casi per masse."
+     },
+     {
+      "t": "learn",
+      "h": "Dove incidere",
+      "b": "Si incide di solito sulla parte **ventrale** o **dorsale** della vescica, lontano dal **trigono** (dove entrano gli ureteri ed esce l'uretra).\n\nSi isola la vescica con **garze** umide e si mettono punti di **sospensione** per tenerla."
+     },
+     {
+      "t": "mc",
+      "q": "Perché l'incisione si fa lontano dal trigono della vescica?",
+      "o": [
+       "Per non danneggiare gli sbocchi degli ureteri e l'uretra",
+       "Perché è più veloce",
+       "Non ha importanza"
+      ],
+      "a": 0,
+      "why": "Lì ci sono strutture delicate; un danno può bloccare il flusso dell'urina."
+     },
+     {
+      "t": "learn",
+      "h": "Non dimenticare l'uretra",
+      "b": "Dopo aver tolto i calcoli dalla vescica, si **lava l'uretra** facendo scorrere liquido con un catetere, **in tutte e due le direzioni**.\n\nUn piccolo calcolo dimenticato nell'uretra può causare un'ostruzione dopo l'intervento."
+     },
+     {
+      "t": "learn",
+      "h": "La lastra dopo",
+      "b": "Si fa una **radiografia dopo l'intervento** per controllare che **tutti i calcoli** siano stati tolti. Calcoli residui si trovano in una percentuale non trascurabile dei casi."
+     },
+     {
+      "t": "tf",
+      "q": "Dopo una cistotomia per calcoli è utile una radiografia di controllo.",
+      "a": true,
+      "why": "Serve a verificare che non siano rimasti calcoli in vescica o uretra."
+     },
+     {
+      "t": "learn",
+      "h": "La sutura",
+      "b": "La vescica **guarisce molto in fretta** (raggiunge la resistenza normale in circa 2-3 settimane). Si chiude con un **filo riassorbibile monofilamento**, in uno o due strati, **senza entrare nel lume** se possibile: i fili nel lume possono diventare il nucleo di nuovi calcoli."
+     },
+     {
+      "t": "mc",
+      "q": "Perché si evita di lasciare fili non riassorbibili dentro il lume della vescica?",
+      "o": [
+       "Possono diventare il nucleo per nuovi calcoli",
+       "Sono troppo costosi",
+       "Si sciolgono troppo presto"
+      ],
+      "a": 0,
+      "why": "I minerali si depositano sul filo e formano nuovi calcoli."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Trigono",
+        "Ureteri e uretra"
+       ],
+       [
+        "Lavaggio dell'uretra",
+        "Non lasciare calcoli"
+       ],
+       [
+        "Lastra post-operatoria",
+        "Controllo dei calcoli residui"
+       ],
+       [
+        "Filo nel lume",
+        "Nucleo di nuovi calcoli"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Corpi estranei gastrointestinali: la chirurgia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Stomaco o intestino",
+      "b": "Un **corpo estraneo** nello **stomaco** a volte si toglie con l'**endoscopia**, senza aprire l'addome.\n\nSe è nell'**intestino**, o troppo grande, o è un **corpo estraneo lineare**, serve la **chirurgia**."
+     },
+     {
+      "t": "learn",
+      "h": "La gastrotomia",
+      "b": "Si apre lo stomaco in una zona **poco vascolarizzata** tra la grande e la piccola curvatura. Si **isola** con garze per evitare contaminazione dell'addome.\n\nLo stomaco ha una buona irrorazione e **guarisce bene**: la deiscenza è rara."
+     },
+     {
+      "t": "mc",
+      "q": "Rispetto all'intestino, la sutura dello stomaco ha...",
+      "o": [
+       "Rischio di deiscenza più basso",
+       "Rischio più alto",
+       "Lo stesso rischio sempre"
+      ],
+      "a": 0,
+      "why": "Lo stomaco ha parete spessa e ottima irrorazione: la deiscenza è rara."
+     },
+     {
+      "t": "learn",
+      "h": "Il corpo estraneo lineare",
+      "b": "Un **filo** ancorato (sotto la lingua o nel piloro) fa **arricciare** l'intestino. Si **taglia prima** l'ancoraggio (sotto la lingua nel gatto).\n\nIn chirurgia si fanno spesso **più enterotomie** o si usa un **catetere** a cui si attacca il filo per farlo uscire. Il filo può **tagliare** il bordo dell'intestino lungo il mesentere e causare perforazioni."
+     },
+     {
+      "t": "learn",
+      "h": "Controllare tutto",
+      "b": "Una volta aperto l'addome, si esplora **tutto l'intestino** dallo stomaco al retto: ci possono essere **più corpi estranei**.\n\nSi valuta la **vitalità** di ogni tratto (colore, movimento, sanguinamento al taglio)."
+     },
+     {
+      "t": "tf",
+      "q": "Nel gatto con filo sotto la lingua, prima dell'intervento si taglia il filo alla base della lingua.",
+      "a": true,
+      "why": "Libera l'ancoraggio e riduce la tensione sull'intestino."
+     },
+     {
+      "t": "learn",
+      "h": "La copertura con l'omento",
+      "b": "Dopo la sutura dell'intestino si avvolge spesso la zona con l'**omento** (omentalizzazione) o con un'ansa vicina (serosal patch): portano **vasi** e aiutano la tenuta."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Endoscopia",
+        "Corpo estraneo nello stomaco"
+       ],
+       [
+        "Gastrotomia",
+        "Apertura dello stomaco"
+       ],
+       [
+        "Filo sotto la lingua",
+        "Ancoraggio del corpo estraneo lineare"
+       ],
+       [
+        "Omentalizzazione",
+        "Protegge la sutura intestinale"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Torsione gastrica: la gastropessi",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cosa si fa in chirurgia",
+      "b": "Nella **torsione gastrica (GDV)**, dopo la stabilizzazione e la **decompressione**, in chirurgia:\n\n1. Si **riposiziona** lo stomaco.\n\n2. Si valuta la **vitalità** dello stomaco e della **milza**.\n\n3. Si fa la **gastropessi**, per evitare che si ritorca."
+     },
+     {
+      "t": "learn",
+      "h": "La gastropessi",
+      "b": "Si **fissa** la parete dello stomaco (zona del **piloro**, antro) alla parete **destra** dell'addome, creando un'aderenza permanente.\n\nLa tecnica più usata è la **gastropessi incisionale**. Senza gastropessi, la torsione **ritorna** nella maggior parte dei cani."
+     },
+     {
+      "t": "mc",
+      "q": "A quale lato della parete addominale si fissa lo stomaco nella gastropessi?",
+      "o": [
+       "Destro",
+       "Sinistro",
+       "Allo sterno"
+      ],
+      "a": 0,
+      "why": "Il piloro si fissa a destra, nella sua posizione normale, per impedire la rotazione."
+     },
+     {
+      "t": "learn",
+      "h": "La parete dello stomaco",
+      "b": "Se una parte dello stomaco è **grigia, nera, sottile** e non sanguina, è **necrotica**: va tolta (**gastrectomia parziale**) o invaginata.\n\nLa zona più colpita è il **fondo** lungo la grande curvatura. La necrosi gastrica **peggiora la prognosi**."
+     },
+     {
+      "t": "learn",
+      "h": "La gastropessi preventiva",
+      "b": "Nelle razze ad alto rischio (**Alano**, Setter, Pastore tedesco, San Bernardo...) si può fare una **gastropessi preventiva**, spesso durante la sterilizzazione o in **laparoscopia**.\n\nNon evita la dilatazione, ma riduce molto il rischio di **torsione**."
+     },
+     {
+      "t": "tf",
+      "q": "La gastropessi preventiva impedisce del tutto che lo stomaco si dilati di gas.",
+      "a": false,
+      "why": "Previene la torsione, non la dilatazione: il cane può ancora gonfiarsi, ma molto meno a rischio di torcersi."
+     },
+     {
+      "t": "mc",
+      "q": "Alano giovane da sterilizzare, i proprietari chiedono come ridurre il rischio di torsione. Cosa proponi?",
+      "o": [
+       "Gastropessi preventiva",
+       "Dieta con un solo pasto enorme",
+       "Nulla"
+      ],
+      "a": 0,
+      "why": "Nell'Alano il rischio di GDV è molto alto; la gastropessi preventiva lo riduce molto."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Gastropessi incisionale",
+        "Fissare lo stomaco a destra"
+       ],
+       [
+        "Parete grigia e sottile",
+        "Necrosi"
+       ],
+       [
+        "Alano",
+        "Razza ad alto rischio"
+       ],
+       [
+        "Laparoscopia",
+        "Gastropessi preventiva poco invasiva"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Splenectomia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Quando si toglie la milza",
+      "b": "**Masse** della milza (emangiosarcoma, ematomi, iperplasia), **torsione** della milza, **traumi** con rottura che sanguina.\n\nLa milza non è indispensabile: si vive bene senza."
+     },
+     {
+      "t": "learn",
+      "h": "Come si fa",
+      "b": "Si **legano** i vasi che vanno alla milza lungo l'**ilo**, vicino all'organo, oppure si legano i vasi principali più a monte. Oggi si usano spesso **dispositivi di sigillatura** dei vasi (energia bipolare) che rendono l'intervento più rapido.\n\nAttenzione a **non legare** i vasi che vanno allo **stomaco** (arterie gastriche brevi e gastroepiploica sinistra se possibile) e al **pancreas**."
+     },
+     {
+      "t": "mc",
+      "q": "Durante la splenectomia, perché si cerca di preservare i vasi gastrici brevi quando possibile?",
+      "o": [
+       "Portano sangue allo stomaco",
+       "Sono i vasi della milza",
+       "Non servono a nulla"
+      ],
+      "a": 0,
+      "why": "Legarli inutilmente può ridurre l'irrorazione del fondo dello stomaco."
+     },
+     {
+      "t": "learn",
+      "h": "Maneggiare con cura",
+      "b": "Una milza con una **massa** si rompe facilmente: si **solleva** sostenendola con le mani, non si tira dalla massa.\n\nSe si sospetta emangiosarcoma si **ispeziona** anche fegato, omento e mesentere per metastasi."
+     },
+     {
+      "t": "learn",
+      "h": "Dopo l'intervento",
+      "b": "Le **aritmie ventricolari** sono comuni nelle 24-48 ore dopo una splenectomia, soprattutto se c'era un'emorragia: si monitora l'**ECG**.\n\nSi controllano anche **ematocrito** e pressione."
+     },
+     {
+      "t": "tf",
+      "q": "Dopo una splenectomia le aritmie ventricolari sono una complicazione frequente da monitorare.",
+      "a": true,
+      "why": "Si osservano spesso nel post-operatorio, soprattutto dopo emoaddome."
+     },
+     {
+      "t": "mc",
+      "q": "Cosa invii sempre al laboratorio dopo aver tolto una milza con una massa?",
+      "o": [
+       "Campioni per l'istologia (meglio tutta la massa o più zone)",
+       "Nulla",
+       "Solo il sangue"
+      ],
+      "a": 0,
+      "why": "Serve a distinguere benigno da maligno e a decidere la prognosi e la terapia."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Ilo splenico",
+        "Dove si legano i vasi"
+       ],
+       [
+        "Massa splenica",
+        "Si solleva senza tirare"
+       ],
+       [
+        "Aritmie ventricolari",
+        "Dopo l'intervento"
+       ],
+       [
+        "Istologia",
+        "Benigno o maligno"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Masse cutanee: margini chirurgici",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Prima sapere cos'è",
+      "b": "Prima di togliere una massa della pelle si fa la **citologia** (o la biopsia). Il tipo di tumore decide **quanto tessuto sano** togliere intorno: i **margini**.\n\nTogliere \"solo il nodulo\" un tumore maligno porta spesso a **recidive**."
+     },
+     {
+      "t": "learn",
+      "h": "Margini laterali e profondi",
+      "b": "**Margini laterali**: quanti centimetri di pelle sana intorno.\n\n**Margine profondo**: si toglie anche uno **strato di tessuto** sotto (per esempio una fascia muscolare), che fa da barriera.\n\nPer il **mastocitoma** di basso grado spesso si usano **2 cm** laterali e **un piano fasciale** profondo; per i **sarcomi dei tessuti molli** di solito **3 cm** e un piano fasciale."
+     },
+     {
+      "t": "mc",
+      "q": "Per un sarcoma dei tessuti molli, che margini si raccomandano di solito?",
+      "o": [
+       "Circa 3 cm laterali e un piano fasciale profondo",
+       "2 mm",
+       "Nessun margine"
+      ],
+      "a": 0,
+      "why": "I sarcomi hanno \"tentacoli\" microscopici: servono margini ampi."
+     },
+     {
+      "t": "learn",
+      "h": "La prima chirurgia è la migliore",
+      "b": "La **prima** chirurgia ha le migliori probabilità di togliere tutto. Dopo una chirurgia incompleta il tessuto è cicatrizzato e **contaminato** dalle cellule: il secondo intervento deve essere più **ampio**.\n\nPer questo si pianifica bene **prima**."
+     },
+     {
+      "t": "learn",
+      "h": "Marcare i margini",
+      "b": "Dopo l'asportazione si possono colorare i **bordi** del pezzo con **inchiostro** apposito: il patologo vede se le cellule tumorali arrivano al bordo.\n\nIl referto dice se i margini sono **puliti** (e a quanti mm) o **infiltrati**."
+     },
+     {
+      "t": "tf",
+      "q": "Se un mastocitoma è stato tolto con margini infiltrati, si può proporre una nuova chirurgia più ampia o la radioterapia.",
+      "a": true,
+      "why": "Il tumore residuo può ricrescere: si interviene di nuovo o si usa la radioterapia."
+     },
+     {
+      "t": "mc",
+      "q": "Cosa sono i margini \"infiltrati\" nel referto istologico?",
+      "o": [
+       "Le cellule tumorali arrivano al bordo del pezzo tolto",
+       "Il tumore è benigno",
+       "I punti sono infetti"
+      ],
+      "a": 0,
+      "why": "Significa che probabilmente sono rimaste cellule tumorali nel paziente."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Citologia prima",
+        "Pianificare i margini"
+       ],
+       [
+        "Piano fasciale",
+        "Margine profondo"
+       ],
+       [
+        "Inchiostro sui bordi",
+        "Valutare i margini"
+       ],
+       [
+        "Margini infiltrati",
+        "Rischio di recidiva"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Mastectomia",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "I tipi",
+      "b": "**Nodulectomia**: solo il nodulo (per noduli piccoli, mobili, probabilmente benigni).\n\n**Mastectomia semplice**: una mammella.\n\n**Mastectomia regionale**: più mammelle vicine, che condividono vasi e linfatici.\n\n**Mastectomia unilaterale (catena)**: tutte le mammelle di un lato."
+     },
+     {
+      "t": "learn",
+      "h": "Nel gatto",
+      "b": "Nella **gatta** quasi tutti i tumori mammari sono **maligni**. Si consiglia la **mastectomia unilaterale** (o bilaterale in due tempi) anche per un nodulo piccolo: riduce le **recidive** locali.\n\nLa dimensione del tumore è un importante fattore prognostico: **sotto 2 cm** prognosi migliore."
+     },
+     {
+      "t": "mc",
+      "q": "Gatta con un nodulo mammario di 1 cm. Quale chirurgia è consigliata di solito?",
+      "o": [
+       "Mastectomia della catena (unilaterale)",
+       "Solo nodulectomia",
+       "Nessuna, controllare"
+      ],
+      "a": 0,
+      "why": "Nella gatta i tumori sono quasi sempre maligni: si toglie l'intera catena per ridurre le recidive."
+     },
+     {
+      "t": "learn",
+      "h": "I linfonodi",
+      "b": "Le mammelle drenano verso i **linfonodi ascellari** (davanti) e **inguinali** (dietro). Il linfonodo **inguinale** si toglie di solito insieme alla quarta-quinta mammella.\n\nI linfonodi si esaminano per la **stadiazione**."
+     },
+     {
+      "t": "learn",
+      "h": "Prima della chirurgia",
+      "b": "**Radiografie** (o TC) del **torace** per cercare metastasi, esame dei linfonodi. Se si fa la mastectomia in una cagna intera, spesso si fa anche la **sterilizzazione**."
+     },
+     {
+      "t": "tf",
+      "q": "Prima di una mastectomia per tumore si cercano metastasi nel torace.",
+      "a": true,
+      "why": "Le metastasi polmonari cambiano la prognosi e la scelta."
+     },
+     {
+      "t": "learn",
+      "h": "Il carcinoma infiammatorio",
+      "b": "Il **carcinoma mammario infiammatorio** si presenta come una zona **calda, rossa, gonfia e dolente**, simile a una mastite.\n\nHa una prognosi **molto grave** e la chirurgia di solito **non è indicata**."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Nodulectomia",
+        "Solo il nodulo"
+       ],
+       [
+        "Mastectomia unilaterale",
+        "Tutta la catena di un lato"
+       ],
+       [
+        "Linfonodo inguinale",
+        "Drenaggio delle mammelle posteriori"
+       ],
+       [
+        "Carcinoma infiammatorio",
+        "Di solito non si opera"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Chirurgia delle vie aeree dei brachicefali",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "La BOAS",
+      "b": "La **sindrome ostruttiva delle vie aeree dei brachicefali** (BOAS) colpisce Bulldog francesi e inglesi, Carlini e altri: **narici strette**, **palato molle** lungo e spesso, **turbinati** che crescono verso la gola, **eversione dei sacculi laringei**, collasso laringeo."
+     },
+     {
+      "t": "learn",
+      "h": "Le chirurgie",
+      "b": "**Allargare le narici** (rinoplastica, spesso tagliando un cuneo dell'ala nasale).\n\n**Accorciare il palato molle** (stafilectomia o palatoplastica): si porta il bordo circa all'altezza della **punta dell'epiglottide**.\n\n**Rimuovere i sacculi** laringei evertiti, se presenti."
+     },
+     {
+      "t": "mc",
+      "q": "Nella stafilectomia, fino a dove si accorcia di solito il palato molle?",
+      "o": [
+       "Circa alla punta dell'epiglottide",
+       "Fino al palato duro",
+       "Non si accorcia mai"
+      ],
+      "a": 0,
+      "why": "Così il palato non ostruisce la laringe ma non si crea reflusso nel naso."
+     },
+     {
+      "t": "learn",
+      "h": "Prima è meglio",
+      "b": "Le vie aeree ostruite creano una **pressione negativa** forte che peggiora con il tempo (collasso laringeo). Operare **presto** (spesso già da giovani) dà risultati migliori."
+     },
+     {
+      "t": "learn",
+      "h": "Dopo l'intervento",
+      "b": "Il gonfiore della gola può causare **ostruzione** nelle prime ore: si monitora attentamente, si estuba **tardi**, a volte si usano **cortisonici**, e si è pronti a una **tracheostomia** temporanea.\n\nIl **rigurgito** e la **polmonite ab ingestis** sono altre complicazioni da controllare."
+     },
+     {
+      "t": "tf",
+      "q": "Dopo la chirurgia dei brachicefali il gonfiore può causare un'ostruzione nelle prime ore.",
+      "a": true,
+      "why": "Per questo si monitora da vicino e si prepara il materiale per una tracheostomia."
+     },
+     {
+      "t": "mc",
+      "q": "Perché i risultati sono migliori se il brachicefalo viene operato da giovane?",
+      "o": [
+       "Perché la malattia peggiora nel tempo con collasso della laringe",
+       "Perché i giovani non sentono dolore",
+       "Non è vero"
+      ],
+      "a": 0,
+      "why": "La pressione negativa cronica deforma le strutture della laringe."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Rinoplastica",
+        "Allargare le narici"
+       ],
+       [
+        "Stafilectomia",
+        "Accorciare il palato"
+       ],
+       [
+        "Sacculi evertiti",
+        "Si rimuovono"
+       ],
+       [
+        "Tracheostomia temporanea",
+        "Emergenza post-operatoria"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ernie: ombelicale, inguinale, perineale",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è un'ernia",
+      "b": "Un'**ernia** è quando organi o grasso escono attraverso un'**apertura** nella parete (anello erniario).\n\nUn'ernia è **riducibile** se si può spingere dentro; è **incarcerata** se è bloccata fuori; è **strozzata** se il sangue non arriva più: è un'**urgenza**."
+     },
+     {
+      "t": "learn",
+      "h": "Ombelicale",
+      "b": "Molto comune nei **cuccioli**. Le ernie piccole con solo grasso spesso **non danno problemi** e si chiudono durante la sterilizzazione.\n\nLe ernie grandi si riparano chiudendo l'**anello** dopo aver riposizionato il contenuto. Ha una componente **ereditaria**."
+     },
+     {
+      "t": "learn",
+      "h": "Inguinale",
+      "b": "Più frequente nelle **femmine** intere di mezza età. Può contenere **utero** (anche gravido!), **vescica**, intestino.\n\nSi ripara chiudendo il **canale inguinale**, facendo attenzione a vasi e nervi che passano."
+     },
+     {
+      "t": "mc",
+      "q": "Cagna intera con un gonfiore nell'inguine che contiene l'utero. Che ernia è?",
+      "o": [
+       "Inguinale",
+       "Ombelicale",
+       "Perineale"
+      ],
+      "a": 0,
+      "why": "L'ernia inguinale nella cagna può contenere l'utero."
+     },
+     {
+      "t": "learn",
+      "h": "Perineale",
+      "b": "Tipica del **cane maschio intero anziano**. I muscoli ai lati dell'ano si indeboliscono e il **retto** si piega, a volte entrano **vescica** o **prostata**.\n\nSegni: gonfiore a lato dell'**ano**, **stitichezza**, sforzo. Se la vescica entra nell'ernia, il cane **non può urinare**: urgenza."
+     },
+     {
+      "t": "tf",
+      "q": "La castrazione insieme alla riparazione dell'ernia perineale aiuta a ridurre le recidive.",
+      "a": true,
+      "why": "Gli ormoni maschili sono associati all'indebolimento dei muscoli perineali e alla prostata grande."
+     },
+     {
+      "t": "mc",
+      "q": "Cane maschio intero di 10 anni con gonfiore a lato dell'ano, si sforza e non urina da ieri. Cosa sospetti?",
+      "o": [
+       "Ernia perineale con vescica retroflessa",
+       "Ascesso delle sacche anali",
+       "Normale"
+      ],
+      "a": 0,
+      "why": "La vescica nell'ernia si piega e blocca l'uretra: urgenza da decomprimere."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Ombelicale",
+        "Cuccioli"
+       ],
+       [
+        "Inguinale",
+        "Femmine intere di mezza età"
+       ],
+       [
+        "Perineale",
+        "Maschi interi anziani"
+       ],
+       [
+        "Ernia strozzata",
+        "Urgenza"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Lussazione di rotula",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è",
+      "b": "La **rotula** scorre in un solco del femore (la **troclea**). Nella **lussazione** esce dal solco.\n\nLa forma **mediale** (verso l'interno) è la più comune, soprattutto nei **cani piccoli** (Chihuahua, Yorkshire, Barboncino toy, Pomerania). La **laterale** è più frequente nei cani grandi."
+     },
+     {
+      "t": "learn",
+      "h": "I gradi",
+      "b": "**Grado 1**: si può lussare con le dita ma torna da sola.\n\n**Grado 2**: esce da sola a volte (il cane **salta** un passo) e rientra.\n\n**Grado 3**: è quasi sempre fuori, ma si può rimettere a posto.\n\n**Grado 4**: sempre fuori e **non si rimette**; l'arto è deformato."
+     },
+     {
+      "t": "mc",
+      "q": "Barboncino toy che ogni tanto corre su tre zampe per qualche passo e poi riprende normale. Grado più probabile?",
+      "o": [
+       "Grado 2",
+       "Grado 4",
+       "Grado 1 solo con le dita"
+      ],
+      "a": 0,
+      "why": "La rotula esce e rientra spontaneamente: tipico del grado 2."
+     },
+     {
+      "t": "learn",
+      "h": "Quando operare",
+      "b": "Si opera di solito quando c'è **zoppia** o dolore, o nei **gradi più alti**, soprattutto nei giovani in crescita (per evitare deformità).\n\nIl **grado 1** senza sintomi di solito non si opera."
+     },
+     {
+      "t": "learn",
+      "h": "Le tecniche",
+      "b": "Spesso si combinano più tecniche:\n\n**Trocleoplastica**: si **approfondisce** il solco.\n\n**Trasposizione della cresta tibiale**: si sposta il punto in cui si attacca il tendine, per allinearlo.\n\n**Riequilibrio dei tessuti molli**: si stringe la capsula da un lato e si allenta dall'altro."
+     },
+     {
+      "t": "tf",
+      "q": "Nella lussazione di rotula mediale si allinea l'apparato estensore spostando la cresta tibiale.",
+      "a": true,
+      "why": "La trasposizione della cresta tibiale corregge il tiro del tendine che spinge la rotula fuori."
+     },
+     {
+      "t": "mc",
+      "q": "Cosa fa la trocleoplastica?",
+      "o": [
+       "Approfondisce il solco in cui scorre la rotula",
+       "Toglie la rotula",
+       "Fissa il ginocchio"
+      ],
+      "a": 0,
+      "why": "Un solco più profondo trattiene meglio la rotula."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Grado 1",
+        "Esce solo con le dita"
+       ],
+       [
+        "Grado 4",
+        "Sempre fuori, non si rimette"
+       ],
+       [
+        "Trocleoplastica",
+        "Solco più profondo"
+       ],
+       [
+        "Cani piccoli",
+        "Lussazione mediale"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Rottura del crociato",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Il legamento crociato craniale",
+      "b": "Il **legamento crociato craniale** impedisce alla **tibia** di scivolare **in avanti** rispetto al femore.\n\nNel cane di solito si rompe per una **degenerazione lenta**, non per un singolo trauma come nell'uomo. Spesso si rompe anche quello dell'**altra zampa** negli anni successivi."
+     },
+     {
+      "t": "learn",
+      "h": "I test",
+      "b": "**Test del cassetto**: si tiene il femore con una mano e la tibia con l'altra e si spinge la tibia in avanti: se si muove, il legamento è rotto.\n\n**Test di compressione tibiale**: si flette la caviglia tenendo fermo il ginocchio e si sente la tibia avanzare.\n\nNei cani grandi e tesi serve a volte la **sedazione**."
+     },
+     {
+      "t": "mc",
+      "q": "Il test del cassetto positivo indica...",
+      "o": [
+       "Rottura del legamento crociato craniale",
+       "Lussazione della rotula",
+       "Displasia dell'anca"
+      ],
+      "a": 0,
+      "why": "Lo scivolamento della tibia in avanti è il segno della rottura del crociato."
+     },
+     {
+      "t": "learn",
+      "h": "Il menisco",
+      "b": "Spesso la rottura del crociato danneggia anche il **menisco mediale**. Il cane zoppica di più, a volte si sente un **\"clic\"**.\n\nIn chirurgia si **ispeziona** sempre il menisco e si toglie la parte rotta."
+     },
+     {
+      "t": "learn",
+      "h": "Le tecniche",
+      "b": "**TPLO** (osteotomia di livellamento del piatto tibiale): si taglia e ruota la parte alta della tibia per rendere il piatto più piano, così la tibia **non scivola** più. Molto usata nei cani grandi.\n\n**TTA**: si avanza la cresta tibiale.\n\n**Sutura extracapsulare** (laterale): un filo robusto al di fuori dell'articolazione, usata spesso nei **cani piccoli**."
+     },
+     {
+      "t": "tf",
+      "q": "Nel cane il crociato si rompe quasi sempre per un unico trauma violento come negli sportivi umani.",
+      "a": false,
+      "why": "Nella maggior parte dei cani è una degenerazione progressiva del legamento."
+     },
+     {
+      "t": "mc",
+      "q": "Labrador di 40 kg con rottura del crociato. Quale tecnica è tra le più usate?",
+      "o": [
+       "TPLO",
+       "Nessuna, solo bendaggio",
+       "Amputazione"
+      ],
+      "a": 0,
+      "why": "Nei cani grandi la TPLO dà buoni risultati e un rapido ritorno alla funzione."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Test del cassetto",
+        "Tibia che scivola avanti"
+       ],
+       [
+        "Menisco mediale",
+        "Spesso danneggiato insieme"
+       ],
+       [
+        "TPLO",
+        "Livellare il piatto tibiale"
+       ],
+       [
+        "Sutura extracapsulare",
+        "Cani piccoli"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Fratture: principi di fissazione",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "L'obiettivo",
+      "b": "Per guarire una frattura serve:\n\n**Allineamento** corretto.\n\n**Stabilità** sufficiente.\n\nBuona **irrorazione** dei tessuti (non distruggere i tessuti molli).\n\nPermettere un **ritorno precoce** all'uso dell'arto."
+     },
+     {
+      "t": "learn",
+      "h": "Le forze",
+      "b": "Un osso rotto è sottoposto a forze di **piegamento**, **torsione**, **compressione** e **trazione**.\n\nOgni sistema di fissazione neutralizza alcune forze meglio di altre: per esempio un **chiodo** nel midollo resiste bene al piegamento ma **poco alla torsione**."
+     },
+     {
+      "t": "mc",
+      "q": "Quale forza un chiodo endomidollare da solo neutralizza male?",
+      "o": [
+       "Torsione",
+       "Piegamento",
+       "Nessuna"
+      ],
+      "a": 0,
+      "why": "Il chiodo rotondo gira nel canale: va combinato con altri sistemi per controllare la rotazione."
+     },
+     {
+      "t": "learn",
+      "h": "I sistemi",
+      "b": "**Placche e viti**: molto stabili, per molte fratture.\n\n**Chiodi endomidollari**: spesso combinati con **cerchiaggi** o fissatori.\n\n**Fissatori esterni**: barre fuori dalla pelle collegate a chiodi nell'osso. Utili in fratture **aperte** o infette.\n\n**Bendaggi e gessi**: solo per fratture **stabili** sotto gomito e ginocchio, soprattutto nei giovani."
+     },
+     {
+      "t": "learn",
+      "h": "La fissazione biologica",
+      "b": "Nelle fratture **comminute** (molti frammenti) oggi si preferisce spesso **non ricostruire** ogni pezzo: si fa un **ponte** (placca o chiodo) sopra la frattura, allineando gli estremi, senza toccare i frammenti.\n\nQuesto preserva il **sangue** e guarisce più velocemente."
+     },
+     {
+      "t": "tf",
+      "q": "Un gesso è adatto a una frattura del femore.",
+      "a": false,
+      "why": "Bendaggi e gessi non immobilizzano bene le ossa sopra gomito e ginocchio (omero e femore)."
+     },
+     {
+      "t": "mc",
+      "q": "Frattura aperta e contaminata della tibia. Quale sistema è spesso preferito?",
+      "o": [
+       "Fissatore esterno",
+       "Solo bendaggio",
+       "Gesso"
+      ],
+      "a": 0,
+      "why": "Il fissatore esterno lascia accessibile la ferita e mette poco metallo nella zona contaminata."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Chiodo endomidollare",
+        "Resiste al piegamento"
+       ],
+       [
+        "Fissatore esterno",
+        "Fratture aperte"
+       ],
+       [
+        "Placca a ponte",
+        "Fissazione biologica"
+       ],
+       [
+        "Gesso",
+        "Solo sotto gomito e ginocchio"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Amputazione dell'arto",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Quando",
+      "b": "Si amputa un arto per **tumori** (osteosarcoma), **traumi** gravissimi, **infezioni** non controllabili, paralisi permanenti di un arto con lesioni ripetute.\n\nLa maggior parte dei cani e gatti si **adatta molto bene** a tre zampe, spesso in poche settimane."
+     },
+     {
+      "t": "learn",
+      "h": "Valutare prima",
+      "b": "Prima si valutano le altre zampe: **artrosi grave**, displasia, problemi neurologici, **obesità** possono rendere difficile camminare su tre zampe.\n\nSi spiega al proprietario cosa aspettarsi."
+     },
+     {
+      "t": "mc",
+      "q": "Cosa valuti prima di proporre l'amputazione di un arto posteriore?",
+      "o": [
+       "Le altre tre zampe, il peso e lo stato neurologico",
+       "Solo il colore del pelo",
+       "Niente"
+      ],
+      "a": 0,
+      "why": "Le altre zampe dovranno sostenere più carico: devono essere in buone condizioni."
+     },
+     {
+      "t": "learn",
+      "h": "Il livello",
+      "b": "**Anteriore**: si toglie di solito tutto l'arto **con la scapola**: il risultato è migliore estetico e funzionale.\n\n**Posteriore**: si toglie a livello dell'**anca** (disarticolazione) o della parte alta del **femore**. Per i tumori il livello deve essere lontano dal tumore."
+     },
+     {
+      "t": "learn",
+      "h": "Il dolore",
+      "b": "Si usa un'**analgesia multimodale**: oppioidi, **blocchi** locali, infusioni (lidocaina, ketamina), e spesso un **catetere** sulla ferita per l'anestetico locale.\n\nEsiste anche il **dolore dell'arto fantasma**: si previene con una buona analgesia prima e dopo."
+     },
+     {
+      "t": "tf",
+      "q": "La maggior parte dei cani e gatti si adatta bene a camminare su tre zampe.",
+      "a": true,
+      "why": "Soprattutto se le altre zampe sono sane e il peso è nella norma."
+     },
+     {
+      "t": "mc",
+      "q": "Nell'amputazione dell'arto anteriore si toglie di solito...",
+      "o": [
+       "Tutto l'arto con la scapola",
+       "Solo il piede",
+       "Solo l'avambraccio"
+      ],
+      "a": 0,
+      "why": "Togliere anche la scapola evita un moncone che si ferisce e dà un risultato migliore."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Anteriore",
+        "Con la scapola"
+       ],
+       [
+        "Posteriore",
+        "Anca o femore alto"
+       ],
+       [
+        "Catetere sulla ferita",
+        "Anestetico locale continuo"
+       ],
+       [
+        "Obesità",
+        "Rende più difficile l'adattamento"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ematoma auricolare",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Cos'è",
+      "b": "Il **padiglione** dell'orecchio si riempie di **sangue** tra la cartilagine e la pelle: diventa gonfio, molle e caldo.\n\nSuccede quasi sempre quando il cane o il gatto **scuote la testa** o si **gratta** forte: di solito per un'**otite** o allergia."
+     },
+     {
+      "t": "learn",
+      "h": "Trattare la causa",
+      "b": "La prima cosa è trattare la **causa**: **otite**, acari, corpi estranei. Altrimenti l'animale continua a scuotere e l'ematoma ritorna.\n\nSi fa sempre la **visita dell'orecchio** e la **citologia**."
+     },
+     {
+      "t": "mc",
+      "q": "Cane con ematoma auricolare. Cosa controlli sempre?",
+      "o": [
+       "Il condotto uditivo per un'otite",
+       "I denti",
+       "La coda"
+      ],
+      "a": 0,
+      "why": "L'otite è la causa più comune dello scuotimento della testa."
+     },
+     {
+      "t": "learn",
+      "h": "Le opzioni",
+      "b": "**Drenaggio** con ago o piccolo drenaggio, a volte con iniezione di **cortisone** nella cavità: meno invasivo ma può tornare.\n\n**Chirurgia**: si apre il padiglione con un'incisione, si toglie il sangue e i coaguli, e si mettono **punti passanti** attraverso tutto l'orecchio per far riattaccare la pelle alla cartilagine. I punti si mettono **paralleli** ai vasi."
+     },
+     {
+      "t": "learn",
+      "h": "L'orecchio a cavolfiore",
+      "b": "Se non si tratta, l'ematoma si **riassorbe** ma con **cicatrici** e fibrosi: l'orecchio diventa **deformato e ispessito** (\"a cavolfiore\").\n\nPuò anche restringere il condotto e favorire nuove otiti."
+     },
+     {
+      "t": "tf",
+      "q": "Un ematoma auricolare non trattato può guarire lasciando un orecchio deformato.",
+      "a": true,
+      "why": "La fibrosi della cartilagine causa l'aspetto ad orecchio a cavolfiore."
+     },
+     {
+      "t": "mc",
+      "q": "Perché i punti passanti si mettono paralleli ai vasi del padiglione?",
+      "o": [
+       "Per non tagliare il flusso di sangue",
+       "Per fare prima",
+       "Non importa"
+      ],
+      "a": 0,
+      "why": "Punti messi di traverso possono strozzare i vasi e causare necrosi."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Scuotimento della testa",
+        "Causa dell'ematoma"
+       ],
+       [
+        "Punti passanti",
+        "Riattaccare la pelle alla cartilagine"
+       ],
+       [
+        "Orecchio a cavolfiore",
+        "Esito non trattato"
+       ],
+       [
+        "Citologia dell'orecchio",
+        "Trovare la causa"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Estrazioni dentali",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Prima la lastra",
+      "b": "Prima di estrarre un dente si fa la **radiografia dentale**: mostra le **radici**, perdite d'osso, radici rotte, riassorbimenti.\n\nMetà del dente sta **sotto la gengiva**: senza lastra non si vede."
+     },
+     {
+      "t": "learn",
+      "h": "Denti a più radici",
+      "b": "I denti con **più radici** (come il **quarto premolare superiore**, il \"dente ferino\", che ne ha **tre**) si **sezionano** con una fresa, separando le radici, e si estraggono una per una.\n\nTirare un dente intero con più radici spesso le **spezza**."
+     },
+     {
+      "t": "mc",
+      "q": "Quante radici ha il quarto premolare superiore del cane?",
+      "o": [
+       "Tre",
+       "Una",
+       "Due"
+      ],
+      "a": 0,
+      "why": "Il dente ferino superiore ha tre radici: va sezionato prima di estrarlo."
+     },
+     {
+      "t": "learn",
+      "h": "Il lembo",
+      "b": "Per i denti grandi (come il **canino**) si fa un **lembo** della gengiva, si toglie un po' di osso, si estrae, si **leviga** l'osso e si **chiude** il lembo con sutura riassorbibile **senza tensione**.\n\nNon chiudere il buco può lasciare una **fistola** con il naso (canino superiore)."
+     },
+     {
+      "t": "learn",
+      "h": "Il riassorbimento nel gatto",
+      "b": "Nel **gatto** sono molto comuni le **lesioni da riassorbimento** del dente: il dente viene \"mangiato\" dalle cellule del corpo.\n\nIn alcuni tipi la radice si è già trasformata in osso: si può fare un'**amputazione della corona** lasciando la radice. Senza lastra non si può decidere."
+     },
+     {
+      "t": "tf",
+      "q": "Nel gatto con lesioni da riassorbimento si può sempre decidere come estrarre senza radiografia.",
+      "a": false,
+      "why": "Serve la lastra per capire se la radice è ancora presente o già sostituita da osso."
+     },
+     {
+      "t": "learn",
+      "h": "Il dolore",
+      "b": "Le estrazioni fanno **male**. Si usano **blocchi nervosi** locali (infraorbitario, mascellare, mentale, alveolare inferiore) e analgesici.\n\nCibo **morbido** per alcuni giorni dopo l'intervento."
+     },
+     {
+      "t": "mc",
+      "q": "Dopo l'estrazione del canino superiore il buco non viene chiuso. Quale complicazione è possibile?",
+      "o": [
+       "Fistola oronasale",
+       "Otite",
+       "Cistite"
+      ],
+      "a": 0,
+      "why": "La radice del canino superiore è vicina alla cavità nasale."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Radiografia dentale",
+        "Vedere le radici"
+       ],
+       [
+        "Dente con più radici",
+        "Sezionare prima"
+       ],
+       [
+        "Lembo gengivale",
+        "Chiudere senza tensione"
+       ],
+       [
+        "Riassorbimento nel gatto",
+        "Valutare con la lastra"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Lembi cutanei e plastiche",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Quando la pelle non basta",
+      "b": "Dopo aver tolto un tumore grande o dopo una ferita estesa, a volte la pelle **non basta** per chiudere senza **tensione**. La tensione causa **deiscenza** e necrosi dei bordi.\n\nSi usano tecniche di **chirurgia ricostruttiva**."
+     },
+     {
+      "t": "learn",
+      "h": "Le tecniche semplici",
+      "b": "**Scollamento** (undermining): si stacca la pelle dai tessuti sotto per farla scorrere.\n\n**Suture di avvicinamento progressivo**: punti che spostano la pelle poco alla volta.\n\n**Incisioni di rilascio**: piccoli tagli paralleli a distanza che allentano la tensione."
+     },
+     {
+      "t": "mc",
+      "q": "Qual è il principale rischio di chiudere una ferita sotto forte tensione?",
+      "o": [
+       "Deiscenza e necrosi dei bordi",
+       "Guarigione più veloce",
+       "Nessuno"
+      ],
+      "a": 0,
+      "why": "La tensione riduce il sangue ai bordi e tira i punti."
+     },
+     {
+      "t": "learn",
+      "h": "I lembi",
+      "b": "Un **lembo** è un pezzo di pelle spostato da una zona vicina **restando attaccato** alla sua base, da cui riceve sangue.\n\n**Lembi a peduncolo sottodermico**: il sangue arriva dal plesso sotto la pelle, devono essere corti.\n\n**Lembi assiali**: contengono un'**arteria** e una vena precise, possono essere **lunghi** (per esempio il lembo **toracodorsale**)."
+     },
+     {
+      "t": "learn",
+      "h": "Gli innesti",
+      "b": "Un **innesto** è un pezzo di pelle **staccato del tutto** e messo su una ferita, di solito sulle **zampe** dove non c'è pelle vicina.\n\nL'innesto deve **attecchire** prendendo sangue dal letto: serve un **tessuto di granulazione** sano e l'innesto deve stare **fermo** (bendaggio)."
+     },
+     {
+      "t": "tf",
+      "q": "Un innesto di pelle attecchisce bene anche su un osso nudo senza tessuto di granulazione.",
+      "a": false,
+      "why": "Ha bisogno di un letto vascolarizzato, come un buon tessuto di granulazione."
+     },
+     {
+      "t": "mc",
+      "q": "Che cosa distingue un lembo assiale?",
+      "o": [
+       "Contiene un'arteria e una vena specifiche e può essere lungo",
+       "È staccato del tutto",
+       "Non ha sangue"
+      ],
+      "a": 0,
+      "why": "Grazie al vaso dedicato sopravvive anche se è lungo."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Scollamento",
+        "Staccare la pelle per farla scorrere"
+       ],
+       [
+        "Lembo assiale",
+        "Arteria propria"
+       ],
+       [
+        "Innesto",
+        "Pelle staccata del tutto"
+       ],
+       [
+        "Incisioni di rilascio",
+        "Ridurre la tensione"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Uretrostomia perineale nel gatto",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Quando",
+      "b": "Nei **gatti maschi** con **ostruzioni uretrali** che **ritornano** nonostante la terapia, o con un'uretra **danneggiata** (stenosi, lesioni dopo il catetere), si crea una nuova apertura più **larga**: l'**uretrostomia perineale**."
+     },
+     {
+      "t": "learn",
+      "h": "Cosa si fa",
+      "b": "Si toglie il **pene** e la parte stretta dell'uretra, e si cuce l'uretra **più larga** (nella zona del bacino, vicino alle **ghiandole bulbouretrali**) direttamente alla pelle del perineo.\n\nL'uretra nel gatto si **allarga** andando verso la vescica."
+     },
+     {
+      "t": "mc",
+      "q": "Perché l'uretrostomia perineale riduce le ostruzioni nel gatto?",
+      "o": [
+       "Perché l'apertura nuova è nella parte più larga dell'uretra",
+       "Perché toglie la vescica",
+       "Perché cambia la dieta"
+      ],
+      "a": 0,
+      "why": "La parte distale stretta, dove si fermano i tappi, viene eliminata."
+     },
+     {
+      "t": "learn",
+      "h": "Non cura la causa",
+      "b": "L'intervento **non elimina** la causa: la **cistite idiopatica**, i cristalli o i calcoli possono continuare.\n\nServono ancora **dieta**, acqua, riduzione dello **stress**. Dopo l'intervento il rischio di **infezioni urinarie** batteriche **aumenta**."
+     },
+     {
+      "t": "learn",
+      "h": "Le complicazioni",
+      "b": "La più temuta è la **stenosi** dello stoma (si restringe di nuovo), spesso per **tensione**, dissezione insufficiente o leccamento.\n\nAltre: perdita di urina sotto la pelle, infezioni, dermatite da urina. Il **collare** è indispensabile."
+     },
+     {
+      "t": "tf",
+      "q": "Dopo un'uretrostomia perineale il gatto non ha più bisogno di dieta o gestione dello stress.",
+      "a": false,
+      "why": "L'intervento cura l'ostruzione, non la malattia di base; inoltre aumenta il rischio di infezioni."
+     },
+     {
+      "t": "mc",
+      "q": "Qual è una complicazione importante dell'uretrostomia perineale?",
+      "o": [
+       "Stenosi dello stoma",
+       "Crescita del pene",
+       "Cecità"
+      ],
+      "a": 0,
+      "why": "Il restringimento della nuova apertura può riportare l'ostruzione."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Ghiandole bulbouretrali",
+        "Riferimento per la dissezione"
+       ],
+       [
+        "Stenosi",
+        "Complicazione principale"
+       ],
+       [
+        "Infezioni urinarie",
+        "Rischio aumentato dopo"
+       ],
+       [
+        "Collare",
+        "Evitare il leccamento"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Biopsie: come e quale",
+    "steps": [
+     {
+      "t": "learn",
+      "h": "Perché la biopsia",
+      "b": "La **biopsia** preleva un pezzo di **tessuto** intero per l'**istologia**. Rispetto alla citologia mostra anche **come sono organizzate** le cellule: serve per diagnosi precise e per il **grado** dei tumori."
+     },
+     {
+      "t": "learn",
+      "h": "I tipi",
+      "b": "**Incisionale**: si preleva **una parte** della massa. Utile per masse grandi, per decidere la chirurgia dopo.\n\n**Escissionale**: si toglie **tutta** la massa. Va bene per noduli piccoli o quando la chirurgia non cambierebbe.\n\n**Tru-cut** (ago tranciante): un ago spesso preleva un cilindro di tessuto, anche con guida ecografica.\n\n**Punch**: un piccolo cilindro per la pelle."
+     },
+     {
+      "t": "mc",
+      "q": "Massa di 8 cm sulla zampa di un cane, citologia non chiara. Quale biopsia aiuta a pianificare la chirurgia?",
+      "o": [
+       "Incisionale o tru-cut",
+       "Escissionale con margini minimi",
+       "Nessuna"
+      ],
+      "a": 0,
+      "why": "Prima si sa cos'è, poi si pianifica l'asportazione con i margini giusti."
+     },
+     {
+      "t": "learn",
+      "h": "Dove fare l'incisione",
+      "b": "L'incisione della biopsia deve stare **dentro l'area** che verrà tolta con la chirurgia definitiva: il percorso della biopsia si considera **contaminato** dal tumore.\n\nSi evita di creare spazi morti o ematomi che spargono cellule."
+     },
+     {
+      "t": "learn",
+      "h": "Il campione giusto",
+      "b": "Si prende tessuto dal **bordo** tra tessuto sano e malato, o dalle zone **vitali**: il centro dei tumori grandi spesso è **necrotico** e non diagnostico.\n\nPer la **pelle** si evita di raschiare la superficie: si preleva tutto lo spessore. Il pezzo si mette in **formalina** (circa **10 volte** il volume del campione)."
+     },
+     {
+      "t": "tf",
+      "q": "Il centro di un grande tumore è sempre il punto migliore per la biopsia.",
+      "a": false,
+      "why": "Spesso è necrotico: meglio il bordo o le zone vitali."
+     },
+     {
+      "t": "mc",
+      "q": "Quanta formalina serve per un campione bioptico?",
+      "o": [
+       "Circa 10 volte il volume del campione",
+       "Una goccia",
+       "La stessa quantità del campione"
+      ],
+      "a": 0,
+      "why": "Serve una quantità sufficiente perché il fissativo penetri bene in tutto il tessuto."
+     },
+     {
+      "t": "match",
+      "q": "Abbina",
+      "p": [
+       [
+        "Incisionale",
+        "Una parte della massa"
+       ],
+       [
+        "Escissionale",
+        "Tutta la massa"
+       ],
+       [
+        "Tru-cut",
+        "Cilindro con ago spesso"
+       ],
+       [
+        "Formalina",
+        "Fissare il campione"
        ]
       ]
      }

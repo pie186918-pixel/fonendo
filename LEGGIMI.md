@@ -105,3 +105,11 @@ Se usi lastre della clinica, chiedi prima il permesso e togli nomi e dati del pr
 - **Email di conferma**: il piano gratuito di Supabase manda poche email all'ora. Se servono più registrazioni, puoi collegare un servizio email in Authentication → Emails (SMTP), oppure disattivare la conferma email in Authentication → Sign In / Providers → Email.
 - **Pausa automatica**: i progetti gratuiti di Supabase vanno in pausa dopo circa una settimana senza utilizzo. Si riattivano dal pannello di Supabase.
 - **Contenuti**: le lezioni sono state preparate da Claude partendo dalle fonti indicate in ogni corso, e possono contenere errori. Prima di fidarti di dosi, valori o procedure, controllali sulle fonti linkate.
+
+## Aggiungere un blocco di lezioni
+
+1. Scrivi le lezioni nuove in un file dentro `extra/` (vedi per esempio `extra/blocco3-anestesia.js`).
+2. Lancia `node tools/aggiungi-lezioni.js extra/IL-TUO-FILE.js supabase/lezioni-NOME.sql`.
+   Lo script controlla gli errori (risposte giuste, coppie doppie, titoli ripetuti), aggiorna `content.js` e `seed.sql`
+   e crea un file SQL che aggiunge solo le lezioni nuove.
+3. Esegui quel file SQL in Supabase (SQL Editor). Rieseguirlo non crea doppioni.

@@ -66,6 +66,16 @@ let view = 'home', edCourse = null, edLesson = null;
 let GUEST = false;
 const isEditor = () => DEMO || (!GUEST && profile && (profile.role === 'gestore' || profile.role === 'admin'));
 const isAdmin = () => !DEMO && !GUEST && profile && profile.role === 'admin';
+// Due sezioni: lezioni per i proprietari di cani e gatti (corsi con id "prop-...") e lezioni per studenti
+const isProp = c => String(c.id).startsWith('prop-');
+function sezione() {
+  const s = LS.get('fonendo-sezione', null);
+  if (s === 'proprietari' || s === 'studenti') return s;
+  if (!courses.some(isProp)) return 'studenti';
+  const lv = profile && profile.livello;
+  return lv && lv !== 'curioso' && lv !== 'altro' ? 'studenti' : 'proprietari';
+}
+const visibili = () => { const prop = sezione() === 'proprietari'; return courses.filter(c => isProp(c) === prop); };
 
 // ---------- dati: demo e ospite (browser) ----------
 const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -284,7 +294,8 @@ window.addEventListener('hashchange', () => { if (DEMO || user || GUEST) route()
 function header() {
   const name = DEMO ? 'Modalità demo' : GUEST ? 'Ospite' : esc(profile?.display_name || profile?.email || user?.email || '');
   const role = DEMO || GUEST ? '' : ` · ${esc(profile?.role || 'studente')}`;
-  return `<header class="top wrap"><div class="topbar"><div><h1>Fonendo</h1><p class="sub">Cani e gatti. ${name}${role}</p></div>
+  return `<header class="top wrap"><div class="topbar"><div class="trow"><div><h1>Fonendo</h1><p class="sub">Cani e gatti. ${name}${role}</p></div>
+  <div class="sec" role="group" aria-label="Lezioni per"><span class="sec-t">Lezioni per</span>${['proprietari', 'studenti'].map(k => `<button data-sec="${k}" class="${sezione() === k ? 'on' : ''}" aria-pressed="${sezione() === k}">${k === 'proprietari' ? 'Proprietari' : 'Studenti'}</button>`).join('')}</div></div>
   <div class="stats">
    <span class="chip" title="Giorni di fila">${ICON.fire}${streak()}&nbsp;${streak() === 1 ? 'giorno' : 'giorni'}</span>
    <span class="chip" title="Punti esperienza">${ICON.star}${P.xp}&nbsp;XP</span>
@@ -308,6 +319,7 @@ function bindHeader() {
   if ($('outBtn')) $('outBtn').onclick = () => sb.auth.signOut();
   if ($('gSign')) $('gSign').onclick = () => renderAuth('signup');
   if ($('gOut')) $('gOut').onclick = () => renderAuth('login');
+  document.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => { LS.set('fonendo-sezione', b.dataset.sec); if (view === 'home') renderHome(); else location.hash = ''; });
 }
 // Niente "vite": sbagliare fa parte dello studio. Una domanda sbagliata torna alla fine della lezione e finisce nel ripasso.
 
@@ -321,21 +333,22 @@ function streak() {
 // ---------- home ----------
 function renderHome() {
   // Come su Duolingo: i corsi stanno in una barra (a sinistra su schermi larghi, in alto sul telefono) e si vede un corso alla volta
+  const vis = visibili(), prop = sezione() === 'proprietari';
   let cur = LS.get('fonendo-corso', null);
-  if (!courses.find(x => x.id === cur)) cur = courses[0]?.id;
-  const c = courses.find(x => x.id === cur);
-  const pick = courses.map(x => {
+  if (!vis.find(x => x.id === cur)) cur = vis[0]?.id;
+  const c = vis.find(x => x.id === cur);
+  const pick = vis.map(x => {
     const nd = x.lessons.filter(l => P.done[l.id]).length;
     return `<button class="cpick ${x.id === cur ? 'on' : ''}" data-pick="${esc(x.id)}" style="--c:${esc(x.color)}" ${x.id === cur ? 'aria-current="true"' : ''}><span class="cdot"></span><span class="cname">${esc(x.name)}</span><span class="cnum">${nd}/${x.lessons.length}</span></button>`;
   }).join('');
-  let main = '<p>Non ci sono ancora corsi.</p>';
+  let main = `<p style="margin-top:22px">${prop ? 'Le lezioni per i proprietari stanno arrivando.' : 'Non ci sono ancora corsi.'}</p>`;
   if (c) {
     const nd = c.lessons.filter(l => P.done[l.id]).length;
     const src = (c.sources || []).map(s => safeUrl(s.url) ? `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label)).join(' · ');
     main = `<section class="course" style="--c:${esc(c.color)}"><div class="chead"><div><h2>${esc(c.name)}</h2><p>${esc(c.description)}</p></div><span class="prog">${nd} di ${c.lessons.length} lezioni</span></div><div class="path" data-c="${esc(c.id)}"></div>${src ? `<div class="src">Fonti: ${src}</div>` : ''}</section>`;
   }
-  $('app').innerHTML = header() + `<div class="wrap home">${courses.length ? `<nav class="cbar" aria-label="Scegli il corso"><div class="cbar-t">I tuoi corsi</div>${pick}</nav>` : ''}<main id="courses">${main}</main></div>
-  <footer class="wrap">I contenuti sono preparati a partire dalle fonti indicate in ogni corso e possono contenere errori: per dosi e procedure fai sempre riferimento alla fonte o a un veterinario.</footer>`;
+  $('app').innerHTML = header() + `<div class="wrap home">${vis.length ? `<nav class="cbar" aria-label="Scegli il corso"><div class="cbar-t">I tuoi corsi</div>${pick}</nav>` : ''}<main id="courses">${main}</main></div>
+  <footer class="wrap">${prop ? 'Queste lezioni ti aiutano a riconoscere i problemi, ma non sostituiscono il veterinario: se hai un dubbio, chiamalo.' : `I contenuti sono preparati a partire dalle fonti indicate in ogni corso e possono contenere errori: per dosi e procedure fai sempre riferimento alla fonte o a un veterinario.`}</footer>`;
   bindHeader();
   drawPaths();
   const on = document.querySelector('.cpick.on'); if (on && on.scrollIntoView && innerWidth < 900) on.scrollIntoView({ block: 'nearest', inline: 'center' });

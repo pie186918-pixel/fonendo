@@ -28,6 +28,12 @@ header.top{padding-block:max(20px,env(safe-area-inset-top,0px)) 8px}
 .topbar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
 h1{font-size:clamp(36px,5vw,50px);font-weight:700}
 .sub{color:var(--mute);margin:6px 0 0;font-size:17px}
+.trow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex:1 1 360px}
+.sec{display:flex;flex-direction:column;gap:6px;flex:none;align-items:stretch}
+.sec-t{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.sec button{border:2px solid var(--line);border-radius:12px;padding:7px 14px;background:var(--bg);color:var(--ink);font:800 15px "Nunito Sans",sans-serif;cursor:pointer}
+.sec button:hover{background:var(--card)}
+.sec button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .stats,.nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .nav{margin-top:14px}
 .chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:8px 14px;font:800 16px "Nunito Sans",sans-serif;white-space:nowrap;background:var(--bg);color:var(--ink)}
@@ -184,8 +190,8 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
 <div id="app"><p class="wrap" style="padding-top:40px">Caricamento…</p></div>
 <div id="lesson" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js?v=12"></script>
-<script src="content.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="config.js?v=13"></script>
+<script src="content.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

@@ -176,12 +176,8 @@ async function boot() {
 function renderLanding(note) {
   GUEST = false;
   $('app').innerHTML = `<div class="auth land"><img class="appicon" src="icons/icon-192.png" alt=""><h1>Fonendo</h1>
-  <p class="sub">Veterinaria per cani e gatti, in lezioni da pochi minuti.</p>
-  <ul class="why">
-   <li><b>Per chi:</b> studenti di veterinaria, ASV e tecnici veterinari.</li>
-   <li><b>Cosa:</b> corsi dalla visita clinica alla chirurgia, con casi da risolvere. Senza account puoi fare le prime 3 lezioni di ogni corso.</li>
-   <li><b>Come:</b> scegli, abbini, ricordi. Gli errori tornano nel ripasso finché non li sai.</li>
-  </ul>
+  <p class="sub">Impara a capire cani e gatti, cinque minuti alla volta.</p>
+  <p class="why">Hai un cane sul divano, un gatto che non ti fa dormire o un esame di veterinaria alle porte? Fonendo è per chiunque sia curioso del mondo veterinario. Lezioni brevi, domande vere, e gli errori tornano finché non li sai. Le prime 3 lezioni di ogni corso le fai anche senza account.</p>
   <button class="go wide" id="tryBtn">Prova subito, senza account</button>
   <div class="row" style="justify-content:space-between;margin-top:10px"><button class="link" data-m="login">Ho già un account</button><button class="link" data-m="signup">Crea un account</button></div>
   ${note ? `<p class="msg err">${esc(note)}</p>` : ''}<p class="disc">Materiale per studiare: non sostituisce il veterinario, il prontuario dei farmaci o le fonti indicate in ogni corso.</p></div>`;
@@ -222,7 +218,7 @@ function renderAuth(mode, note) {
   if (!sb) { renderLanding('Il servizio di accesso non risponde. Riprova tra poco.'); return; }
   const titles = { login: 'Accedi', signup: 'Crea un account', reset: 'Recupera la password', newpass: 'Scegli la nuova password' };
   const guestNote = mode === 'signup' && LS.get('fonendo-ospite', null) ? '<p class="note">Le lezioni che hai già fatto senza account verranno salvate nel nuovo account.</p>' : '';
-  $('app').innerHTML = `<div class="auth"><h1>Fonendo</h1><p class="sub">Veterinaria per cani e gatti, in lezioni da pochi minuti.</p>
+  $('app').innerHTML = `<div class="auth"><h1>Fonendo</h1><p class="sub">Impara a capire cani e gatti, cinque minuti alla volta.</p>
   <form class="panel" id="authForm"><h2 style="font-size:26px">${titles[mode]}</h2>${guestNote}
    ${mode === 'signup' ? '<label for="aName">Nome</label><input id="aName" autocomplete="name" required>' : ''}
    ${mode !== 'newpass' ? '<label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" required>' : ''}

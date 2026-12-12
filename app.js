@@ -114,12 +114,32 @@ const api = {
   async saveProgress() {
     if (DEMO) { LS.set('vetlingo-demo-progress', P); return; }
     if (GUEST) { LS.set('fonendo-ospite', P); return; }
+    // Con il file supabase/punti-sicuri.sql il browser salva solo il ripasso; XP, lezioni e giorni li calcola il database
+    if (SERVER_XP !== false) {
+      const s = await sb.rpc('salva_ripasso', { p_review: P.review });
+      if (!s.error) { SERVER_XP = true; return; }
+      if (!missingFn(s.error)) { console.warn(s.error); return; }
+      SERVER_XP = false;
+    }
     const r = await sb.from('progress').upsert({ user_id: user.id, xp: P.xp, done: P.done, review: P.review, days: P.days, updated_at: new Date().toISOString() });
     if (r.error) console.warn(r.error);
   },
   async listProfiles() { const r = await sb.from('profiles').select('*').order('created_at'); if (r.error) throw r.error; return r.data; },
   async setRole(id, role) { const r = await sb.rpc('set_role', { target: id, new_role: role }); if (r.error) throw r.error; }
 };
+// null = non ancora saputo, true = il database calcola i punti, false = file SQL non ancora eseguito (vecchio salvataggio)
+let SERVER_XP = null;
+const missingFn = e => /could not find the function|does not exist|PGRST202|42883/i.test(String((e && e.message) || '') + ' ' + String((e && e.code) || ''));
+const fromServer = d => { if (d && typeof d === 'object') { P.xp = d.xp || 0; P.done = d.done || {}; P.days = d.days || []; delete P.done._vite; } };
+// Fine lezione o ripasso con account: il database controlla e assegna i punti
+async function syncFinish(o, giuste) {
+  if (DEMO || GUEST || SERVER_XP === false) return api.saveProgress();
+  const r = o.review ? await sb.rpc('completa_ripasso', { p_giuste: giuste, p_oggi: today() })
+    : await sb.rpc('completa_lezione', { p_lezione: o.doneKey, p_giuste: giuste, p_oggi: today() });
+  if (r.error) { if (missingFn(r.error)) { SERVER_XP = false; return api.saveProgress(); } console.warn(r.error); return; }
+  SERVER_XP = true; fromServer(r.data);
+  if (view === 'home' && $('lesson').hidden) renderHome();
+}
 let saveTimer = null;
 const saveProgress = () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => api.saveProgress(), 400); };
 
@@ -166,10 +186,18 @@ async function mergeGuest() {
   if (!g) return;
   const map = {};
   (window.SEED_COURSES || []).forEach(c => c.lessons.forEach((l, li) => { const real = courses.find(x => x.id === c.id)?.lessons.find(x => x.name === l.name); if (real) map[c.id + '-' + li] = real.id; }));
-  for (const k of Object.keys(g.done || {})) if (map[k]) P.done[map[k]] = true;
+  const lezioni = Object.keys(g.done || {}).map(k => map[k]).filter(Boolean);
+  const review = (g.review || []).map(r => { const [lid, ...rest] = String(r).split(':'); return map[lid] ? [map[lid], ...rest].join(':') : null; }).filter(Boolean);
+  if (SERVER_XP !== false) {
+    const r = await sb.rpc('unisci_ospite', { p_lezioni: lezioni, p_giorni: g.days || [], p_review: review });
+    if (!r.error) { SERVER_XP = true; fromServer(r.data); P.review = (r.data && r.data.review) || P.review; LS.set('fonendo-ospite', null); return; }
+    if (!missingFn(r.error)) { console.warn(r.error); return; } // riprova al prossimo accesso
+    SERVER_XP = false;
+  }
+  for (const id of lezioni) P.done[id] = true;
   P.xp += g.xp || 0;
   P.days = [...new Set([...(P.days || []), ...(g.days || [])])];
-  for (const r of g.review || []) { const [lid, ...rest] = String(r).split(':'); if (map[lid]) { const nk = [map[lid], ...rest].join(':'); if (!P.review.includes(nk)) P.review.push(nk); } }
+  for (const k of review) if (!P.review.includes(k)) P.review.push(k);
   LS.set('fonendo-ospite', null);
   await api.saveProgress();
 }
@@ -425,8 +453,10 @@ function grade(s, ok) {
   $('goBtn').disabled = false; $('goBtn').textContent = 'Continua';
 }
 function endScreen() {
-  const acc = L.asked ? Math.round(L.right / L.asked * 100) : 100, gain = L.preview ? 0 : 10 + L.right;
-  if (!L.preview) { P.xp += gain; if (L.doneKey && !L.review) L.askNotif = true; if (L.doneKey) P.done[L.doneKey] = true; if (!P.days.includes(today())) P.days.push(today()); saveProgress(); }
+  // Bonus di 10 XP solo la prima volta che si completa una lezione (e a ogni ripasso finito); poi contano le risposte giuste
+  const prima = L.review || (L.doneKey && !P.done[L.doneKey]);
+  const acc = L.asked ? Math.round(L.right / L.asked * 100) : 100, gain = L.preview ? 0 : (prima ? 10 : 0) + L.right;
+  if (!L.preview) { P.xp += gain; if (L.doneKey && !L.review) L.askNotif = true; if (L.doneKey) P.done[L.doneKey] = true; if (!P.days.includes(today())) P.days.push(today()); clearTimeout(saveTimer); syncFinish(L, L.right).catch(e => console.warn(e)); }
   const invito = GUEST && !L.preview ? '<p class="note" style="margin-top:18px">Ti piace? Con un account gratuito i progressi non si perdono e li ritrovi su ogni dispositivo. <button class="link inl" id="endSign">Crea un account</button></p>' : '';
   $('lesson').innerHTML = `<div class="stage"><div class="wrap end"><h2>${L.review ? 'Ripasso finito!' : 'Lezione completata!'}</h2><p class="q" style="margin-top:12px;font-size:22px">${esc(L.title)}</p>
   <div class="tiles"><div class="tile"><b>+${gain}</b>XP</div><div class="tile"><b>${acc}%</b>precisione</div><div class="tile"><b>${streak()}</b>${streak() === 1 ? 'giorno' : 'giorni'} di fila</div></div>

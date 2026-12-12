@@ -114,6 +114,8 @@ Se usi lastre della clinica, chiedi prima il permesso e togli nomi e dati del pr
 - **Niente vite**: sbagliare non blocca più lo studio. Le domande sbagliate tornano alla fine della lezione e finiscono nel ripasso.
 - **Domande riscritte**: tutte le scelte multiple hanno 4 risposte credibili; i vero/falso non si indovinano più dalle parole "sempre" o "mai"; le consegne degli abbinamenti dicono cosa abbinare; le domande doppie sono state sostituite.
 
+- **Punti sicuri**: con `supabase/punti-sicuri.sql` XP, lezioni fatte e serie di giorni li calcola il database. Bonus di 10 XP solo la prima volta che si completa una lezione, massimo 1000 XP al giorno. Finché il file non è eseguito l'app usa il vecchio salvataggio.
+
 Per portare le domande nuove nel database esegui una volta `supabase/aggiornamento-domande-dicembre-2026.sql` (SQL Editor → New query → Run). Cambia solo il testo dei passi: progressi e ripasso degli studenti restano.
 
 ## Aggiungere un blocco di lezioni

@@ -156,6 +156,8 @@ const saveProgress = () => { clearTimeout(saveTimer); saveTimer = setTimeout(() 
 
 // ---------- avvio e login ----------
 async function boot() {
+  // Se la libreria di accesso non si carica ma l'utente era connesso, non lo mandiamo alla pagina iniziale: riproviamo
+  if (!DEMO && !sb && Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k))) { $('app').innerHTML = '<div class="wrap" style="padding-top:40px"><p>Non riesco a collegarmi in questo momento. I tuoi progressi sono al sicuro.</p><button class="go" onclick="location.reload()">Riprova</button></div>'; return; }
   if (!DEMO && !sb) { if (LS.get('fonendo-ospite-attivo', false)) { startGuest(); return; } renderLanding('Il servizio di accesso non risponde: puoi comunque provare senza account.'); return; }
   if (DEMO) { await afterLogin(); return; }
   sb.auth.onAuthStateChange((ev, session) => {

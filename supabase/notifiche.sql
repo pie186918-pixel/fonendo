@@ -74,3 +74,9 @@ select cron.schedule('fonendo-promemoria', '*/10 * * * *', $$
     body := '{}'::jsonb
   );
 $$);
+
+-- 5) Permessi (in questo progetto le tabelle nuove non hanno permessi automatici)
+grant select, insert, update, delete on public.notif_settings to authenticated;
+grant select, delete on public.push_subscriptions to authenticated;
+grant select, insert, update, delete on public.notif_settings, public.push_subscriptions, public.push_keys to service_role;
+grant select on public.progress, public.courses, public.lessons to service_role;

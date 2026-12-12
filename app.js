@@ -79,7 +79,8 @@ function demoCourses() { return LS.get('vetlingo-demo-courses', null) || seedCou
 const api = {
   async loadCourses() {
     if (DEMO) return demoCourses();
-    if (GUEST) return seedCourses();
+    // Senza account: dal database arrivano le prime 3 lezioni di ogni corso, delle altre solo il titolo
+    if (GUEST) { if (sb) { const r = await sb.rpc('lezioni_prova'); if (!r.error && Array.isArray(r.data) && r.data.length) return r.data; if (r.error) console.warn(r.error); } return seedCourses(); }
     const [c, l] = await Promise.all([
       sb.from('courses').select('*').order('position'),
       sb.from('lessons').select('*').order('position')
@@ -164,12 +165,11 @@ async function boot() {
 // Prima pagina: si capisce cos'è e si può provare subito, senza registrarsi
 function renderLanding(note) {
   GUEST = false;
-  const nc = (window.SEED_COURSES || []).length, nl = (window.SEED_COURSES || []).reduce((n, c) => n + c.lessons.length, 0);
   $('app').innerHTML = `<div class="auth land"><img class="appicon" src="icons/icon-192.png" alt=""><h1>Fonendo</h1>
   <p class="sub">Veterinaria per cani e gatti, in lezioni da pochi minuti.</p>
   <ul class="why">
    <li><b>Per chi:</b> studenti di veterinaria, ASV e tecnici veterinari.</li>
-   <li><b>Cosa:</b> ${nc} corsi e ${nl} lezioni, dalla visita clinica alla chirurgia, con casi da risolvere.</li>
+   <li><b>Cosa:</b> corsi dalla visita clinica alla chirurgia, con casi da risolvere. Senza account puoi fare le prime 3 lezioni di ogni corso.</li>
    <li><b>Come:</b> scegli, abbini, ricordi. Gli errori tornano nel ripasso finché non li sai.</li>
   </ul>
   <button class="go wide" id="tryBtn">Prova subito, senza account</button>
@@ -184,8 +184,14 @@ async function mergeGuest() {
   const g = LS.get('fonendo-ospite', null);
   LS.set('fonendo-ospite-attivo', false);
   if (!g) return;
-  const map = {};
-  (window.SEED_COURSES || []).forEach(c => c.lessons.forEach((l, li) => { const real = courses.find(x => x.id === c.id)?.lessons.find(x => x.name === l.name); if (real) map[c.id + '-' + li] = real.id; }));
+  // Le lezioni da ospite hanno già l'ID vero; quelle vecchie ("corso-numero") si ritrovano dalla posizione
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, map = {};
+  const keys = [...Object.keys(g.done || {}), ...(g.review || []).map(r => String(r).split(':')[0])];
+  for (const k of keys) {
+    if (UUID.test(k)) { map[k] = k; continue; }
+    const j = k.lastIndexOf('-'), c = courses.find(x => x.id === k.slice(0, j)), l = c && c.lessons[+k.slice(j + 1)];
+    if (l) map[k] = l.id;
+  }
   const lezioni = Object.keys(g.done || {}).map(k => map[k]).filter(Boolean);
   const review = (g.review || []).map(r => { const [lid, ...rest] = String(r).split(':'); return map[lid] ? [map[lid], ...rest].join(':') : null; }).filter(Boolean);
   if (SERVER_XP !== false) {
@@ -293,7 +299,7 @@ function header() {
    ${GUEST ? '<button class="chip" id="gOut">Accedi</button>' : ''}
   </nav>
   ${DEMO ? '<div class="demo">Modalità demo: Supabase non è ancora collegato, quindi niente login e i dati restano in questo browser. Inserisci URL e chiave in config.js per attivare gli account.</div>' : ''}
-  ${GUEST ? '<div class="demo">Stai provando Fonendo senza account: i progressi restano solo su questo dispositivo. <button class="link inl" id="gSign">Crea un account gratuito</button> per salvarli e ritrovarli ovunque.</div>' : ''}
+  ${GUEST ? '<div class="demo">Stai provando Fonendo senza account: puoi fare le prime 3 lezioni di ogni corso e i progressi restano solo su questo dispositivo. <button class="link inl" id="gSign">Crea un account gratuito</button> per salvarli e ritrovarli ovunque.</div>' : ''}
   </header>`;
 }
 function bindHeader() {
@@ -335,7 +341,7 @@ function renderHome() {
   const on = document.querySelector('.cpick.on'); if (on && on.scrollIntoView && innerWidth < 900) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { LS.set('fonendo-corso', b.dataset.pick); renderHome(); });
   $('courses').onclick = e => {
-    const b = e.target.closest('.node'); if (!b || b.classList.contains('locked')) return;
+    const b = e.target.closest('.node'); if (b && b.classList.contains('acct')) return renderAuth('signup'); if (!b || b.classList.contains('locked')) return;
     const c = courses.find(x => x.id === b.dataset.c); const l = c.lessons.find(x => x.id === b.dataset.l);
     startLesson(c, l);
   };
@@ -352,8 +358,9 @@ function drawPath(el) {
   const d = pts.map((p, i) => { if (!i) return `M ${p[0]} ${p[1]}`; const a = pts[i - 1]; return a[1] === p[1] || Math.abs(a[1] - p[1]) < rowH / 2 ? `C ${(a[0] + p[0]) / 2} ${a[1]}, ${(a[0] + p[0]) / 2} ${p[1]}, ${p[0]} ${p[1]}` : `C ${a[0]} ${a[1] + rowH * 0.6}, ${p[0]} ${p[1] - rowH * 0.6}, ${p[0]} ${p[1]}`; }).join(' ');
   let h = `<svg aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="10" stroke-dasharray="2 18" stroke-linecap="round"/></svg>`;
   c.lessons.forEach((l, i) => {
-    const done = P.done[l.id], open = i === 0 || P.done[c.lessons[i - 1].id]; const [x, y] = pts[i];
-    h += `<button class="node ${done ? 'done' : open ? '' : 'locked'}" style="left:${x}px;top:${y}px" data-c="${esc(c.id)}" data-l="${esc(l.id)}" aria-label="${esc(l.name)}${open ? '' : ' (bloccata)'}">${done ? '✓' : i + 1}</button><div class="nlabel" style="left:${x}px;top:${y + (small ? 40 : 48)}px;width:${Math.min(150, colW - 10)}px">${esc(l.name)}</div>`;
+    const acct = l.steps == null; // da ospite: lezione che richiede un account
+    const done = P.done[l.id], open = !acct && (i === 0 || P.done[c.lessons[i - 1].id]); const [x, y] = pts[i];
+    h += `<button class="node ${done ? 'done' : open ? '' : 'locked'}${acct ? ' acct' : ''}" style="left:${x}px;top:${y}px" data-c="${esc(c.id)}" data-l="${esc(l.id)}" aria-label="${esc(l.name)}${acct ? ' (serve un account)' : open ? '' : ' (bloccata)'}"${acct ? ' title="Crea un account gratuito per continuare"' : ''}>${done ? '✓' : acct ? '🔒' : i + 1}</button><div class="nlabel" style="left:${x}px;top:${y + (small ? 40 : 48)}px;width:${Math.min(150, colW - 10)}px">${esc(l.name)}</div>`;
   });
   el.innerHTML = h;
 }
@@ -368,7 +375,7 @@ function startReview() {
   const steps = P.review.map(k => {
     const [lid, si, kind] = k.split(':');
     for (const c of courses) {
-      const l = c.lessons.find(x => x.id === lid); if (!l || !l.steps[si]) continue;
+      const l = c.lessons.find(x => x.id === lid); if (!l || !l.steps || !l.steps[si]) continue;
       const s = kind === 'r' ? makeRecall(l.steps[si], lid + ':' + si) : { ...l.steps[si], key: k };
       return s ? { ...s, key: k, color: c.color } : null;
     }

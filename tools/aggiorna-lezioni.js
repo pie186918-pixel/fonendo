@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 global.window = {};
-require(path.join(root, 'content.js'));
+require(path.join(root, 'privato', 'content.js'));
 require(path.resolve(process.argv[2]));
 const courses = window.SEED_COURSES, q = s => "'" + String(s).replace(/'/g, "''") + "'";
 const touched = new Map();
@@ -19,8 +19,8 @@ for (const e of window.EDITS) {
 let sql = '-- Aggiorna solo le lezioni modificate. Rieseguibile.\nbegin;\n';
 for (const [cid, l] of touched.values()) sql += `update public.lessons set steps=${q(JSON.stringify(l.steps))}::jsonb where course_id=${q(cid)} and name=${q(l.name)};\n`;
 sql += 'commit;\n';
-const head = fs.readFileSync(path.join(root, 'content.js'), 'utf8').split('window.SEED_COURSES')[0];
-fs.writeFileSync(path.join(root, 'content.js'), head + 'window.SEED_COURSES = ' + JSON.stringify(courses, null, 1) + ';\n');
+const head = fs.readFileSync(path.join(root, 'privato', 'content.js'), 'utf8').split('window.SEED_COURSES')[0];
+fs.writeFileSync(path.join(root, 'privato', 'content.js'), head + 'window.SEED_COURSES = ' + JSON.stringify(courses, null, 1) + ';\n');
 // rigenera seed.sql riusando lo script esistente con un blocco vuoto
 fs.writeFileSync(path.resolve(process.argv[3]), sql);
 console.log('OK, lezioni aggiornate:', [...touched.values()].map(x => x[1].name).join(', '));

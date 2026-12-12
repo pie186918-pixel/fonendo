@@ -6,12 +6,13 @@ Il sito è fatto da questi file:
 |---|---|
 | `index.html` | La pagina del sito |
 | `app.js` | Tutta la logica: login, lezioni, editor, ruoli |
-| `content.js` | I corsi iniziali (servono anche per la modalità demo) |
+| `content.js` | Vuoto: le domande stanno solo nel database (vedi «Dove stanno le domande») |
 | `config.js` | Qui inserisci i dati di Supabase |
 | `supabase/schema.sql` | Crea tabelle, ruoli e regole di sicurezza |
-| `supabase/seed.sql` | Carica i 6 corsi iniziali nel database |
+| `supabase/prova-senza-account.sql` | Fa vedere a chi non ha un account le prime 3 lezioni di ogni corso |
+| `supabase/punti-sicuri.sql` | XP, lezioni fatte e serie di giorni calcolati dal database |
 
-Se apri il sito senza aver compilato `config.js`, parte in **modalità demo**: niente login, i dati restano nel browser. È utile per provarlo subito.
+Se apri il sito senza aver compilato `config.js`, parte in **modalità demo**: niente login, i dati restano nel browser. In demo i corsi vengono da `content.js`, che su GitHub è vuoto: per provarla copia lì la tua versione completa da `privato/content.js`, senza caricarla su GitHub.
 
 ---
 
@@ -20,7 +21,8 @@ Se apri il sito senza aver compilato `config.js`, parte in **modalità demo**: n
 1. Vai su supabase.com, apri il tuo account e crea un **nuovo progetto** (per esempio `fonendo`). Salvati la password del database.
 2. Nel menu a sinistra apri **SQL Editor** → **New query**.
 3. Apri il file `supabase/schema.sql`, copia tutto, incollalo e premi **Run**. Deve dire "Success".
-4. Fai una nuova query con tutto il contenuto di `supabase/seed.sql` e premi **Run**. Così carichi i corsi.
+4. Fai una nuova query con tutto il contenuto di `seed.sql` (è nel tuo backup privato, non su GitHub) e premi **Run**. Così carichi i corsi.
+5. Esegui allo stesso modo `supabase/punti-sicuri.sql` e `supabase/prova-senza-account.sql`.
 
 > Attenzione: se in futuro rilanci `seed.sql`, i corsi tornano come all'inizio e le modifiche fatte dai gestori su quei corsi si perdono.
 
@@ -108,7 +110,7 @@ Se usi lastre della clinica, chiedi prima il permesso e togli nomi e dati del pr
 
 ## Novità di dicembre 2026
 
-- **Prova senza account**: la prima pagina spiega cos'è Fonendo e ha il pulsante "Prova subito, senza account". Da ospite i corsi arrivano da `content.js` e i progressi restano nel browser; quando la persona si registra o accede, le lezioni fatte passano nel suo account.
+- **Prova senza account**: la prima pagina spiega cos'è Fonendo e ha il pulsante "Prova subito, senza account". Da ospite si vedono le prime 3 lezioni di ogni corso, lette dal database, e i progressi restano nel browser; quando la persona si registra o accede, le lezioni fatte passano nel suo account.
 - **Risposte mescolate**: nella scelta multipla l'ordine delle risposte cambia ogni volta, quindi la posizione non suggerisce più niente.
 - **Esercizi «Ricordi?»**: da ogni scheda l'app prende una frase con una parola in **grassetto**, la nasconde e chiede di ricordarla. Compaiono dopo almeno un esercizio, non subito dopo la scheda. Si creano da soli anche per le schede nuove, quindi conviene mettere in grassetto i concetti chiave dentro frasi complete.
 - **Niente vite**: sbagliare non blocca più lo studio. Le domande sbagliate tornano alla fine della lezione e finiscono nel ripasso.
@@ -118,10 +120,18 @@ Se usi lastre della clinica, chiedi prima il permesso e togli nomi e dati del pr
 
 Per portare le domande nuove nel database esegui una volta `supabase/aggiornamento-domande-dicembre-2026.sql` (SQL Editor → New query → Run). Cambia solo il testo dei passi: progressi e ripasso degli studenti restano.
 
+## Dove stanno le domande
+
+Le domande non sono su GitHub, così nessuno le copia dal repository: stanno solo nel database Supabase.
+Si modificano dall'app (**Modifica corsi**) e le modifiche sono subito visibili.
+
+Tieni sul tuo computer una cartella `privato/` con la copia completa (`privato/content.js`, `privato/seed.sql`, `privato/extra/`).
+La cartella è esclusa da GitHub (file `.gitignore`). Rifai ogni tanto un backup: è l'unica copia fuori da Supabase.
+
 ## Aggiungere un blocco di lezioni
 
-1. Scrivi le lezioni nuove in un file dentro `extra/` (vedi per esempio `extra/blocco3-anestesia.js`).
-2. Lancia `node tools/aggiungi-lezioni.js extra/IL-TUO-FILE.js supabase/lezioni-NOME.sql`.
-   Lo script controlla gli errori (risposte giuste, coppie doppie, titoli ripetuti), aggiorna `content.js` e `seed.sql`
+1. Scrivi le lezioni nuove in un file dentro `privato/extra/` (vedi per esempio `extra/blocco3-anestesia.js`).
+2. Lancia `node tools/aggiungi-lezioni.js privato/extra/IL-TUO-FILE.js privato/lezioni-NOME.sql`.
+   Lo script controlla gli errori (risposte giuste, coppie doppie, titoli ripetuti), aggiorna `privato/content.js` e `privato/seed.sql`
    e crea un file SQL che aggiunge solo le lezioni nuove.
 3. Esegui quel file SQL in Supabase (SQL Editor). Rieseguirlo non crea doppioni.

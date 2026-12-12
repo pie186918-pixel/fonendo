@@ -7,7 +7,7 @@ const [extraFile, outSql] = process.argv.slice(2);
 if (!extraFile || !outSql) { console.error('Uso: node tools/aggiungi-lezioni.js EXTRA.js OUT.sql'); process.exit(1); }
 
 global.window = {};
-require(path.join(root, 'content.js'));
+require(path.join(root, 'privato', 'content.js'));
 const courses = window.SEED_COURSES;
 require(path.resolve(extraFile));
 const extra = window.SEED_EXTRA;
@@ -60,11 +60,11 @@ sql += 'commit;\n';
 if (errors.length) { console.error('ERRORI:\n' + errors.join('\n')); process.exit(1); }
 
 // content.js
-const head = fs.readFileSync(path.join(root, 'content.js'), 'utf8').split('window.SEED_COURSES')[0];
-fs.writeFileSync(path.join(root, 'content.js'), head + 'window.SEED_COURSES = ' + JSON.stringify(courses, null, 1) + ';\n');
+const head = fs.readFileSync(path.join(root, 'privato', 'content.js'), 'utf8').split('window.SEED_COURSES')[0];
+fs.writeFileSync(path.join(root, 'privato', 'content.js'), head + 'window.SEED_COURSES = ' + JSON.stringify(courses, null, 1) + ';\n');
 
 // seed.sql
-const seedHead = fs.readFileSync(path.join(root, 'supabase/seed.sql'), 'utf8').split('begin;')[0];
+const seedHead = fs.readFileSync(path.join(root, 'privato', 'seed.sql'), 'utf8').split('begin;')[0];
 let seed = seedHead + 'begin;\n';
 courses.forEach((c, ci) => {
   seed += `delete from public.lessons where course_id=${q(c.id)};\n`;
@@ -73,6 +73,6 @@ courses.forEach((c, ci) => {
   seed += '\n';
 });
 seed += 'commit;\n';
-fs.writeFileSync(path.join(root, 'supabase/seed.sql'), seed);
+fs.writeFileSync(path.join(root, 'privato', 'seed.sql'), seed);
 fs.writeFileSync(path.resolve(outSql), sql);
 console.log(`OK: ${added} lezioni aggiunte. Totale: ` + courses.map(c => `${c.id}=${c.lessons.length}`).join(', '));

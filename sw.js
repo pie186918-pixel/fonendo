@@ -1,6 +1,6 @@
 // Service worker di Fonendo: rende il sito installabile, lo fa aprire anche con poca rete e gestisce le notifiche.
-const CACHE = 'fonendo-v6';
-const SHELL = ['./', 'index.html', 'app.js?v=9', 'content.js?v=9', 'config.js?v=9', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'fonendo-v7';
+const SHELL = ['./', 'index.html', 'app.js?v=10', 'content.js?v=10', 'config.js?v=10', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}));
@@ -18,12 +18,12 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(req).then(r => r || caches.match('./')))
   );
 });
-// Notifiche push (per quando verranno inviate dal server)
+// Promemoria inviati dalla funzione Supabase "promemoria"
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data && e.data.text() }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Fonendo', {
-    body: d.body || 'È il momento della tua lezione di oggi!',
+    body: d.body || 'Una lezione breve ti aspetta.', tag: 'fonendo-promemoria',
     icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: d.url || './' }
   }));
 });

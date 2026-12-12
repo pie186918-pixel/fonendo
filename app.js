@@ -155,6 +155,7 @@ async function afterLogin() {
   } catch (err) { $('app').innerHTML = `<p class="wrap" style="padding-top:40px">Non riesco a caricare i dati: ${esc(err.message || err)}</p>`; return; }
   route();
   if (needsWelcome()) openWelcome(maybeShowAppSheet); else maybeShowAppSheet();
+  syncPush();
 }
 
 // ---------- navigazione ----------
@@ -294,7 +295,7 @@ function run(o) {
   L = Object.assign(o, { queue: o.steps.slice(), i: 0, hearts: (o.review || o.preview) ? MAX_VITE : vite(), right: 0, asked: 0, wrongOnce: new Set(), total: o.steps.length, wrongNow: false });
   const box = $('lesson'); box.style.setProperty('--c', o.color); box.hidden = false; document.body.style.overflow = 'hidden'; step();
 }
-function closeLesson() { $('lesson').hidden = true; document.body.style.overflow = ''; if (L && L.preview) { L = null; return; } L = null; route(); }
+function closeLesson() { $('lesson').hidden = true; document.body.style.overflow = ''; if (L && L.preview) { L = null; return; } const ask = L && L.askNotif; L = null; route(); if (ask) setTimeout(maybeAskNotif, 400); }
 function media(s) {
   let h = '';
   const src = safeUrl(s.img && s.img.src);
@@ -354,7 +355,7 @@ function grade(s, ok) {
 }
 function endScreen(won) {
   const acc = L.asked ? Math.round(L.right / L.asked * 100) : 100, gain = L.preview ? 0 : won ? 10 + L.right : L.right;
-  if (!L.preview) { if (won && L.review) cambiaVite(+1); P.xp += gain; if (won) { if (L.doneKey) P.done[L.doneKey] = true; if (!P.days.includes(today())) P.days.push(today()); } saveProgress(); }
+  if (!L.preview) { if (won && L.review) cambiaVite(+1); P.xp += gain; if (won) { if (L.doneKey && !L.review) L.askNotif = true; if (L.doneKey) P.done[L.doneKey] = true; if (!P.days.includes(today())) P.days.push(today()); } saveProgress(); }
   $('lesson').innerHTML = `<div class="stage"><div class="wrap end"><h2>${won ? (L.review ? 'Ripasso finito!' : 'Lezione completata!') : 'Vite finite'}</h2><p class="q" style="margin-top:12px;font-size:22px">${won ? esc(L.title) : 'Rileggi le schede e riprova: gli errori sono finiti nel ripasso. Il ripasso non toglie vite e, se lo finisci, te ne ridà una. Le altre si ricaricano da sole, una ogni 30 minuti.'}</p>
   <div class="tiles"><div class="tile"><b>+${gain}</b>XP</div><div class="tile"><b>${acc}%</b>precisione</div><div class="tile"><b>${streak()}</b>${streak() === 1 ? 'giorno' : 'giorni'} di fila</div></div>
   <button class="go" id="endBtn">Continua</button>${L.src && L.src.length ? `<p class="srcl">Fonti: ${L.src.map(s => esc(s.label)).join(' · ')}</p>` : ''}</div></div>`;
@@ -547,14 +548,90 @@ function installPart() {
     <li>Conferma con <b>Installa</b>.</li></ol><p class="note">Se il tasto Installa non compare, aspetta qualche secondo sulla pagina oppure usa il menu ⋮.</p>`;
   return `<p>Su computer, in Chrome o Edge clicca l'icona di installazione nella barra degli indirizzi, a destra.</p><p>Sul telefono apri <b>${esc(location.origin + location.pathname)}</b> e segui le istruzioni che compaiono.</p>`;
 }
+// Promemoria gentili: al massimo uno al giorno, solo se quel giorno non hai studiato (li manda la funzione Supabase "promemoria")
+let NS = null; // impostazioni promemoria dell'utente
+const b64u8 = b => { const p = '='.repeat((4 - b.length % 4) % 4), r = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...r].map(c => c.charCodeAt(0))); };
+const myTz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Rome'; } catch (e) { return 'Europe/Rome'; } };
+async function loadNotif() {
+  if (DEMO || !user) return null;
+  const r = await sb.from('notif_settings').select('*').eq('user_id', user.id).maybeSingle();
+  NS = r.data || null; return NS;
+}
+async function saveNotif(patch) {
+  const row = { user_id: user.id, enabled: true, ora: '18:30', tz: myTz(), ...(NS || {}), ...patch, updated_at: new Date().toISOString() };
+  delete row.ultimo_invio; delete row.created_at;
+  const r = await sb.from('notif_settings').upsert(row).select().single();
+  if (r.error) throw r.error; NS = r.data; return NS;
+}
+async function subscribePush() {
+  const k = await sb.rpc('get_vapid_public_key'); if (k.error || !k.data) throw new Error('I promemoria non sono ancora pronti sul server. Riprova tra qualche minuto.');
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (sub) { const cur = sub.options && sub.options.applicationServerKey; if (cur && btoa(String.fromCharCode(...new Uint8Array(cur))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') !== k.data) { await sub.unsubscribe(); sub = null; } }
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u8(k.data) });
+  const j = sub.toJSON();
+  const r = await sb.rpc('save_push_subscription', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+  if (r.error) throw r.error;
+}
+async function attivaPromemoria() {
+  const res = await Notification.requestPermission().catch(() => 'default');
+  if (res !== 'granted') return false;
+  await subscribePush();
+  await saveNotif({ enabled: true, tz: myTz() });
+  return true;
+}
+// All'avvio: se i promemoria sono attivi, ricollega in silenzio questo dispositivo (nuovo telefono, chiavi cambiate)
+async function syncPush() {
+  try { if (DEMO || !user || notifState() !== 'granted') return; await loadNotif(); if (NS && NS.enabled) await subscribePush(); } catch (e) {}
+}
 function notifPart() {
   const st = notifState();
-  if (st === 'granted') return '<p><b>Le notifiche sono attive.</b></p>';
+  if (DEMO) return '<p>In modalità demo i promemoria non sono disponibili.</p>';
   if (st === 'denied') return '<p>Le notifiche sono bloccate. Per riattivarle apri le impostazioni del browser (o del telefono) per questo sito e consenti le notifiche.</p>';
   if (st === 'unsupported') return IS_IOS && !isStandalone()
     ? '<p>Su iPhone le notifiche funzionano solo dall\'app installata (iOS 16.4 o più recente). Installala, aprila dall\'icona nella Home e attivale da lì, con il pulsante <b>App e notifiche</b>.</p>'
     : '<p>Questo browser non supporta le notifiche.</p>';
-  return '<p>Ricevi un avviso da Fonendo sul telefono.</p><button class="go ghost" id="notifBtn">Attiva le notifiche</button>';
+  const spiega = '<p class="note">Al massimo uno al giorno, all\'ora che scegli, e solo se quel giorno non hai ancora studiato. Se non apri Fonendo per un po\', arrivano sempre più di rado e dopo un mese si fermano.</p>';
+  if (st !== 'granted' || !NS) return '<p>Un promemoria gentile per non perdere il ritmo.</p>' + spiega + '<button class="go ghost" id="notifBtn">Attiva i promemoria</button>';
+  const oggi = today(), inPausa = NS.pausa_fino && NS.pausa_fino >= oggi;
+  return `<label class="row" style="gap:10px;align-items:center;margin:6px 0"><input type="checkbox" id="nOn" ${NS.enabled ? 'checked' : ''} style="width:22px;height:22px"> <b>Promemoria giornaliero</b></label>
+    <div class="row" style="gap:10px;align-items:center;margin:8px 0"><label for="nOra" style="margin:0">Ora</label><input type="time" id="nOra" min="08:00" max="21:00" step="900" value="${esc(String(NS.ora).slice(0, 5))}" style="width:auto" ${NS.enabled ? '' : 'disabled'}></div>
+    ${inPausa ? `<p>In pausa fino al ${esc(NS.pausa_fino.split('-').reverse().join('/'))}.</p>` : ''}
+    <div class="row" style="gap:8px;flex-wrap:wrap">${inPausa ? '<button class="go small ghost" id="nPausaOff">Togli la pausa</button>' : '<button class="go small ghost" id="nPausa" ' + (NS.enabled ? '' : 'disabled') + '>Pausa di 7 giorni</button>'}<button class="go small ghost" id="nTest" ${NS.enabled ? '' : 'disabled'}>Manda una prova</button></div>` + spiega;
+}
+function bindNotif() {
+  const msg = (t, ok) => { const m = $('appMsg'); if (m) { m.className = 'msg ' + (ok ? 'okm' : 'err'); m.textContent = t; } };
+  const salva = async (patch, testo) => { try { await saveNotif(patch); renderAppSheet(); if (testo) msg(testo, true); } catch (e) { msg(traduci(e), false); } };
+  if ($('notifBtn')) $('notifBtn').onclick = async () => {
+    $('notifBtn').disabled = true;
+    try { if (await attivaPromemoria()) { renderAppSheet(); msg('Promemoria attivati. Puoi cambiare l\'ora qui sotto.', true); } else renderAppSheet(); }
+    catch (e) { renderAppSheet(); msg(e.message || traduci(e), false); }
+  };
+  if ($('nOn')) $('nOn').onchange = async e => {
+    if (e.target.checked) { try { await subscribePush(); } catch (err) { msg(err.message || traduci(err), false); e.target.checked = false; return; } }
+    salva({ enabled: e.target.checked }, e.target.checked ? 'Promemoria attivati.' : 'Promemoria spenti.');
+  };
+  if ($('nOra')) $('nOra').onchange = e => { let v = e.target.value || '18:30'; if (v < '08:00') v = '08:00'; if (v > '21:00') v = '21:00'; salva({ ora: v, tz: myTz() }, 'Ora salvata: ' + v + '.'); };
+  if ($('nPausa')) $('nPausa').onclick = () => { const d = new Date(); d.setDate(d.getDate() + 7); salva({ pausa_fino: dayKey(d) }, 'Promemoria in pausa per 7 giorni.'); };
+  if ($('nPausaOff')) $('nPausaOff').onclick = () => salva({ pausa_fino: null }, 'Pausa tolta.');
+  if ($('nTest')) $('nTest').onclick = async () => {
+    $('nTest').disabled = true;
+    try { await subscribePush(); const r = await sb.functions.invoke('promemoria', { body: { test: true } }); if (r.error) throw r.error; msg(r.data && r.data.inviate ? 'Notifica di prova inviata: dovrebbe arrivare tra pochi secondi.' : 'Nessun dispositivo trovato: riattiva i promemoria.', !!(r.data && r.data.inviate)); }
+    catch (e) { msg('Non sono riuscito a mandare la prova. Riprova tra poco.', false); }
+    $('nTest').disabled = false;
+  };
+}
+// Dopo la prima lezione completata: una sola volta, una domanda gentile
+function maybeAskNotif() {
+  if (DEMO || !user || LS.get('fonendo-notif-asked', false) || notifState() !== 'default' || $('appSheet') || $('notifAsk')) return;
+  LS.set('fonendo-notif-asked', true);
+  const d = document.createElement('div'); d.id = 'notifAsk'; d.className = 'sheet';
+  d.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-labelledby="naT"><img class="appicon" src="icons/icon-192.png" alt="">
+    <h2 id="naT">Vuoi un promemoria?</h2><p>Al massimo uno al giorno, alle 18:30, e solo se quel giorno non hai ancora studiato. Puoi cambiare l'ora o spegnerlo quando vuoi da <b>App e notifiche</b>.</p>
+    <div class="msg" id="naMsg"></div><div class="row" style="margin-top:18px;justify-content:flex-end;gap:8px"><button class="go ghost" id="naNo">No, grazie</button><button class="go" id="naSi">Sì, attiva</button></div></div>`;
+  document.body.appendChild(d);
+  $('naNo').onclick = () => d.remove();
+  $('naSi').onclick = async () => { $('naSi').disabled = true; try { await attivaPromemoria(); d.remove(); } catch (e) { $('naMsg').className = 'msg err'; $('naMsg').textContent = e.message || traduci(e); $('naSi').disabled = false; } };
 }
 function renderAppSheet() {
   const box = $('appSheet'); if (!box) return;
@@ -572,13 +649,7 @@ function renderAppSheet() {
     if (r && r.outcome === 'accepted') { $('appMsg').className = 'msg okm'; $('appMsg').textContent = 'Fonendo è stato installato: lo trovi nella schermata Home.'; }
     renderAppSheetKeepMsg();
   };
-  if ($('notifBtn')) $('notifBtn').onclick = async () => {
-    const res = await Notification.requestPermission().catch(() => 'default');
-    if (res === 'granted') {
-      try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('Fonendo', { body: 'Notifiche attivate!', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png' }); } catch (e) {}
-    }
-    renderAppSheet();
-  };
+  bindNotif();
 }
 function renderAppSheetKeepMsg() { const m = $('appMsg') ? $('appMsg').outerHTML : ''; renderAppSheet(); if (m && $('appMsg')) $('appMsg').outerHTML = m; }
 function openAppSheet() {
@@ -586,6 +657,7 @@ function openAppSheet() {
   const d = document.createElement('div'); d.id = 'appSheet'; d.className = 'sheet';
   d.addEventListener('click', e => { if (e.target === d) closeAppSheet(); });
   document.body.appendChild(d); renderAppSheet(); $('appDone').focus();
+  loadNotif().then(() => { if ($('appSheet')) renderAppSheetKeepMsg(); }).catch(() => {});
 }
 function closeAppSheet() { LS.set('fonendo-app-sheet-seen', true); const d = $('appSheet'); if (d) d.remove(); }
 function maybeShowAppSheet() {

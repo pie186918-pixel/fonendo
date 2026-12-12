@@ -134,10 +134,11 @@ figcaption a{color:#ddd}
 .ok .go{background:var(--ok);box-shadow:0 5px 0 color-mix(in srgb,var(--ok) 60%,#000)}
 .ko .go{background:var(--bad);box-shadow:0 5px 0 color-mix(in srgb,var(--bad) 60%,#000)}
 .end{text-align:center;padding-top:6vh}
-.end h2{font-size:clamp(34px,5vw,46px);color:var(--c)}
+.end{--ct:light-dark(var(--c),color-mix(in srgb,var(--c) 55%,#fff))}
+.end h2{font-size:clamp(34px,5vw,46px);color:var(--ct)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:26px 0}
-.tile{border:2px solid var(--c);border-radius:16px;padding:14px}
-.tile b{display:block;font:600 34px Fredoka,sans-serif;color:var(--c)}
+.tile{border:2px solid var(--ct,var(--c));border-radius:16px;padding:14px}
+.tile b{display:block;font:600 34px Fredoka,sans-serif;color:var(--ct,var(--c))}
 .srcl{font-size:14px;color:var(--mute);margin-top:18px}
 /* prima pagina e ospite */
 .land{margin-top:5vh}
@@ -200,9 +201,9 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
 <div id="app"><p class="wrap" style="padding-top:40px">Caricamento…</p></div>
 <div id="lesson" hidden></div>
 <script src="vendor/supabase.js"></script>
-<script src="config.js?v=16"></script>
-<script src="content.js?v=16"></script>
-<script src="mascotte.js?v=16"></script>
-<script src="app.js?v=16"></script>
+<script src="config.js?v=17"></script>
+<script src="content.js?v=17"></script>
+<script src="mascotte.js?v=17"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

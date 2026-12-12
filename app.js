@@ -18,32 +18,68 @@ const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2,
 const today = () => dayKey(new Date());
 const clone = o => JSON.parse(JSON.stringify(o));
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id' + Date.now() + Math.random().toString(16).slice(2));
+const hashStr = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+
+// ---------- "Ricordi?": esercizi di richiamo creati dalle schede ----------
+// Da ogni scheda si prende una frase con una parola in **grassetto**: la parola sparisce e lo studente prova a ricordarla.
+// Si generano al volo, quindi funzionano anche con le schede nuove scritte dai gestori, senza toccare il database.
+const recallTermOk = t => { const w = t.split(/\s+/).length; return t.length >= 3 && t.length <= 40 && w <= 5 && !/[:;]/.test(t); };
+function makeRecall(s, key) {
+  if (!s || s.t !== 'learn' || !s.b) return null;
+  const frasi = s.b.replace(/([.!?])\s+/g, '$1\n').split(/\n+/).map(x => x.trim()).filter(Boolean);
+  const cand = [];
+  for (const f of frasi) {
+    const ms = [...f.matchAll(/\*\*(.+?)\*\*/g)]; if (!ms.length || ms.length > 2) continue;
+    const txt = f.replace(/\*\*/g, ''); if (txt.length < 50 || txt.length > 200 || txt.split(/\s+/).length < 8) continue;
+    for (const m of ms) {
+      const term = m[1].trim(); if (!recallTermOk(term)) continue;
+      const i = txt.indexOf(term); if (i < 0 || txt.indexOf(term, i + 1) >= 0) continue;
+      cand.push({ before: txt.slice(0, i), term, after: txt.slice(i + term.length) });
+    }
+  }
+  if (!cand.length) return null;
+  const p = cand[hashStr(key) % cand.length];
+  return { t: 'recall', h: s.h || '', before: p.before, term: p.term, after: p.after, key: key + ':r' };
+}
+// Ogni "Ricordi?" arriva dopo almeno un esercizio, non subito dopo la scheda: così si ricorda davvero, non si ricopia.
+function buildSteps(l) {
+  const out = [], pend = [];
+  (l.steps || []).forEach((s, i) => {
+    const st = { ...s, key: l.id + ':' + i };
+    out.push(st);
+    if (s.t === 'learn') { const r = makeRecall(s, l.id + ':' + i); if (r) pend.push({ card: r, wait: 1 }); }
+    else { pend.forEach(p => p.wait--); while (pend.length && pend[0].wait <= 0) out.push(pend.shift().card); }
+  });
+  while (pend.length) out.push(pend.shift().card);
+  return out;
+}
 const ICON = {
   fire: '<svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-5 0-9z" fill="#ff8a1f"/></svg>',
   star: '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#ffc400"/></svg>',
-  rev: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.3 5.7M4 18v-6h6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
-  heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="currentColor"/></svg>'
+  rev: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.3 5.7M4 18v-6h6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>'
 };
 
 // ---------- stato ----------
 let user = null, profile = null, courses = [], P = { xp: 0, done: {}, review: [], days: [] };
 let view = 'home', edCourse = null, edLesson = null;
-const isEditor = () => DEMO || (profile && (profile.role === 'gestore' || profile.role === 'admin'));
-const isAdmin = () => !DEMO && profile && profile.role === 'admin';
+// GUEST: si prova l'app senza account; corsi da content.js e progressi salvati solo in questo browser
+let GUEST = false;
+const isEditor = () => DEMO || (!GUEST && profile && (profile.role === 'gestore' || profile.role === 'admin'));
+const isAdmin = () => !DEMO && !GUEST && profile && profile.role === 'admin';
 
-// ---------- dati: demo (browser) ----------
+// ---------- dati: demo e ospite (browser) ----------
 const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-function demoCourses() {
-  const saved = LS.get('vetlingo-demo-courses', null);
-  if (saved) return saved;
+function seedCourses() {
   return (window.SEED_COURSES || []).map((c, ci) => ({ id: c.id, name: c.name, description: c.description, color: c.color, position: ci, sources: c.sources,
     lessons: c.lessons.map((l, li) => ({ id: c.id + '-' + li, course_id: c.id, name: l.name, position: li, steps: l.steps })) }));
 }
+function demoCourses() { return LS.get('vetlingo-demo-courses', null) || seedCourses(); }
 
 // ---------- dati: API ----------
 const api = {
   async loadCourses() {
     if (DEMO) return demoCourses();
+    if (GUEST) return seedCourses();
     const [c, l] = await Promise.all([
       sb.from('courses').select('*').order('position'),
       sb.from('lessons').select('*').order('position')
@@ -71,11 +107,13 @@ const api = {
   },
   async loadProgress() {
     if (DEMO) return LS.get('vetlingo-demo-progress', null);
+    if (GUEST) return LS.get('fonendo-ospite', null);
     const r = await sb.from('progress').select('*').eq('user_id', user.id).maybeSingle();
     if (r.error) throw r.error; return r.data;
   },
   async saveProgress() {
     if (DEMO) { LS.set('vetlingo-demo-progress', P); return; }
+    if (GUEST) { LS.set('fonendo-ospite', P); return; }
     const r = await sb.from('progress').upsert({ user_id: user.id, xp: P.xp, done: P.done, review: P.review, days: P.days, updated_at: new Date().toISOString() });
     if (r.error) console.warn(r.error);
   },
@@ -87,24 +125,61 @@ const saveProgress = () => { clearTimeout(saveTimer); saveTimer = setTimeout(() 
 
 // ---------- avvio e login ----------
 async function boot() {
-  if (!DEMO && !sb) { $('app').innerHTML = '<p class="wrap" style="padding-top:40px">Non riesco a caricare Supabase. Controlla la connessione e ricarica la pagina.</p>'; return; }
+  if (!DEMO && !sb) { if (LS.get('fonendo-ospite-attivo', false)) { startGuest(); return; } renderLanding('Il servizio di accesso non risponde: puoi comunque provare senza account.'); return; }
   if (DEMO) { await afterLogin(); return; }
   sb.auth.onAuthStateChange((ev, session) => {
     if (ev === 'PASSWORD_RECOVERY') { RECOVERY = true; renderAuth('newpass'); return; }
-    if (ev === 'SIGNED_OUT') { user = null; profile = null; renderAuth('login'); }
+    if (ev === 'SIGNED_OUT') { user = null; profile = null; P = { xp: 0, done: {}, review: [], days: [] }; renderLanding(); }
   });
   const { data } = await sb.auth.getSession();
   if (location.hash && /access_token|error/.test(location.hash)) history.replaceState(null, '', location.pathname);
   if (RECOVERY && data.session) { renderAuth('newpass'); return; }
   if (data.session) { user = data.session.user; await afterLogin(); return; }
   if (AUTH_ERR) { renderAuth('reset', AUTH_ERR === 'otp_expired' || /expired|invalid/i.test(AUTH_ERR) ? 'Il link è scaduto o è già stato usato. Chiedine uno nuovo qui sotto.' : 'Il link non ha funzionato (' + AUTH_ERR + '). Riprova.'); $('aMsg').className = 'msg err'; return; }
-  renderAuth('login');
+  // Chi ha già provato senza account ritrova subito i suoi progressi
+  if (LS.get('fonendo-ospite-attivo', false)) { startGuest(); return; }
+  renderLanding();
+}
+
+// Prima pagina: si capisce cos'è e si può provare subito, senza registrarsi
+function renderLanding(note) {
+  GUEST = false;
+  const nc = (window.SEED_COURSES || []).length, nl = (window.SEED_COURSES || []).reduce((n, c) => n + c.lessons.length, 0);
+  $('app').innerHTML = `<div class="auth land"><img class="appicon" src="icons/icon-192.png" alt=""><h1>Fonendo</h1>
+  <p class="sub">Veterinaria per cani e gatti, in lezioni da pochi minuti.</p>
+  <ul class="why">
+   <li><b>Per chi:</b> studenti di veterinaria, ASV e tecnici veterinari.</li>
+   <li><b>Cosa:</b> ${nc} corsi e ${nl} lezioni, dalla visita clinica alla chirurgia, con casi da risolvere.</li>
+   <li><b>Come:</b> scegli, abbini, ricordi. Gli errori tornano nel ripasso finché non li sai.</li>
+  </ul>
+  <button class="go wide" id="tryBtn">Prova subito, senza account</button>
+  <div class="row" style="justify-content:space-between;margin-top:10px"><button class="link" data-m="login">Ho già un account</button><button class="link" data-m="signup">Crea un account</button></div>
+  ${note ? `<p class="msg err">${esc(note)}</p>` : ''}<p class="disc">Materiale per studiare: non sostituisce il veterinario, il prontuario dei farmaci o le fonti indicate in ogni corso.</p></div>`;
+  $('tryBtn').onclick = startGuest;
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => renderAuth(b.dataset.m));
+}
+function startGuest() { GUEST = true; user = null; profile = null; LS.set('fonendo-ospite-attivo', true); afterLogin(); }
+// Dopo la registrazione o l'accesso, le lezioni fatte da ospite passano nell'account
+async function mergeGuest() {
+  const g = LS.get('fonendo-ospite', null);
+  LS.set('fonendo-ospite-attivo', false);
+  if (!g) return;
+  const map = {};
+  (window.SEED_COURSES || []).forEach(c => c.lessons.forEach((l, li) => { const real = courses.find(x => x.id === c.id)?.lessons.find(x => x.name === l.name); if (real) map[c.id + '-' + li] = real.id; }));
+  for (const k of Object.keys(g.done || {})) if (map[k]) P.done[map[k]] = true;
+  P.xp += g.xp || 0;
+  P.days = [...new Set([...(P.days || []), ...(g.days || [])])];
+  for (const r of g.review || []) { const [lid, ...rest] = String(r).split(':'); if (map[lid]) { const nk = [map[lid], ...rest].join(':'); if (!P.review.includes(nk)) P.review.push(nk); } }
+  LS.set('fonendo-ospite', null);
+  await api.saveProgress();
 }
 
 function renderAuth(mode, note) {
+  if (!sb) { renderLanding('Il servizio di accesso non risponde. Riprova tra poco.'); return; }
   const titles = { login: 'Accedi', signup: 'Crea un account', reset: 'Recupera la password', newpass: 'Scegli la nuova password' };
-  $('app').innerHTML = `<div class="auth"><h1>Fonendo</h1><p class="sub">Veterinaria per cani e gatti, una lezione alla volta.</p>
-  <form class="panel" id="authForm"><h2 style="font-size:26px">${titles[mode]}</h2>
+  const guestNote = mode === 'signup' && LS.get('fonendo-ospite', null) ? '<p class="note">Le lezioni che hai già fatto senza account verranno salvate nel nuovo account.</p>' : '';
+  $('app').innerHTML = `<div class="auth"><h1>Fonendo</h1><p class="sub">Veterinaria per cani e gatti, in lezioni da pochi minuti.</p>
+  <form class="panel" id="authForm"><h2 style="font-size:26px">${titles[mode]}</h2>${guestNote}
    ${mode === 'signup' ? '<label for="aName">Nome</label><input id="aName" autocomplete="name" required>' : ''}
    ${mode !== 'newpass' ? '<label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" required>' : ''}
    ${mode !== 'reset' ? `<label for="aPass">Password</label><input id="aPass" type="password" minlength="6" autocomplete="${mode === 'login' ? 'current-password' : 'new-password'}" required>` : ''}
@@ -113,22 +188,23 @@ function renderAuth(mode, note) {
   </form>
   <div class="row" style="justify-content:space-between;margin-top:8px">
    ${mode === 'login' ? '<button class="link" data-m="signup">Non hai un account? Registrati</button><button class="link" data-m="reset">Password dimenticata?</button>' : '<button class="link" data-m="login">Torna all\'accesso</button>'}
-  </div></div>`;
-  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => renderAuth(b.dataset.m));
+  </div>
+  ${mode !== 'newpass' ? '<div class="row" style="margin-top:4px"><button class="link" data-m="guest">← Continua senza account</button></div>' : ''}</div>`;
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => b.dataset.m === 'guest' ? startGuest() : renderAuth(b.dataset.m));
   $('authForm').onsubmit = async e => {
     e.preventDefault();
     const m = $('aMsg'); m.className = 'msg'; m.textContent = 'Un attimo…';
     const email = $('aEmail')?.value.trim(), pass = $('aPass')?.value;
     try {
-      if (mode === 'login') { const r = await sb.auth.signInWithPassword({ email, password: pass }); if (r.error) throw r.error; user = r.data.user; await afterLogin(); }
+      if (mode === 'login') { const r = await sb.auth.signInWithPassword({ email, password: pass }); if (r.error) throw r.error; user = r.data.user; GUEST = false; await afterLogin(); }
       if (mode === 'signup') {
         const r = await sb.auth.signUp({ email, password: pass, options: { data: { display_name: $('aName').value.trim() }, emailRedirectTo: location.origin + location.pathname } });
         if (r.error) throw r.error;
-        if (r.data.session) { user = r.data.user; await afterLogin(); }
+        if (r.data.session) { user = r.data.user; GUEST = false; await afterLogin(); }
         else { m.className = 'msg okm'; m.textContent = 'Fatto! Controlla la tua email e clicca il link di conferma, poi accedi.'; }
       }
       if (mode === 'reset') { const r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }); if (r.error) throw r.error; m.className = 'msg okm'; m.textContent = 'Ti ho mandato un link per cambiare la password.'; }
-      if (mode === 'newpass') { const r = await sb.auth.updateUser({ password: pass }); if (r.error) throw r.error; RECOVERY = false; history.replaceState(null, '', location.pathname); user = r.data.user; await afterLogin(); }
+      if (mode === 'newpass') { const r = await sb.auth.updateUser({ password: pass }); if (r.error) throw r.error; RECOVERY = false; history.replaceState(null, '', location.pathname); user = r.data.user; GUEST = false; await afterLogin(); }
     } catch (err) { m.className = 'msg err'; m.textContent = traduci(err); }
   };
 }
@@ -145,15 +221,18 @@ function traduci(err) {
 async function afterLogin() {
   $('app').innerHTML = '<p class="wrap" style="padding-top:40px">Caricamento dei corsi…</p>';
   try {
-    if (!DEMO) {
+    if (!DEMO && !GUEST) {
       const r = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
       profile = r.data || { role: 'studente', email: user.email };
     }
     courses = await api.loadCourses();
     const p = await api.loadProgress();
-    if (p) P = { xp: p.xp || 0, done: p.done || {}, review: p.review || [], days: p.days || [] };
+    P = p ? { xp: p.xp || 0, done: p.done || {}, review: p.review || [], days: p.days || [] } : { xp: 0, done: {}, review: [], days: [] };
+    delete P.done._vite; // le vite non ci sono più
+    if (!DEMO && !GUEST) await mergeGuest();
   } catch (err) { $('app').innerHTML = `<p class="wrap" style="padding-top:40px">Non riesco a caricare i dati: ${esc(err.message || err)}</p>`; return; }
   route();
+  if (GUEST) return;
   if (needsWelcome()) openWelcome(maybeShowAppSheet); else maybeShowAppSheet();
   syncPush();
 }
@@ -166,15 +245,14 @@ function route() {
   if (view === 'editor') renderEditor();
   if (view === 'utenti') renderUsers();
 }
-window.addEventListener('hashchange', () => { if (DEMO || user) route(); });
+window.addEventListener('hashchange', () => { if (DEMO || user || GUEST) route(); });
 
 function header() {
-  const name = DEMO ? 'Modalità demo' : esc(profile?.display_name || profile?.email || user?.email || '');
-  const role = DEMO ? '' : ` · ${esc(profile?.role || 'studente')}`;
+  const name = DEMO ? 'Modalità demo' : GUEST ? 'Ospite' : esc(profile?.display_name || profile?.email || user?.email || '');
+  const role = DEMO || GUEST ? '' : ` · ${esc(profile?.role || 'studente')}`;
   return `<header class="top wrap"><div class="topbar"><div><h1>Fonendo</h1><p class="sub">Cani e gatti. ${name}${role}</p></div>
   <div class="stats">
    <span class="chip" title="Giorni di fila">${ICON.fire}${streak()}&nbsp;${streak() === 1 ? 'giorno' : 'giorni'}</span>
-   <span class="chip vchip" id="vChip" title="${vite() < MAX_VITE ? 'Prossima vita tra ' + prossimaVita() : 'Vite piene'}">${ICON.heart}<b>${vite()}</b></span>
    <span class="chip" title="Punti esperienza">${ICON.star}${P.xp}&nbsp;XP</span>
    <button class="chip" id="revBtn" ${P.review.length ? '' : 'disabled'}>${ICON.rev}Ripasso (${P.review.length})</button>
   </div></div>
@@ -183,47 +261,21 @@ function header() {
    ${isEditor() ? `<a class="chip ${view === 'editor' ? 'on' : ''}" href="#editor">Modifica corsi</a>` : ''}
    ${isAdmin() ? `<a class="chip ${view === 'utenti' ? 'on' : ''}" href="#utenti">Utenti e ruoli</a>` : ''}
    <button class="chip" id="appBtn">${isStandalone() ? 'App e notifiche' : 'Installa app'}</button>
-   ${DEMO ? '' : '<button class="chip" id="outBtn">Esci</button>'}
+   ${DEMO || GUEST ? '' : '<button class="chip" id="outBtn">Esci</button>'}
+   ${GUEST ? '<button class="chip" id="gOut">Accedi</button>' : ''}
   </nav>
   ${DEMO ? '<div class="demo">Modalità demo: Supabase non è ancora collegato, quindi niente login e i dati restano in questo browser. Inserisci URL e chiave in config.js per attivare gli account.</div>' : ''}
+  ${GUEST ? '<div class="demo">Stai provando Fonendo senza account: i progressi restano solo su questo dispositivo. <button class="link inl" id="gSign">Crea un account gratuito</button> per salvarli e ritrovarli ovunque.</div>' : ''}
   </header>`;
 }
 function bindHeader() {
   $('revBtn').onclick = startReview;
   $('appBtn').onclick = openAppSheet;
   if ($('outBtn')) $('outBtn').onclick = () => sb.auth.signOut();
+  if ($('gSign')) $('gSign').onclick = () => renderAuth('signup');
+  if ($('gOut')) $('gOut').onclick = () => renderAuth('login');
 }
-// ---------- vite (come su Duolingo) ----------
-// Salvate nei progressi dell'account (dentro "done", chiave _vite) così valgono su tutti i dispositivi.
-const MAX_VITE = 5, RICARICA_MS = 30 * 60 * 1000;
-function vite() {
-  let v = P.done._vite;
-  if (!v || typeof v.n !== 'number') v = { n: MAX_VITE, t: Date.now() };
-  if (v.n < MAX_VITE) { const k = Math.floor((Date.now() - v.t) / RICARICA_MS); if (k > 0) { v.n = Math.min(MAX_VITE, v.n + k); v.t += k * RICARICA_MS; } }
-  if (v.n >= MAX_VITE) v = { n: MAX_VITE, t: Date.now() };
-  P.done._vite = v; return v.n;
-}
-function cambiaVite(d) {
-  const prima = vite(); const v = P.done._vite;
-  v.n = Math.max(0, Math.min(MAX_VITE, prima + d));
-  if (prima >= MAX_VITE && v.n < MAX_VITE) v.t = Date.now();
-  if (v.n >= MAX_VITE) v.t = Date.now();
-  return v.n;
-}
-function prossimaVita() {
-  if (vite() >= MAX_VITE) return '';
-  const ms = Math.max(0, RICARICA_MS - (Date.now() - P.done._vite.t)), m = Math.ceil(ms / 60000);
-  return m <= 1 ? 'meno di un minuto' : m + ' minuti';
-}
-function senzaVite() {
-  const box = $('lesson'); box.style.setProperty('--c', '#e5484d'); box.hidden = false; document.body.style.overflow = 'hidden';
-  box.innerHTML = `<div class="stage"><div class="wrap end"><h2>Hai finito le vite</h2><p class="q" style="margin-top:12px;font-size:20px">La prossima vita arriva tra ${prossimaVita()}. Le vite si ricaricano da sole: una ogni 30 minuti, fino a ${MAX_VITE}.</p>
-  <p style="margin-top:10px">Intanto puoi fare il <b>ripasso</b>: non toglie vite e, se lo finisci, te ne ridà una.</p>
-  ${P.review.length ? '<button class="go" id="nvRev">Fai il ripasso</button>' : ''}<button class="go" id="nvOk" style="margin-left:8px;${P.review.length ? 'background:#888' : ''}">Torna ai corsi</button></div></div>`;
-  $('nvOk').onclick = () => { box.hidden = true; document.body.style.overflow = ''; route(); };
-  if ($('nvRev')) $('nvRev').onclick = startReview;
-}
-setInterval(() => { const c = $('vChip'); if (c && $('lesson').hidden) { const n = vite(); c.querySelector('b').textContent = n; c.title = n < MAX_VITE ? 'Prossima vita tra ' + prossimaVita() : 'Vite piene'; } }, 30000);
+// Niente "vite": sbagliare fa parte dello studio. Una domanda sbagliata torna alla fine della lezione e finisce nel ripasso.
 
 function streak() {
   const set = new Set(P.days); let n = 0; const d = new Date();
@@ -282,17 +334,24 @@ const ro = new ResizeObserver(() => { if (view === 'home') drawPaths(); }); ro.o
 // ---------- lezione ----------
 let L;
 function startLesson(c, l) {
-  if (vite() <= 0) return senzaVite();
-  run({ color: c.color, title: l.name, steps: (l.steps || []).map((s, i) => ({ ...s, key: l.id + ':' + i })), doneKey: l.id, src: c.sources });
+  run({ color: c.color, title: l.name, steps: buildSteps(l), doneKey: l.id, src: c.sources });
 }
 function startReview() {
-  const steps = P.review.map(k => { const [lid, si] = k.split(':'); for (const c of courses) { const l = c.lessons.find(x => x.id === lid); if (l && l.steps[si]) return { ...l.steps[si], key: k, color: c.color }; } return null; }).filter(Boolean);
+  const steps = P.review.map(k => {
+    const [lid, si, kind] = k.split(':');
+    for (const c of courses) {
+      const l = c.lessons.find(x => x.id === lid); if (!l || !l.steps[si]) continue;
+      const s = kind === 'r' ? makeRecall(l.steps[si], lid + ':' + si) : { ...l.steps[si], key: k };
+      return s ? { ...s, key: k, color: c.color } : null;
+    }
+    return null;
+  }).filter(Boolean);
   P.review = P.review.filter(k => steps.some(s => s.key === k));
   if (!steps.length) { saveProgress(); route(); return; }
   run({ color: '#e07b00', title: 'Ripasso', steps: shuffle(steps), review: true });
 }
 function run(o) {
-  L = Object.assign(o, { queue: o.steps.slice(), i: 0, hearts: (o.review || o.preview) ? MAX_VITE : vite(), right: 0, asked: 0, wrongOnce: new Set(), total: o.steps.length, wrongNow: false });
+  L = Object.assign(o, { queue: o.steps.slice(), i: 0, right: 0, asked: 0, wrongOnce: new Set(), total: o.steps.length, wrongNow: false });
   const box = $('lesson'); box.style.setProperty('--c', o.color); box.hidden = false; document.body.style.overflow = 'hidden'; step();
 }
 function closeLesson() { $('lesson').hidden = true; document.body.style.overflow = ''; if (L && L.preview) { L = null; return; } const ask = L && L.askNotif; L = null; route(); if (ask) setTimeout(maybeAskNotif, 400); }
@@ -305,18 +364,30 @@ function media(s) {
 function extLink(s) { const u = safeUrl(s.link && s.link.url); return u ? `<a class="ext" href="${esc(u)}" target="_blank" rel="noopener">${esc(s.link.label || 'Apri la fonte')} ↗</a>` : ''; }
 function step() {
   const box = $('lesson');
-  if (!L.review && L.hearts <= 0) return endScreen(false);
   if (!L.queue.length) return endScreen(true);
   const s = L.queue[0]; let body = '', ready = false;
   if (s.color) box.style.setProperty('--c', s.color);
   if (s.t === 'learn') { body = `<p class="kind">Impara</p>${media(s)}<div class="learn"><h3>${esc(s.h)}</h3>${md(s.b)}${extLink(s)}</div>`; ready = true; }
-  else if (s.t === 'mc') body = `<p class="kind">Scegli la risposta giusta</p>${media(s)}<h2 class="q">${esc(s.q)}</h2><div class="opts">${(s.o || []).map((x, i) => `<button class="opt" data-i="${i}">${esc(x)}</button>`).join('')}</div>${extLink(s)}`;
+  // Le risposte vengono mescolate ogni volta: la posizione non dice niente
+  else if (s.t === 'mc') body = `<p class="kind">Scegli la risposta giusta</p>${media(s)}<h2 class="q">${esc(s.q)}</h2><div class="opts">${shuffle((s.o || []).map((x, i) => [x, i])).map(([x, i]) => `<button class="opt" data-i="${i}">${esc(x)}</button>`).join('')}</div>${extLink(s)}`;
+  else if (s.t === 'recall') { body = `<p class="kind">Ricordi?</p><p class="rh">Dalla scheda «${esc(s.h)}»</p><h2 class="q rc">${esc(s.before)}<span class="blank" id="blank">…</span>${esc(s.after)}</h2><p class="hint">Pensa alla parola che manca, poi controlla. Sii sincero: quello che non sai torna nel ripasso.</p>`; ready = true; }
   else if (s.t === 'tf') body = `<p class="kind">Vero o falso?</p>${media(s)}<h2 class="q">${esc(s.q)}</h2><div class="opts tf"><button class="opt" data-i="1">Vero</button><button class="opt" data-i="0">Falso</button></div>`;
   else if (s.t === 'match') { const A = shuffle((s.p || []).map((p, i) => [p[0], i])), B = shuffle((s.p || []).map((p, i) => [p[1], i])); body = `<p class="kind">Abbina le coppie</p><h2 class="q">${esc(s.q)}</h2><div class="match"><div class="col">${A.map(x => `<button class="opt" data-side="l" data-i="${x[1]}">${esc(x[0])}</button>`).join('')}</div><div class="col">${B.map(x => `<button class="opt" data-side="r" data-i="${x[1]}">${esc(x[0])}</button>`).join('')}</div></div>`; }
-  box.innerHTML = `<div class="wrap lbar"><button class="x" id="xBtn" aria-label="Esci">×</button><div class="pbar"><i style="width:${Math.min(100, L.i / Math.max(1, L.total) * 100)}%"></i></div><span class="hearts">${ICON.heart}<span id="hN">${L.review ? '∞' : L.hearts}</span></span></div>
+  box.innerHTML = `<div class="wrap lbar"><button class="x" id="xBtn" aria-label="Esci">×</button><div class="pbar"><i style="width:${Math.min(100, L.i / Math.max(1, L.total) * 100)}%"></i></div><span class="cnt">${Math.min(L.i + 1, L.total)}/${L.total}</span></div>
   <div class="stage"><div class="wrap">${body}</div></div>
-  <div class="foot" id="foot"><div class="wrap"><div class="fb" id="fb"></div><button class="go" id="goBtn" ${ready ? '' : 'disabled'}>${s.t === 'learn' ? 'Ho capito' : 'Controlla'}</button></div></div>`;
+  <div class="foot" id="foot"><div class="wrap"><div class="fb" id="fb"></div><span class="row" id="rcBtns" hidden><button class="go ghost" id="rcNo">Non lo sapevo</button><button class="go" id="rcYes">Lo sapevo</button></span><button class="go" id="goBtn" ${ready ? '' : 'disabled'}>${s.t === 'learn' ? 'Ho capito' : s.t === 'recall' ? 'Mostra' : 'Controlla'}</button></div></div>`;
   $('xBtn').onclick = closeLesson;
+  if (s.t === 'recall') {
+    let shown = false;
+    $('goBtn').onclick = () => {
+      if (shown) { L.queue.shift(); if (!L.wrongNow) L.i = Math.min(L.total, L.i + 1); L.wrongNow = false; return step(); }
+      shown = true; $('blank').textContent = s.term; $('blank').classList.add('on');
+      $('goBtn').hidden = true; $('rcBtns').hidden = false; $('rcYes').focus();
+    };
+    const pick = ok => { $('rcBtns').hidden = true; $('goBtn').hidden = false; grade(s, ok); };
+    $('rcYes').onclick = () => pick(true); $('rcNo').onclick = () => pick(false);
+    return;
+  }
   let sel = null, checked = false, mL = null, matched = 0, mErr = false;
   const opts = box.querySelectorAll('.opt');
   if (s.t === 'mc' || s.t === 'tf') opts.forEach(b => b.onclick = () => { if (checked) return; opts.forEach(x => x.classList.remove('sel')); b.classList.add('sel'); sel = +b.dataset.i; $('goBtn').disabled = false; });
@@ -344,24 +415,26 @@ function grade(s, ok) {
     fb.innerHTML = `<strong>${['Esatto!', 'Perfetto!', 'Ottimo!', 'Giusto!'][L.asked % 4]}</strong>${s.why ? `<p>${esc(s.why)}</p>` : ''}`;
     if (L.review) P.review = P.review.filter(k => k !== s.key);
   } else {
-    if (!L.review && !L.preview) L.hearts = cambiaVite(-1);
     L.wrongNow = true; foot.className = 'foot ko';
-    fb.innerHTML = `<strong>Non proprio.</strong><p>${right != null ? 'Risposta giusta: ' + esc(right) + '. ' : s.t === 'match' ? 'Hai sbagliato qualche coppia. ' : ''}${esc(s.why || '')}</p>`;
+    fb.innerHTML = s.t === 'recall' ? '<strong>Lo ripassiamo.</strong><p>Questa frase tornerà alla fine della lezione e nel ripasso.</p>'
+      : `<strong>Non proprio.</strong><p>${right != null ? 'Risposta giusta: ' + esc(right) + '. ' : s.t === 'match' ? 'Hai sbagliato qualche coppia. ' : ''}${esc(s.why || '')}</p>`;
     if (!L.preview && !P.review.includes(s.key)) P.review.push(s.key);
     if (!L.wrongOnce.has(s.key)) { L.wrongOnce.add(s.key); L.queue.push(s); }
   }
   if (!L.preview) saveProgress();
-  $('goBtn').disabled = false; $('goBtn').textContent = 'Continua'; $('hN').textContent = L.review ? '∞' : L.hearts;
+  $('goBtn').disabled = false; $('goBtn').textContent = 'Continua';
 }
-function endScreen(won) {
-  const acc = L.asked ? Math.round(L.right / L.asked * 100) : 100, gain = L.preview ? 0 : won ? 10 + L.right : L.right;
-  if (!L.preview) { if (won && L.review) cambiaVite(+1); P.xp += gain; if (won) { if (L.doneKey && !L.review) L.askNotif = true; if (L.doneKey) P.done[L.doneKey] = true; if (!P.days.includes(today())) P.days.push(today()); } saveProgress(); }
-  $('lesson').innerHTML = `<div class="stage"><div class="wrap end"><h2>${won ? (L.review ? 'Ripasso finito!' : 'Lezione completata!') : 'Vite finite'}</h2><p class="q" style="margin-top:12px;font-size:22px">${won ? esc(L.title) : 'Rileggi le schede e riprova: gli errori sono finiti nel ripasso. Il ripasso non toglie vite e, se lo finisci, te ne ridà una. Le altre si ricaricano da sole, una ogni 30 minuti.'}</p>
+function endScreen() {
+  const acc = L.asked ? Math.round(L.right / L.asked * 100) : 100, gain = L.preview ? 0 : 10 + L.right;
+  if (!L.preview) { P.xp += gain; if (L.doneKey && !L.review) L.askNotif = true; if (L.doneKey) P.done[L.doneKey] = true; if (!P.days.includes(today())) P.days.push(today()); saveProgress(); }
+  const invito = GUEST && !L.preview ? '<p class="note" style="margin-top:18px">Ti piace? Con un account gratuito i progressi non si perdono e li ritrovi su ogni dispositivo. <button class="link inl" id="endSign">Crea un account</button></p>' : '';
+  $('lesson').innerHTML = `<div class="stage"><div class="wrap end"><h2>${L.review ? 'Ripasso finito!' : 'Lezione completata!'}</h2><p class="q" style="margin-top:12px;font-size:22px">${esc(L.title)}</p>
   <div class="tiles"><div class="tile"><b>+${gain}</b>XP</div><div class="tile"><b>${acc}%</b>precisione</div><div class="tile"><b>${streak()}</b>${streak() === 1 ? 'giorno' : 'giorni'} di fila</div></div>
-  <button class="go" id="endBtn">Continua</button>${L.src && L.src.length ? `<p class="srcl">Fonti: ${L.src.map(s => esc(s.label)).join(' · ')}</p>` : ''}</div></div>`;
+  <button class="go" id="endBtn">Continua</button>${invito}${L.src && L.src.length ? `<p class="srcl">Fonti: ${L.src.map(s => esc(s.label)).join(' · ')}</p>` : ''}</div></div>`;
   $('endBtn').onclick = closeLesson;
+  if ($('endSign')) $('endSign').onclick = () => { closeLesson(); renderAuth('signup'); };
 }
-document.addEventListener('keydown', e => { if ($('lesson').hidden) return; if (e.key === 'Escape') closeLesson(); if (e.key === 'Enter') { const g = $('goBtn'); if (g && !g.disabled) { e.preventDefault(); g.click(); } } });
+document.addEventListener('keydown', e => { if ($('lesson').hidden) return; if (e.key === 'Escape') closeLesson(); if (e.key === 'Enter') { const g = $('goBtn'); if (g && !g.disabled && !g.hidden) { e.preventDefault(); g.click(); } } });
 
 // ---------- editor (gestori) ----------
 const TYPES = { learn: 'Scheda (spiega)', mc: 'Scelta multipla', tf: 'Vero o falso', match: 'Abbina le coppie' };
@@ -421,7 +494,7 @@ function stepFields(s, i) {
     <div><label>Testo del link</label><input data-f="link.label" value="${esc(s.link?.label || '')}"></div>
     <div><label>Indirizzo</label><input data-f="link.url" value="${esc(s.link?.url || '')}" placeholder="https://..."></div></div></details>`;
   let f = '';
-  if (s.t === 'learn') f = `<label>Titolo</label><input data-f="h" value="${v('h')}"><label>Testo</label><textarea data-f="b" rows="5">${v('b')}</textarea><p class="hint">**parola** = grassetto. Lascia una riga vuota per andare a capo con un nuovo paragrafo.</p>`;
+  if (s.t === 'learn') f = `<label>Titolo</label><input data-f="h" value="${v('h')}"><label>Testo</label><textarea data-f="b" rows="5">${v('b')}</textarea><p class="hint">**parola** = grassetto. Lascia una riga vuota per andare a capo con un nuovo paragrafo. Le parole in grassetto diventano anche gli esercizi «Ricordi?»: metti in grassetto i concetti chiave, dentro frasi complete.</p>`;
   if (s.t === 'mc') f = `<label>Domanda</label><input data-f="q" value="${v('q')}"><label>Risposte (una per riga)</label><textarea data-f="o" rows="4">${esc((s.o || []).join('\n'))}</textarea>
    <label>Numero della risposta giusta</label><input data-f="a" type="number" min="1" value="${(s.a ?? 0) + 1}" style="width:120px"><label>Spiegazione</label><input data-f="why" value="${v('why')}">`;
   if (s.t === 'tf') f = `<label>Affermazione</label><input data-f="q" value="${v('q')}"><label>È…</label><select data-f="a"><option value="1" ${s.a ? 'selected' : ''}>Vera</option><option value="0" ${s.a ? '' : 'selected'}>Falsa</option></select><label>Spiegazione</label><input data-f="why" value="${v('why')}">`;
@@ -471,7 +544,7 @@ function bindLessonForm(c) {
   const mv = (i, d) => { sync(); const j = i + d; if (j < 0 || j >= edLesson.steps.length) return; [edLesson.steps[i], edLesson.steps[j]] = [edLesson.steps[j], edLesson.steps[i]]; renderEditor(); };
   document.querySelectorAll('[data-su]').forEach(b => b.onclick = () => mv(+b.dataset.su, -1));
   document.querySelectorAll('[data-sd]').forEach(b => b.onclick = () => mv(+b.dataset.sd, 1));
-  $('lPrev').onclick = () => { sync(); const e = checkSteps(edLesson.steps); if (e) return msg(e, true); run({ color: c.color, title: edLesson.name, steps: edLesson.steps.map((s, i) => ({ ...s, key: 'prev:' + i })), preview: true }); };
+  $('lPrev').onclick = () => { sync(); const e = checkSteps(edLesson.steps); if (e) return msg(e, true); run({ color: c.color, title: edLesson.name, steps: buildSteps({ id: 'prev', steps: edLesson.steps }), preview: true }); };
   $('lSave').onclick = async () => {
     sync(); const e = checkSteps(edLesson.steps); if (e) return msg(e, true);
     const row = { id: edLesson.id, course_id: c.id, name: edLesson.name.trim() || 'Senza titolo', position: edLesson.position, steps: edLesson.steps };
@@ -587,6 +660,7 @@ async function syncPush() {
 function notifPart() {
   const st = notifState();
   if (DEMO) return '<p>In modalità demo i promemoria non sono disponibili.</p>';
+  if (GUEST) return '<p>I promemoria arrivano con un account gratuito: <b>Crea un account</b> dalla pagina dei corsi.</p>';
   if (st === 'denied') return '<p>Le notifiche sono bloccate. Per riattivarle apri le impostazioni del browser (o del telefono) per questo sito e consenti le notifiche.</p>';
   if (st === 'unsupported') return IS_IOS && !isStandalone()
     ? '<p>Su iPhone le notifiche funzionano solo dall\'app installata (iOS 16.4 o più recente). Installala, aprila dall\'icona nella Home e attivale da lì, con il pulsante <b>App e notifiche</b>.</p>'

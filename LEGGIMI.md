@@ -83,7 +83,7 @@ In **Modifica corsi** scegli il corso a sinistra. Puoi:
 
 - cambiare nome, colore, descrizione e fonti del corso;
 - aggiungere lezioni e riordinarle;
-- dentro una lezione aggiungere passi di 4 tipi: **scheda** (spiega), **scelta multipla**, **vero o falso**, **abbina le coppie**;
+- dentro una lezione aggiungere passi di 4 tipi: **scheda** (spiega), **scelta multipla**, **vero o falso**, **abbina le coppie** (gli esercizi «Ricordi?» si creano da soli dalle schede);
 - aggiungere a un passo un'immagine e un link esterno;
 - premere **Prova la lezione** per vederla prima di salvarla.
 
@@ -105,6 +105,16 @@ Se usi lastre della clinica, chiedi prima il permesso e togli nomi e dati del pr
 - **Email di conferma**: il piano gratuito di Supabase manda poche email all'ora. Se servono più registrazioni, puoi collegare un servizio email in Authentication → Emails (SMTP), oppure disattivare la conferma email in Authentication → Sign In / Providers → Email.
 - **Pausa automatica**: i progetti gratuiti di Supabase vanno in pausa dopo circa una settimana senza utilizzo. Si riattivano dal pannello di Supabase.
 - **Contenuti**: le lezioni sono state preparate da Claude partendo dalle fonti indicate in ogni corso, e possono contenere errori. Prima di fidarti di dosi, valori o procedure, controllali sulle fonti linkate.
+
+## Novità di dicembre 2026
+
+- **Prova senza account**: la prima pagina spiega cos'è Fonendo e ha il pulsante "Prova subito, senza account". Da ospite i corsi arrivano da `content.js` e i progressi restano nel browser; quando la persona si registra o accede, le lezioni fatte passano nel suo account.
+- **Risposte mescolate**: nella scelta multipla l'ordine delle risposte cambia ogni volta, quindi la posizione non suggerisce più niente.
+- **Esercizi «Ricordi?»**: da ogni scheda l'app prende una frase con una parola in **grassetto**, la nasconde e chiede di ricordarla. Compaiono dopo almeno un esercizio, non subito dopo la scheda. Si creano da soli anche per le schede nuove, quindi conviene mettere in grassetto i concetti chiave dentro frasi complete.
+- **Niente vite**: sbagliare non blocca più lo studio. Le domande sbagliate tornano alla fine della lezione e finiscono nel ripasso.
+- **Domande riscritte**: tutte le scelte multiple hanno 4 risposte credibili; i vero/falso non si indovinano più dalle parole "sempre" o "mai"; le consegne degli abbinamenti dicono cosa abbinare; le domande doppie sono state sostituite.
+
+Per portare le domande nuove nel database esegui una volta `supabase/aggiornamento-domande-dicembre-2026.sql` (SQL Editor → New query → Run). Cambia solo il testo dei passi: progressi e ripasso degli studenti restano.
 
 ## Aggiungere un blocco di lezioni
 

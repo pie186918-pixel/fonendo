@@ -141,6 +141,17 @@ figcaption a{color:#ddd}
 .srcl{font-size:14px;color:var(--mute);margin-top:18px}
 /* prima pagina e ospite */
 .land{margin-top:5vh}
+.flik{display:block}
+.land-flik{width:128px;height:128px;margin:0 0 12px}
+.fb-flik{float:left;width:62px;height:62px;margin:0 12px 4px 0;animation:pop .3s ease-out}
+.end-flik{width:160px;height:160px;margin:0 auto 14px}
+.flik.wag .coda{transform-box:view-box;transform-origin:132px 170px;animation:wag .45s ease-in-out infinite alternate}
+.flik.salta{animation:hop .6s ease-out 2}
+@keyframes wag{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.flik,.flik .coda{animation:none!important}}
+
 .land .appicon{float:none;display:block;margin:0 0 14px;width:72px;height:72px}
 .why{margin:18px 0 22px;font-size:17px;line-height:1.6}
 .go.wide{width:100%}
@@ -189,8 +200,9 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
 <div id="app"><p class="wrap" style="padding-top:40px">Caricamento…</p></div>
 <div id="lesson" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js?v=14"></script>
-<script src="content.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="config.js?v=15"></script>
+<script src="content.js?v=15"></script>
+<script src="mascotte.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

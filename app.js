@@ -175,7 +175,7 @@ async function boot() {
 // Prima pagina: si capisce cos'è e si può provare subito, senza registrarsi
 function renderLanding(note) {
   GUEST = false;
-  $('app').innerHTML = `<div class="auth land"><img class="appicon" src="icons/icon-192.png" alt=""><h1>Fonendo</h1>
+  $('app').innerHTML = `<div class="auth land">${flik('ciao', 'land-flik')}<h1>Fonendo</h1>
   <p class="sub">Impara a capire cani e gatti, cinque minuti alla volta.</p>
   <p class="why">Hai un cane sul divano, un gatto che non ti fa dormire o un esame di veterinaria alle porte? Fonendo è per chiunque sia curioso del mondo veterinario. Lezioni brevi, domande vere, e gli errori tornano finché non li sai. Le prime 3 lezioni di ogni corso le fai anche senza account.</p>
   <button class="go wide" id="tryBtn">Prova subito, senza account</button>
@@ -456,12 +456,12 @@ function grade(s, ok) {
   const right = s.t === 'mc' ? (s.o || [])[s.a] : s.t === 'tf' ? (s.a ? 'Vero' : 'Falso') : null;
   if (ok) {
     L.right++; L.wrongNow = false; foot.className = 'foot ok';
-    fb.innerHTML = `<strong>${['Esatto!', 'Perfetto!', 'Ottimo!', 'Giusto!'][L.asked % 4]}</strong>${s.why ? `<p>${esc(s.why)}</p>` : ''}`;
+    fb.innerHTML = flik('felice', 'fb-flik') + `<strong>${['Esatto!', 'Perfetto!', 'Ottimo!', 'Giusto!'][L.asked % 4]}</strong>${s.why ? `<p>${esc(s.why)}</p>` : ''}`;
     if (L.review) P.review = P.review.filter(k => k !== s.key);
   } else {
     L.wrongNow = true; foot.className = 'foot ko';
-    fb.innerHTML = s.t === 'recall' ? '<strong>Lo ripassiamo.</strong><p>Questa frase tornerà alla fine della lezione e nel ripasso.</p>'
-      : `<strong>Non proprio.</strong><p>${right != null ? 'Risposta giusta: ' + esc(right) + '. ' : s.t === 'match' ? 'Hai sbagliato qualche coppia. ' : ''}${esc(s.why || '')}</p>`;
+    fb.innerHTML = flik('triste', 'fb-flik') + (s.t === 'recall' ? '<strong>Lo ripassiamo.</strong><p>Questa frase tornerà alla fine della lezione e nel ripasso.</p>'
+      : `<strong>Non proprio.</strong><p>${right != null ? 'Risposta giusta: ' + esc(right) + '. ' : s.t === 'match' ? 'Hai sbagliato qualche coppia. ' : ''}${esc(s.why || '')}</p>`);
     if (!L.preview && !P.review.includes(s.key)) P.review.push(s.key);
     if (!L.wrongOnce.has(s.key)) { L.wrongOnce.add(s.key); L.queue.push(s); }
   }
@@ -474,7 +474,7 @@ function endScreen() {
   const acc = L.asked ? Math.round(L.right / L.asked * 100) : 100, gain = L.preview ? 0 : (prima ? 10 : 0) + L.right;
   if (!L.preview) { P.xp += gain; if (L.doneKey && !L.review) L.askNotif = true; if (L.doneKey) P.done[L.doneKey] = true; if (!P.days.includes(today())) P.days.push(today()); clearTimeout(saveTimer); syncFinish(L, L.right).catch(e => console.warn(e)); }
   const invito = GUEST && !L.preview ? '<p class="note" style="margin-top:18px">Ti piace? Con un account gratuito i progressi non si perdono e li ritrovi su ogni dispositivo. <button class="link inl" id="endSign">Crea un account</button></p>' : '';
-  $('lesson').innerHTML = `<div class="stage"><div class="wrap end"><h2>${L.review ? 'Ripasso finito!' : 'Lezione completata!'}</h2><p class="q" style="margin-top:12px;font-size:22px">${esc(L.title)}</p>
+  $('lesson').innerHTML = `<div class="stage"><div class="wrap end">${flik('osso', 'salta end-flik')}<h2>${L.review ? 'Ripasso finito!' : 'Lezione completata!'}</h2><p class="q" style="margin-top:12px;font-size:22px">${esc(L.title)}</p>
   <div class="tiles"><div class="tile"><b>+${gain}</b>XP</div><div class="tile"><b>${acc}%</b>precisione</div><div class="tile"><b>${streak()}</b>${streak() === 1 ? 'giorno' : 'giorni'} di fila</div></div>
   <button class="go" id="endBtn">Continua</button>${invito}${L.src && L.src.length ? `<p class="srcl">Fonti: ${L.src.map(s => esc(s.label)).join(' · ')}</p>` : ''}</div></div>`;
   $('endBtn').onclick = closeLesson;

@@ -56,6 +56,7 @@ function buildSteps(l) {
 const ICON = {
   fire: '<svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-5 0-9z" fill="#ff8a1f"/></svg>',
   star: '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#ffc400"/></svg>',
+  cup: '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M7 3h10v3h3v2a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V6h3zm0 5V6H6v2a2 2 0 0 0 1 1.7zm10 0v1.7A2 2 0 0 0 18 8V6h-1z" fill="currentColor"/></svg>',
   rev: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.3 5.7M4 18v-6h6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>'
 };
 
@@ -328,6 +329,47 @@ function streak() {
   return n;
 }
 
+// ---------- verifiche ----------
+// Ogni 10 lezioni (corsi studenti) o dopo la 8ª e alla fine (corsi proprietari) c'è una verifica:
+// 15 domande a caso, circa 10 dal blocco appena finito e 5 dalle lezioni prima. Si passa con l'80% (massimo 3 errori su 15).
+const VERIFICA_N = 15, VERIFICA_SOGLIA = 0.8;
+function verifiche(c) {
+  const n = c.lessons.length; if (n < 5) return [];
+  if (isProp(c)) return n > 10 ? [8, n] : [n];
+  const out = []; for (let e = 10; e <= n; e += 10) out.push(e);
+  if (n - (out[out.length - 1] || 0) >= 5) out.push(n);
+  return out;
+}
+const vKey = (c, e) => 'v:' + c.id + ':' + e;
+const passaVerifica = (giuste, tot) => giuste >= Math.ceil(tot * VERIFICA_SOGLIA);
+// La lezione i (da 0) è aperta se è già fatta, oppure se la precedente è fatta e, quando c'è una verifica in mezzo, la verifica è superata
+function lezioneAperta(c, i) {
+  if (P.done[c.lessons[i].id]) return true;
+  if (i === 0) return true;
+  if (!P.done[c.lessons[i - 1].id]) return false;
+  return !verifiche(c).includes(i) || !!P.done[vKey(c, i)];
+}
+function domandeVerifica(c, e) {
+  const vs = verifiche(c), s = vs.filter(x => x < e).pop() || 0;
+  const qs = l => (l.steps || []).map((st, i) => ({ ...st, key: l.id + ':' + i, color: c.color })).filter(st => st.t === 'mc' || st.t === 'tf' || st.t === 'match');
+  const pesca = (lessons, k) => {
+    const all = lessons.flatMap(qs); if (!all.length || k <= 0) return [];
+    // prima le domande sbagliate in passato (fino a metà), poi le altre a caso
+    const sb = shuffle(all.filter(q => P.review.includes(q.key))).slice(0, Math.ceil(k / 2));
+    return sb.concat(shuffle(all.filter(q => !sb.includes(q))).slice(0, k - sb.length));
+  };
+  const vecchie = c.lessons.slice(0, s), nuove = c.lessons.slice(s, e);
+  const kv = vecchie.length ? 5 : 0;
+  let out = pesca(vecchie, kv); out = out.concat(pesca(nuove, VERIFICA_N - out.length));
+  if (out.length < VERIFICA_N) { const resto = c.lessons.slice(0, e).flatMap(qs).filter(q => !out.some(o => o.key === q.key)); out = out.concat(shuffle(resto).slice(0, VERIFICA_N - out.length)); }
+  return shuffle(out);
+}
+function startVerifica(c, e) {
+  const steps = domandeVerifica(c, e); if (!steps.length) return;
+  const num = verifiche(c).indexOf(e) + 1, fin = e === c.lessons.length;
+  run({ color: c.color, title: fin ? 'Verifica finale' : 'Verifica ' + num, steps, exam: { key: vKey(c, e), c, e, corso: c.id, numero: e }, src: c.sources });
+}
+
 // ---------- home ----------
 function renderHome() {
   // Come su Duolingo: i corsi stanno in una barra (a sinistra su schermi larghi, in alto sul telefono) e si vede un corso alla volta
@@ -353,24 +395,37 @@ function renderHome() {
   document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { LS.set('fonendo-corso', b.dataset.pick); renderHome(); });
   $('courses').onclick = e => {
     const b = e.target.closest('.node'); if (b && b.classList.contains('acct')) return renderAuth('signup'); if (!b || b.classList.contains('locked')) return;
-    const c = courses.find(x => x.id === b.dataset.c); const l = c.lessons.find(x => x.id === b.dataset.l);
+    const c = courses.find(x => x.id === b.dataset.c);
+    if (b.dataset.v) return startVerifica(c, +b.dataset.v);
+    const l = c.lessons.find(x => x.id === b.dataset.l);
     startLesson(c, l);
   };
 }
 function drawPaths() { document.querySelectorAll('.path').forEach(drawPath); }
 function drawPath(el) {
   const c = courses.find(x => x.id === el.dataset.c); if (!c) return;
-  const n = c.lessons.length, W = el.clientWidth; if (!n) { el.innerHTML = '<p style="padding:20px 24px">Nessuna lezione ancora.</p>'; return; }
+  const vs = verifiche(c);
+  const items = []; c.lessons.forEach((l, i) => { items.push({ l, i }); if (vs.includes(i + 1)) items.push({ v: i + 1 }); });
+  const n = items.length, W = el.clientWidth; if (!n) { el.innerHTML = '<p style="padding:20px 24px">Nessuna lezione ancora.</p>'; return; }
   // Percorso a serpentina: più righe, ognuna da sinistra a destra e poi da destra a sinistra
   const small = W < 600, rowH = small ? 150 : 165, perRow = Math.max(2, Math.min(6, Math.floor((W - 20) / (small ? 120 : 160))));
   const rows = Math.ceil(n / perRow), colW = W / perRow;
   el.style.height = (rows * rowH + 20) + 'px';
-  const pts = c.lessons.map((l, i) => { const r = Math.floor(i / perRow), k = i % perRow, col = r % 2 ? perRow - 1 - k : k; return [colW * (col + 0.5), r * rowH + (small ? 56 : 62) + (k % 2 ? 14 : 0)]; });
+  const pts = items.map((it, i) => { const r = Math.floor(i / perRow), k = i % perRow, col = r % 2 ? perRow - 1 - k : k; return [colW * (col + 0.5), r * rowH + (small ? 56 : 62) + (k % 2 ? 14 : 0)]; });
   const d = pts.map((p, i) => { if (!i) return `M ${p[0]} ${p[1]}`; const a = pts[i - 1]; return a[1] === p[1] || Math.abs(a[1] - p[1]) < rowH / 2 ? `C ${(a[0] + p[0]) / 2} ${a[1]}, ${(a[0] + p[0]) / 2} ${p[1]}, ${p[0]} ${p[1]}` : `C ${a[0]} ${a[1] + rowH * 0.6}, ${p[0]} ${p[1] - rowH * 0.6}, ${p[0]} ${p[1]}`; }).join(' ');
   let h = `<svg aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="10" stroke-dasharray="2 18" stroke-linecap="round"/></svg>`;
-  c.lessons.forEach((l, i) => {
+  items.forEach((it, k) => {
+    const [x, y] = pts[k];
+    if (it.v) {
+      const fin = it.v === c.lessons.length, prev = c.lessons[it.v - 1], acct = prev.steps == null;
+      const done = P.done[vKey(c, it.v)], open = !acct && !!P.done[prev.id];
+      const nome = fin ? 'Verifica finale' : 'Verifica ' + (vs.indexOf(it.v) + 1);
+      h += `<button class="node exam ${done ? 'done' : open ? '' : 'locked'}${acct ? ' acct' : ''}" style="left:${x}px;top:${y}px" data-c="${esc(c.id)}" data-v="${it.v}" aria-label="${esc(nome)}${done ? ' (superata)' : open ? '' : ' (bloccata)'}">${ICON.cup}</button><div class="nlabel" style="left:${x}px;top:${y + (small ? 40 : 48)}px;width:${Math.min(150, colW - 10)}px"><b>${esc(nome)}</b></div>`;
+      return;
+    }
+    const { l, i } = it;
     const acct = l.steps == null; // da ospite: lezione che richiede un account
-    const done = P.done[l.id], open = !acct && (i === 0 || P.done[c.lessons[i - 1].id]); const [x, y] = pts[i];
+    const done = P.done[l.id], open = !acct && lezioneAperta(c, i);
     h += `<button class="node ${done ? 'done' : open ? '' : 'locked'}${acct ? ' acct' : ''}" style="left:${x}px;top:${y}px" data-c="${esc(c.id)}" data-l="${esc(l.id)}" aria-label="${esc(l.name)}${acct ? ' (serve un account)' : open ? '' : ' (bloccata)'}"${acct ? ' title="Crea un account gratuito per continuare"' : ''}>${done ? '✓' : acct ? '🔒' : i + 1}</button><div class="nlabel" style="left:${x}px;top:${y + (small ? 40 : 48)}px;width:${Math.min(150, colW - 10)}px">${esc(l.name)}</div>`;
   });
   el.innerHTML = h;
@@ -447,7 +502,7 @@ function step() {
     } else { mErr = true; const a = mL; [a, b].forEach(x => { x.classList.add('wrong', 'shake'); setTimeout(() => x.classList.remove('wrong', 'shake'), 450); }); a.classList.remove('sel'); mL = null; }
   });
   $('goBtn').onclick = () => {
-    if (s.t === 'learn' || checked) { L.queue.shift(); if (!L.wrongNow) L.i = Math.min(L.total, L.i + 1); L.wrongNow = false; return step(); }
+    if (s.t === 'learn' || checked) { L.queue.shift(); if (!L.wrongNow || L.exam) L.i = Math.min(L.total, L.i + 1); L.wrongNow = false; return step(); }
     const ok = s.t === 'mc' ? sel === s.a : (sel === 1) === !!s.a; checked = true;
     opts.forEach(b => { const i = +b.dataset.i; const isRight = s.t === 'mc' ? i === s.a : (i === 1) === !!s.a; if (isRight) b.classList.add('good'); else if (i === sel) b.classList.add('wrong'); });
     grade(s, ok);
@@ -465,12 +520,13 @@ function grade(s, ok) {
     fb.innerHTML = flik('triste', 'fb-flik') + (s.t === 'recall' ? '<strong>Lo ripassiamo.</strong><p>Questa frase tornerà alla fine della lezione e nel ripasso.</p>'
       : `<strong>Non proprio.</strong><p>${right != null ? 'Risposta giusta: ' + esc(right) + '. ' : s.t === 'match' ? 'Hai sbagliato qualche coppia. ' : ''}${esc(s.why || '')}</p>`);
     if (!L.preview && !P.review.includes(s.key)) P.review.push(s.key);
-    if (!L.wrongOnce.has(s.key)) { L.wrongOnce.add(s.key); L.queue.push(s); }
+    if (!L.exam && !L.wrongOnce.has(s.key)) { L.wrongOnce.add(s.key); L.queue.push(s); }
   }
   if (!L.preview) saveProgress();
   $('goBtn').disabled = false; $('goBtn').textContent = 'Continua';
 }
 function endScreen() {
+  if (L.exam) return endVerifica();
   // Bonus di 10 XP solo la prima volta che si completa una lezione (e a ogni ripasso finito); poi contano le risposte giuste
   const prima = L.review || (L.doneKey && !P.done[L.doneKey]);
   const acc = L.asked ? Math.round(L.right / L.asked * 100) : 100, gain = L.preview ? 0 : (prima ? 10 : 0) + L.right;
@@ -481,6 +537,25 @@ function endScreen() {
   <button class="go" id="endBtn">Continua</button>${invito}${L.src && L.src.length ? `<p class="srcl">Fonti: ${L.src.map(s => esc(s.label)).join(' · ')}</p>` : ''}</div></div>`;
   $('endBtn').onclick = closeLesson;
   if ($('endSign')) $('endSign').onclick = () => { closeLesson(); renderAuth('signup'); };
+}
+function endVerifica() {
+  const E = L.exam, tot = L.total, ok = passaVerifica(L.right, tot), serve = Math.ceil(tot * VERIFICA_SOGLIA);
+  const prima = ok && !P.done[E.key], gain = L.right + (prima ? 10 : 0);
+  P.xp += gain; if (ok) P.done[E.key] = true; if (!P.days.includes(today())) P.days.push(today());
+  clearTimeout(saveTimer); syncVerifica(E, L.right, tot).catch(e => console.warn(e));
+  const errori = tot - L.right;
+  $('lesson').innerHTML = `<div class="stage"><div class="wrap end">${flik(ok ? 'osso' : 'triste', (ok ? 'salta ' : '') + 'end-flik')}<h2>${ok ? 'Verifica superata!' : 'Non ancora…'}</h2><p class="q" style="margin-top:12px;font-size:22px">${esc(L.title)}</p>
+  <div class="tiles"><div class="tile"><b>${L.right}/${tot}</b>giuste</div><div class="tile"><b>+${gain}</b>XP</div><div class="tile"><b>${streak()}</b>${streak() === 1 ? 'giorno' : 'giorni'} di fila</div></div>
+  <p style="margin:6px 0 18px">${ok ? (errori ? `Hai sbagliato ${errori === 1 ? 'una domanda' : errori + ' domande'}: le trovi nel ripasso.` : 'Nessun errore, complimenti!') + ' Le lezioni successive sono aperte.' : `Ne servono almeno ${serve} su ${tot}. Le domande sbagliate sono nel ripasso: rivedile, oppure riprova subito con domande nuove.`}</p>
+  ${ok ? '<button class="go" id="endBtn">Continua</button>' : '<span class="row" style="justify-content:center"><button class="go ghost" id="endBtn">Torna al percorso</button><button class="go" id="againBtn">Riprova</button></span>'}</div></div>`;
+  $('endBtn').onclick = closeLesson;
+  if ($('againBtn')) $('againBtn').onclick = () => { const c = courses.find(x => x.id === E.corso) || E.c; startVerifica(c, E.e); };
+}
+async function syncVerifica(E, giuste, tot) {
+  if (DEMO || GUEST || SERVER_XP === false) return api.saveProgress();
+  const r = await sb.rpc('completa_verifica', { p_corso: E.corso, p_numero: E.numero, p_giuste: giuste, p_totale: tot, p_oggi: today() });
+  if (r.error) { if (missingFn(r.error)) { SERVER_XP = false; return api.saveProgress(); } console.warn(r.error); return; }
+  SERVER_XP = true; fromServer(r.data);
 }
 document.addEventListener('keydown', e => { if ($('lesson').hidden) return; if (e.key === 'Escape') closeLesson(); if (e.key === 'Enter') { const g = $('goBtn'); if (g && !g.disabled && !g.hidden) { e.preventDefault(); g.click(); } } });
 

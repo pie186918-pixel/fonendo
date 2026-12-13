@@ -66,6 +66,10 @@ button.chip:disabled{opacity:.5;cursor:default}
 .node.done{background:#ffd84d;color:#5b4300}
 .node.locked{background:rgba(255,255,255,.35);color:rgba(255,255,255,.85);cursor:not-allowed;box-shadow:0 7px 0 rgba(0,0,0,.12)}
 .node.acct{cursor:pointer;font-size:22px}
+.node.exam{border-radius:24px;width:84px;height:84px;display:grid;place-items:center}
+.node.exam svg{display:block}
+.node.exam.done{background:#ffd84d;color:#b07800}
+.node.exam:not(.done):not(.locked){color:#e09a00}
 .nlabel{position:absolute;transform:translateX(-50%);background:var(--c);border-radius:8px;padding:2px 6px;font-weight:800;font-size:14px;text-align:center;width:150px;line-height:1.25}
 .src{padding:4px 24px 20px;font-size:13px;opacity:.92}
 .src a{color:#fff}
@@ -201,9 +205,9 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
 <div id="app"><p class="wrap" style="padding-top:40px">Caricamento…</p></div>
 <div id="lesson" hidden></div>
 <script src="vendor/supabase.js"></script>
-<script src="config.js?v=17"></script>
-<script src="content.js?v=17"></script>
-<script src="mascotte.js?v=17"></script>
-<script src="app.js?v=17"></script>
+<script src="config.js?v=18"></script>
+<script src="content.js?v=18"></script>
+<script src="mascotte.js?v=18"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>
